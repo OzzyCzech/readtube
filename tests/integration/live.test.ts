@@ -4,8 +4,9 @@
  *
  *   bun run test:live
  *
- * They make about 25 requests in total. Do not run them in CI: datacenter IPs are often
- * blocked by YouTube, which would make the results meaningless.
+ * They make 22 requests in total, up to 30 when YouTube shows a cookie consent page. Do not
+ * run them in CI: datacenter IPs are often blocked by YouTube, which would make the results
+ * meaningless.
  */
 import { describe, expect, test } from "bun:test";
 import {
@@ -15,9 +16,11 @@ import {
 	isReadTubeError,
 	listTranscripts,
 } from "../../src/index.js";
+import { DEFAULT_TIMEOUT_MS } from "../../src/youtube/config.js";
 
 const live = process.env.READTUBE_LIVE === "1";
-const timeout = 30_000;
+/** Longer than the library's own limit, so a slow operation fails with ReadTube's TIMEOUT error. */
+const timeout = DEFAULT_TIMEOUT_MS + 5_000;
 
 /** "Me at the zoo": manual English and German captions, no automatic captions. */
 const ZOO = "https://www.youtube.com/watch?v=jNQXAC9IVRw";
@@ -60,7 +63,7 @@ describe.skipIf(!live)("live YouTube", () => {
 			const german = await getTranscript(MUSIC, { languages: ["de"] });
 			expect(german.languageCode).toBe("de-DE");
 		},
-		timeout,
+		timeout + DEFAULT_TIMEOUT_MS,
 	);
 
 	test(
@@ -101,13 +104,20 @@ describe.skipIf(!live)("live YouTube", () => {
 	test(
 		"machine translation (YouTube currently refuses these with HTTP 429)",
 		async () => {
-			try {
-				const transcript = await getTranscript(MUSIC, { translateTo: "fr" });
-				expect(transcript.isTranslated).toBe(true);
-				console.log("machine translation works again");
-			} catch (error) {
-				expect(isReadTubeError(error, "TRANSLATION_NOT_AVAILABLE")).toBe(true);
-			}
+			const transcript = await getTranscript(MUSIC, { translateTo: "fr" }).catch(
+				(error: unknown) => {
+					// Only YouTube's refusal of the translated track passes. selectTrack throws the same
+					// code without a request when it finds no translation languages, which means the
+					// player response changed.
+					if (isReadTubeError(error, "TRANSLATION_NOT_AVAILABLE") && error.status === 429) {
+						return undefined;
+					}
+					throw error;
+				},
+			);
+			if (transcript === undefined) return;
+			expect(transcript.isTranslated).toBe(true);
+			console.log("machine translation works again");
 		},
 		timeout,
 	);
