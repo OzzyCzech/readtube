@@ -82,7 +82,14 @@ ReadTube was called Captio until version 0.3.0. The library and the CLI work as 
 - **npm:** replace `@ozzyczech/captio` with `readtube`, and the `captio` command with `readtube`.
 - **Library:** `CaptioError` → `ReadTubeError`, `isCaptioError` → `isReadTubeError`, `CaptioErrorCode` →
   `ReadTubeErrorCode`, `CaptioErrorOptions` → `ReadTubeErrorOptions`.
-- **Homebrew:** `brew update && brew upgrade` moves an installed `captio` to `readtube`.
+- **Homebrew:** Homebrew trusts a tap's formulae by name, so trust the new name once; the upgrade then replaces
+  `captio` with `readtube`:
+
+  ```bash
+  brew trust --formula ozzyczech/tap/readtube
+  brew update && brew upgrade captio
+  ```
+
 - **Claude Code plugin:** remove the old plugin and its marketplace, then
   [install ReadTube](#claude-code-plugin):
 

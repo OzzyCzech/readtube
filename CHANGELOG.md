@@ -13,7 +13,8 @@ All notable changes to this project are documented in this file. The format foll
   - npm: `readtube` (was `@ozzyczech/captio`, now removed from npm). The command is `readtube`.
   - Library: `CaptioError` → `ReadTubeError`, `isCaptioError` → `isReadTubeError`, `CaptioErrorCode` →
     `ReadTubeErrorCode`, `CaptioErrorOptions` → `ReadTubeErrorOptions`. Error messages start with `readtube:`.
-  - Homebrew: `brew install ozzyczech/tap/readtube`; `brew upgrade` moves an installed `captio` to it.
+  - Homebrew: `brew install ozzyczech/tap/readtube`. To move an installed `captio`, run
+    `brew trust --formula ozzyczech/tap/readtube` (Homebrew trusts tap formulae by name), then `brew upgrade captio`.
   - Claude Code plugin: `readtube@readtube`. Remove the old plugin and marketplace and add the new ones (see the
     README).
   - Repository: `OzzyCzech/readtube`. GitHub redirects the old URLs.
