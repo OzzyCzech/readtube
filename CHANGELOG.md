@@ -5,6 +5,8 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-07
+
 ### Added
 
 - Several videos in one call: `readtube URL1 URL2`, or one per line on standard input. Text output puts
@@ -108,7 +110,8 @@ Published as `@ozzyczech/captio`; npm rejected the unscoped name.
 - `captio` CLI with stdin input, file output, track listing, metadata, verbose mode and meaningful exit codes.
 - Standalone executables for macOS and Linux (x64, arm64) and Windows (x64) via `bun build --compile`.
 
-[Unreleased]: https://github.com/OzzyCzech/readtube/compare/v0.3.2...HEAD
+[Unreleased]: https://github.com/OzzyCzech/readtube/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/OzzyCzech/readtube/compare/v0.3.2...v0.4.0
 [0.3.2]: https://github.com/OzzyCzech/readtube/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/OzzyCzech/readtube/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/OzzyCzech/readtube/compare/v0.2.1...v0.3.0
