@@ -38,7 +38,7 @@ src/
 │   ├── config.ts         every YouTube-specific constant (client version, URLs, markers)
 │   ├── video-id.ts       parseVideoId – URL/ID validation
 │   ├── client.ts         HTTP session, watch page → API key → player request, playability errors, metadata
-│   ├── captions.ts       track extraction, original language, caption URL validation, json3/XML parsing, normalization
+│   ├── captions.ts       track extraction, original language, URL validation, json3/XML parsing, normalization
 │   └── chapters.ts       chapters from the video description, by YouTube's rules
 ├── formatters/           text, markdown, json, srt, vtt + shared paragraphs/time helpers
 └── cli/
@@ -78,7 +78,7 @@ Retrieval flow for one operation (one `Session`, at most 3 requests):
   New failure modes get a code mapping in `src/cli/run.ts` (`EXIT_BY_CODE`) and a row in the README table.
 - **The skill follows the CLI.** When flags, formats or exit codes change, update `skills/readtube/SKILL.md` and
   `llms-install.md`.
-  Biome skips that file because its formatter breaks the YAML frontmatter. Claude Code caches installed plugins by
+  Biome skips SKILL.md because its formatter breaks the YAML frontmatter. Claude Code caches installed plugins by
   the `plugin.json` version, so skill changes reach users with the next release. The skill runs the CLI of the same
   version (`npx -y readtube@<version>`, written by `scripts/sync-version.ts`), never `@latest`: npx caches
   a tag as a semver range of the version it first installed, so after a minor release it kept running the old CLI.
@@ -114,8 +114,11 @@ Retrieval flow for one operation (one `Session`, at most 3 requests):
 
 ## Releasing
 
-`npm version <patch|minor|major>` (syncs `src/version.ts`, `.claude-plugin/plugin.json` and the skill's npx command) → `git push --follow-tags`. The tag triggers
-`.github/workflows/publish.yml`: test, compile binaries, `npm publish --provenance` (trusted publishing, no token),
-GitHub Release with archives and `SHA256SUMS`, then the Homebrew formula (`scripts/homebrew-formula.ts`) pushed to
-`OzzyCzech/homebrew-tap` with the `HOMEBREW_TAP_DEPLOY_KEY` deploy key. Trusted publishing must be configured on npm once (see README).
+`npm version <patch|minor|major>` (syncs `src/version.ts`, `.claude-plugin/plugin.json` and the pinned npx commands
+in the files that `scripts/version-pin.ts` lists) → `git push --follow-tags`. The tag triggers
+`.github/workflows/publish.yml`: test, compile binaries, `npm publish --provenance` (trusted publishing, no token;
+skipped when the version is already on npm), GitHub Release with archives, `SHA256SUMS` and the version's
+`CHANGELOG.md` section, then the Homebrew formula (`scripts/homebrew-formula.ts`) pushed to `OzzyCzech/homebrew-tap`
+with the `HOMEBREW_TAP_DEPLOY_KEY` deploy key. Trusted publishing is configured on npm (see README); a release needs
+a `CHANGELOG.md` section for its version.
 Never publish or push tags unless the maintainer asks.

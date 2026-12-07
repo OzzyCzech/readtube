@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { PINNED_FILES, pinPattern } from "../../scripts/version-pin.js";
 import * as readtube from "../../src/index.js";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
@@ -22,16 +23,23 @@ describe("package", () => {
 		expect(marketplace.plugins.map((entry: { name: string }) => entry.name)).toEqual([plugin.name]);
 		const skill = readFileSync(join(root, "skills/readtube/SKILL.md"), "utf8");
 		expect(skill).toStartWith("---\nname: readtube\n");
-		const runs = [...skill.matchAll(new RegExp(`${pkg.name}@([\\w.-]+)`, "g"))].map(
-			(match) => match[1],
-		);
-		expect(runs).toEqual([pkg.version, pkg.version]);
 		expect(skill).toContain(`allowed-tools: Bash(npx -y ${pkg.name}@${pkg.version}:*)`);
-		const guide = readFileSync(join(root, "llms-install.md"), "utf8");
-		const pins = [...guide.matchAll(new RegExp(`${pkg.name}@(\\d[\\w.-]*)`, "g"))].map(
-			(match) => match[1],
+		for (const file of PINNED_FILES) {
+			const text = readFileSync(join(root, file), "utf8");
+			const pins = new Set([...text.matchAll(pinPattern(pkg.name))].map((match) => match[2]));
+			expect({ file, pins: [...pins] }).toEqual({ file, pins: [pkg.version] });
+			expect(text).not.toContain(`${pkg.name}@latest`);
+		}
+	});
+
+	test("pinPattern matches whole versions only", () => {
+		const pin = (text: string) => text.replace(pinPattern("readtube"), "$1X");
+		expect(pin("npx -y readtube@0.4.1-rc-1 URL")).toBe("npx -y readtube@X URL");
+		expect(pin("Bash(npx -y readtube@1.0.0-rc.1:*)")).toBe("Bash(npx -y readtube@X:*)");
+		expect(pin("Run readtube@0.3.0.")).toBe("Run readtube@X.");
+		expect(pin("claude plugin install readtube@readtube")).toBe(
+			"claude plugin install readtube@readtube",
 		);
-		expect(pins).toEqual([pkg.version]);
 	});
 
 	test("exports the documented API", () => {

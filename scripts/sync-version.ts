@@ -1,40 +1,38 @@
 /**
- * Writes the version from package.json into src/version.ts, the Claude Code plugin manifest and the npx commands
- * of the skill and llms-install.md.
- * Runs automatically from the npm `version` lifecycle script (`npm version patch`).
+ * Writes the version from package.json into src/version.ts, the Claude Code plugin manifest and the pinned npx
+ * commands (see scripts/version-pin.ts). Runs automatically from the npm `version` lifecycle script
+ * (`npm version patch`). Every file is checked before any is written, so a failure leaves the tree unchanged.
  */
 import { readFileSync, writeFileSync } from "node:fs";
+import { PINNED_FILES, pinPattern } from "./version-pin.js";
 
 const root = new URL("../", import.meta.url);
-const { name, version } = JSON.parse(readFileSync(new URL("package.json", root), "utf8"));
+const read = (file: string) => readFileSync(new URL(file, root), "utf8");
+const { name, version } = JSON.parse(read("package.json"));
 
-writeFileSync(
-	new URL("src/version.ts", root),
-	`/** ReadTube version. Kept in sync with package.json by \`scripts/sync-version.ts\`. */\nexport const VERSION = "${version}";\n`,
-);
-console.log(`src/version.ts → ${version}`);
+const writes: [file: string, content: string][] = [
+	[
+		"src/version.ts",
+		`/** ReadTube version. Kept in sync with package.json by \`scripts/sync-version.ts\`. */\nexport const VERSION = "${version}";\n`,
+	],
+];
 
 // Replace only the version string to keep the manifest's formatting.
-const plugin = new URL(".claude-plugin/plugin.json", root);
-const manifest = readFileSync(plugin, "utf8");
+const manifest = read(".claude-plugin/plugin.json");
 const updated = manifest.replace(/("version":\s*")[^"]*"/, `$1${version}"`);
 if (updated === manifest && JSON.parse(manifest).version !== version) {
 	throw new Error(".claude-plugin/plugin.json has no version field");
 }
-writeFileSync(plugin, updated);
-console.log(`.claude-plugin/plugin.json → ${version}`);
+writes.push([".claude-plugin/plugin.json", updated]);
 
-// The skill and the agent install guide run this exact version: npx caches a tag such as @latest as a semver range of
-// the version it first installed, so after a minor release it kept running the old CLI. Only versions are replaced, so
-// the plugin id readtube@readtube stays.
-const spec = new RegExp(
-	`(${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}@)\\d+\\.\\d+\\.\\d+(?:-[\\w.]+)?`,
-	"g",
-);
-for (const file of ["skills/readtube/SKILL.md", "llms-install.md"]) {
-	const url = new URL(file, root);
-	const text = readFileSync(url, "utf8");
-	if (text.match(spec) === null) throw new Error(`${file} never runs ${name}@<version>`);
-	writeFileSync(url, text.replace(spec, `$1${version}`));
-	console.log(`${file} → ${name}@${version}`);
+for (const file of PINNED_FILES) {
+	const text = read(file);
+	if (text.match(pinPattern(name)) === null)
+		throw new Error(`${file} never runs ${name}@<version>`);
+	writes.push([file, text.replace(pinPattern(name), `$1${version}`)]);
+}
+
+for (const [file, content] of writes) {
+	writeFileSync(new URL(file, root), content);
+	console.log(`${file} → ${version}`);
 }

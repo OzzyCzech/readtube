@@ -9,14 +9,17 @@ transcript.
 
 Pick one:
 
-- **Node.js 22 or later:** `npm install --global readtube`, then run `readtube`.
-- **macOS or Linux without Node.js:** `brew install ozzyczech/tap/readtube`.
-- **Without installing:** `npx -y readtube@0.3.0 "<url-or-id>"`. Keep the exact version: npx can keep running a cached
-  older version for a tag such as `@latest`.
-- **Claude Code:** install the plugin, which includes a skill that runs ReadTube for you:
-  `/plugin marketplace add OzzyCzech/readtube`, then `/plugin install readtube@readtube`.
+- **Node.js 22 or later:** `npm install --global readtube`. This puts the `readtube` command on the PATH.
+- **macOS or Linux without Node.js:** `brew install ozzyczech/tap/readtube`. This also puts `readtube` on the PATH.
+- **Windows without Node.js:** download `readtube-windows-x64.zip` from the
+  [latest GitHub Release](https://github.com/OzzyCzech/readtube/releases/latest) and run `readtube.exe` from it.
+- **Without installing (Node.js 22 or later):** run `npx -y readtube@0.3.0` in place of `readtube` in every command
+  below. Keep the exact version: npx can keep running a cached older version for a tag such as `@latest`.
+- **Claude Code:** install the plugin, which includes a skill that runs ReadTube through npx (Node.js 22 or later):
+  `claude plugin marketplace add OzzyCzech/readtube`, then `claude plugin install readtube@readtube`. The skill is
+  available in the next session.
 
-Check the installation with `readtube --version`.
+Check the installation with `readtube --version` (or `npx -y readtube@0.3.0 --version`).
 
 ## Use
 
@@ -28,14 +31,26 @@ readtube "<url-or-id>" --list                          # which caption languages
 readtube "<url-or-id>" --lang cs,en                    # preferred languages, in order
 ```
 
-Quote the URL. Run the command on its own, without pipes or `; echo $?`: the exit code tells what happened (2 invalid
-link, 3 video, captions or language not available, 4 blocked by YouTube, 5 network error, 6 YouTube's API changed).
-Errors go to stderr as `readtube: <message> [CODE]`.
+Quote the URL. Run the command on its own, without pipes or `; echo $?`, and react to the exit code:
+
+| Exit code | Meaning                                                                               |
+| --------- | ------------------------------------------------------------------------------------- |
+| 0         | Success                                                                               |
+| 1         | Unexpected error                                                                      |
+| 2         | Not a YouTube URL or video ID, or a wrong command (unknown option, invalid value)     |
+| 3         | Video, captions or language not available                                             |
+| 4         | Blocked by YouTube (bot check, rate limit, PO token, consent); do not retry in a loop |
+| 5         | Network error or timeout; retry once                                                  |
+| 6         | Unexpected response from YouTube; a newer ReadTube version may be needed              |
+| 130       | Interrupted                                                                           |
+
+Errors go to stderr as `readtube: <message>`. Errors about the video or YouTube end with a code such as
+`[LANGUAGE_NOT_AVAILABLE]`; usage errors suggest `readtube --help` instead.
 
 ## Rules
 
-The full instructions for agents, including how to pick the output, handle languages and react to each exit code, are
-in [`skills/readtube/SKILL.md`](skills/readtube/SKILL.md). Agents that support skills in the `SKILL.md` format can use
+The full instructions for agents, including how to pick the output, handle languages and react to each error, are in
+[`skills/readtube/SKILL.md`](skills/readtube/SKILL.md). Agents that support skills in the `SKILL.md` format can use
 that folder as a skill. The most important rules:
 
 - Answer only from the transcript, and keep the video's title and link so the user can check the source.

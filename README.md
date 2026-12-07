@@ -27,21 +27,22 @@ so instead of guessing.
 
 ## 🎯 What it's for
 
-| You want to…                                  | Run                                                                    |
-| --------------------------------------------- | ---------------------------------------------------------------------- |
-| Summarize a video or ask an AI about it       | `readtube "URL" --format markdown \| claude -p "Summarize this video"` |
-| Quote what was said, with links to the moment | `readtube "URL" --format markdown --timestamps`                        |
-| Download subtitles                            | `readtube "URL" --format srt --output subtitles.srt`                   |
-| See which caption languages a video has       | `readtube "URL" --list`                                                |
-| Get the title, channel, duration and chapters | `readtube "URL" --metadata`                                            |
-| Let Claude Code read videos for you           | [Claude Code plugin](#claude-code-plugin)                              |
-| Let another AI agent use it                   | [`llms-install.md`](llms-install.md)                                   |
-| Use transcripts in your own code              | [Library](#-library)                                                   |
+| You want to…                                  | Run                                                                                  |
+| --------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Summarize a video or ask an AI about it       | `readtube "URL" --format markdown`, then give it to the AI ([examples](#-ai-agents)) |
+| Quote what was said, with links to the moment | `readtube "URL" --format markdown --timestamps`                                      |
+| Download subtitles                            | `readtube "URL" --format srt --output subtitles.srt`                                 |
+| See which caption languages a video has       | `readtube "URL" --list`                                                              |
+| Get the title, channel, duration and chapters | `readtube "URL" --metadata`                                                          |
+| Let Claude Code read videos for you           | [Claude Code plugin](#claude-code-plugin)                                            |
+| Let another AI agent use it                   | [`llms-install.md`](llms-install.md)                                                 |
+| Use transcripts in your own code              | [Library](#-library)                                                                 |
 
 ## Features
 
 - **📝 Agent-friendly output** – plain text and Markdown built for LLM context windows, plus JSON, SRT and WebVTT
-- **🌍 Predictable language selection** – original language by default, ordered preferences, manual vs. automatic captions
+- **🌍 Predictable language selection** – original language by default, ordered preferences, manual vs. automatic
+  captions
 - **🧹 Clean text** – HTML entities decoded, formatting tags removed, whitespace normalized, duplicated cues merged
 - **🛑 Typed errors** – machine-readable error codes for every failure, with actionable messages
 - **🔒 Safe for servers** – never fetches user-supplied URLs; requests are built from a validated video ID
@@ -75,9 +76,12 @@ npm install --global readtube
 Or run it without installing:
 
 ```bash
-npx readtube "https://youtu.be/jNQXAC9IVRw"
-bunx readtube "https://youtu.be/jNQXAC9IVRw"
+npx readtube@0.3.0 "https://youtu.be/jNQXAC9IVRw"
+bunx readtube@0.3.0 "https://youtu.be/jNQXAC9IVRw"
 ```
+
+Keep the exact version: npx can keep running a cached older version when you leave it out or use a tag such as
+`@latest`.
 
 On macOS and Linux, install the standalone executable (no Node.js or Bun required) with
 [Homebrew](https://brew.sh):
@@ -475,7 +479,8 @@ claude plugin uninstall readtube@readtube
 ### Other agents
 
 Agents with shell access can call the CLI directly; exit codes and `[ERROR_CODE]` messages on stderr make failures
-easy to handle. [`llms-install.md`](llms-install.md) tells an agent how to install and use ReadTube. In your own agent or tool server, use the library:
+easy to handle. [`llms-install.md`](llms-install.md) tells an agent how to install and use ReadTube. In your own agent
+or tool server, use the library:
 
 ```typescript
 import { formatTranscript, getTranscript, isReadTubeError } from "readtube";
@@ -524,11 +529,12 @@ CLI entry point.
 
 ### What has been verified against live YouTube
 
-Verified on 2026-12-04 from a residential connection, using ReadTube itself (Bun live tests and the built CLI on Node.js):
+Verified on 2026-12-04 from a residential connection, using ReadTube itself (Bun live tests and the built CLI on
+Node.js):
 
 - Manual captions in the original language, automatic captions, explicit languages and regional fallback (`de` →
-  `de-DE`), Czech videos with automatic captions only, auto-dubbed videos, track listing, metadata, text/Markdown/JSON/SRT/WebVTT output,
-  stdin input, pipes closing early, timeout and Ctrl+C handling.
+  `de-DE`), Czech videos with automatic captions only, auto-dubbed videos, track listing, metadata,
+  text/Markdown/JSON/SRT/WebVTT output, stdin input, pipes closing early, timeout and Ctrl+C handling.
 - Machine translation: refused with HTTP 429 and reported as `TRANSLATION_NOT_AVAILABLE`.
 
 Tested with fixtures only: cookie consent pages, CAPTCHA pages, bot checks, age restrictions, unavailable videos,
@@ -558,9 +564,12 @@ See [AGENTS.md](AGENTS.md) for architecture and conventions.
 ### Releasing
 
 ```bash
-npm version patch      # bumps package.json, src/version.ts and the plugin manifest, commits and tags
+npm version patch      # bumps the version everywhere (package.json, plugin, pinned npx commands), commits, tags
 git push --follow-tags # the publish workflow tests, publishes to npm and creates a GitHub Release with binaries
 ```
+
+Before `npm version`, give the new version its section in `CHANGELOG.md`: the GitHub Release shows that section, and
+the workflow stops without it.
 
 The release workflow publishes with npm provenance through
 [trusted publishing](https://docs.npmjs.com/trusted-publishers) (OIDC), so no npm token is stored in the repository.

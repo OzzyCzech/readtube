@@ -66,9 +66,33 @@ jobs:
             npm publish --provenance --access public --ignore-scripts
           fi
 
+      # The release text is the version's section of CHANGELOG.md; GitHub appends the generated notes.
+      - name: Release notes from the changelog
+        run: |
+          notes="$RUNNER_TEMP/release-notes.md"
+          : > "$notes"
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            version="${GITHUB_REF_NAME#v}"
+            # GitHub shows every line break of a release, so join wrapped list items into one line.
+            awk -v heading="## [$version]" '
+              index($0, heading) == 1 { found = 1; next }
+              found && /^## \[/ { exit }
+              found && /^  +[^ -]/ && line != "" { sub(/^ +/, ""); line = line " " $0; next }
+              found && /^$/ { if (line != "") print line; line = ""; print; next }
+              found { if (line != "") print line; line = $0 }
+              END { if (line != "") print line }
+            ' CHANGELOG.md > "$notes"
+            if ! grep -q '[^[:space:]]' "$notes"; then
+              echo "::error::CHANGELOG.md has no section for $version."
+              exit 1
+            fi
+          fi
+          cat "$notes"
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
         with:
+          body_path: ${{ runner.temp }}/release-notes.md
           generate_release_notes: true
           files: |
             dist/bin/*.tar.gz

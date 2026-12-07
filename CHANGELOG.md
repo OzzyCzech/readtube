@@ -5,6 +5,25 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-07
+
+### Added
+
+- `llms-install.md`: how AI agents other than Claude Code install and run ReadTube.
+- README: a task overview at the top ("What it's for").
+
+### Fixed
+
+- `npm version` could corrupt the pinned npx version for a pre-release with a hyphen (`1.0.0-rc-1`), and could
+  leave files half-updated when one of them had no pin. It now checks every file before writing any.
+- The README's `npx` and `bunx` examples pin the exact version, like the skill.
+- The skill and the agent guide describe all exit codes: exit 2 also means a wrong command, and exit 1 an unexpected
+  error.
+
+### Changed
+
+- GitHub Releases show the version's section of this changelog.
+
 ## [0.3.0] - 2026-12-07
 
 ### Changed
@@ -70,7 +89,8 @@ Published as `@ozzyczech/captio`; npm rejected the unscoped name.
 - `captio` CLI with stdin input, file output, track listing, metadata, verbose mode and meaningful exit codes.
 - Standalone executables for macOS and Linux (x64, arm64) and Windows (x64) via `bun build --compile`.
 
-[Unreleased]: https://github.com/OzzyCzech/readtube/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/OzzyCzech/readtube/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/OzzyCzech/readtube/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/OzzyCzech/readtube/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/OzzyCzech/readtube/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/OzzyCzech/readtube/compare/v0.1.1...v0.2.0

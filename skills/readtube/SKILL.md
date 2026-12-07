@@ -55,9 +55,12 @@ instead of loading everything at once; the chapter headings show where each part
 
 ## Errors
 
-Errors go to stderr as `readtube: <message> [CODE]`. React to the exit code:
+Errors go to stderr as `readtube: <message>`; errors about the video or YouTube end with a `[CODE]`. React to the
+exit code:
 
-- **2** Not a YouTube video URL or ID: ask the user for a valid link.
+- **1** Unexpected error: tell the user.
+- **2** Not a YouTube video URL or ID: ask the user for a valid link. A wrong command (unknown option, invalid value)
+  also exits with 2 and suggests `readtube --help`: fix the command.
 - **3** Video, captions or language not available: tell the user. For `LANGUAGE_NOT_AVAILABLE`, offer the languages
   from the message. For `TRANSCRIPTS_DISABLED`, explain that ReadTube cannot transcribe audio.
 - **4** Blocked by YouTube (bot check, rate limit, PO token, consent): tell the user. Do not retry in a loop; it
