@@ -33,13 +33,16 @@ lives in the CLI.
 
 ## What has been verified against live YouTube
 
-Verified on 2026-12-04 from a residential connection, using ReadTube itself (Bun live tests and the built CLI on
-Node.js):
+Verified on 2026-12-07 from a residential connection, using ReadTube 0.4.0 itself (the Bun live tests, the built CLI
+on Node.js and the published package through npx):
 
 - Manual captions in the original language, automatic captions, explicit languages and regional fallback (`de` →
-  `de-DE`), Czech videos with automatic captions only, auto-dubbed videos, track listing, metadata,
-  text/Markdown/JSON/SRT/WebVTT output, stdin input, pipes closing early, timeout and Ctrl+C handling.
+  `de-DE`), auto-dubbed videos, track listing, metadata, text and Markdown output, several videos in one call and the
+  cache.
 - Machine translation: refused with HTTP 429 and reported as `TRANSLATION_NOT_AVAILABLE`.
+
+Last verified on 2026-12-04: Czech videos with automatic captions only, JSON/SRT/WebVTT output, stdin input, pipes
+closing early, timeout and Ctrl+C handling.
 
 Tested with fixtures only: cookie consent pages, CAPTCHA pages, bot checks, age restrictions, unavailable videos,
 PO-token caption URLs, rate limiting, retries, XML caption formats and successful machine translation. The fixtures are

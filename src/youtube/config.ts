@@ -2,7 +2,7 @@
  * Everything that depends on YouTube's current (unofficial) API lives here,
  * so it can be updated in one place when YouTube changes something.
  *
- * Last verified against live YouTube responses: 2026-12-04.
+ * Last verified against live YouTube responses: 2026-12-07.
  */
 
 /** Origin of every request ReadTube makes. URLs are always built from a validated video ID. */
