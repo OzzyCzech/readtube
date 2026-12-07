@@ -5,6 +5,10 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Changed
+
+- New icon: a shell prompt on a phosphor screen, with the play button as the prompt.
+
 ## [0.3.1] - 2026-12-07
 
 ### Added
