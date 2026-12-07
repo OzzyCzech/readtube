@@ -1,13 +1,13 @@
 name: CI Tests
 
 # Tags are left out: the publish workflow tests the release itself. Changes that touch only these files need no CI;
-# README.md, SKILL.md and llms-install.md are tested, because a unit test checks the npx version pinned in them.
+# README.md, SKILL.md and llms-install.md are tested, because a unit test checks the npx version pinned in them,
+# and brand/ is tested, because Biome lints its SVGs.
 on:
   push:
     branches: ["**"]
     paths-ignore:
       - "docs/**"
-      - "brand/**"
       - "evals/**"
       - "AGENTS.md"
       - "CHANGELOG.md"
@@ -15,7 +15,6 @@ on:
   pull_request:
     paths-ignore:
       - "docs/**"
-      - "brand/**"
       - "evals/**"
       - "AGENTS.md"
       - "CHANGELOG.md"
