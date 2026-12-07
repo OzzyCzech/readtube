@@ -7,7 +7,7 @@ constraints and conventions; read it before changing code.
 bun install            # also builds dist/
 bun run dev -- "URL"   # run the CLI from source
 bun run test           # typecheck + unit tests (no network)
-bun run test:live      # live tests against YouTube (~25 requests; also weekly in CI)
+bun run test:live      # live tests against YouTube (manual only, ~20 requests)
 bun run test:smoke     # pack, install and run under Node.js, Bun and Deno
 bun run test:skill     # evals of the Claude Code skill (manual only, live YouTube, costs API usage)
 bun run format         # Biome format + lint
