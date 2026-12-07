@@ -65,7 +65,7 @@
 		"test:skill": "claude plugin eval . --no-publish --allow-tools 'Bash(npx -y readtube@*)' 'WebFetch(domain:registry.npmjs.org)' 'WebFetch(domain:www.youtube.com)'",
 		"format": "biome check --write .",
 		"format:check": "biome check .",
-		"version": "bun scripts/sync-version.ts && git add src/version.ts .claude-plugin/plugin.json skills/readtube/SKILL.md"
+		"version": "bun scripts/sync-version.ts && git add src/version.ts .claude-plugin/plugin.json skills/readtube/SKILL.md llms-install.md"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.6.10",

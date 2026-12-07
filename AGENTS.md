@@ -9,7 +9,7 @@ InnerTube API and formats them as text, Markdown, JSON, SRT or WebVTT. No audio/
 no AI rewriting of transcripts.
 
 Out of scope until a real use case needs it: web app, REST API, MCP server, database, caching, auth, a provider or
-plugin architecture inside the library, other video platforms.
+plugin architecture inside the library, other video platforms, whole channels or playlists.
 
 ## Commands
 
@@ -47,6 +47,7 @@ src/
 
 .claude-plugin/           Claude Code plugin and marketplace manifests (plugin version synced from package.json)
 skills/readtube/SKILL.md    agent skill: runs the CLI via `npx -y readtube@<version>`
+llms-install.md           install and usage guide for other AI agents (points to the skill for the rules)
 evals/                    `claude plugin eval` cases for the skill (prompt.md + graders/*.md per case)
 brand/                    icon.svg (master) and icon.png (1024 px render, the plugin icon)
 ```
@@ -75,7 +76,8 @@ Retrieval flow for one operation (one `Session`, at most 3 requests):
   translate silently.
 - **Errors** are always `ReadTubeError` with a `ReadTubeErrorCode`; keep `cause`, `videoId`, `status` where known.
   New failure modes get a code mapping in `src/cli/run.ts` (`EXIT_BY_CODE`) and a row in the README table.
-- **The skill follows the CLI.** When flags, formats or exit codes change, update `skills/readtube/SKILL.md`.
+- **The skill follows the CLI.** When flags, formats or exit codes change, update `skills/readtube/SKILL.md` and
+  `llms-install.md`.
   Biome skips that file because its formatter breaks the YAML frontmatter. Claude Code caches installed plugins by
   the `plugin.json` version, so skill changes reach users with the next release. The skill runs the CLI of the same
   version (`npx -y readtube@<version>`, written by `scripts/sync-version.ts`), never `@latest`: npx caches

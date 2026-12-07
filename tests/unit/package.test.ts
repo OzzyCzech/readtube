@@ -27,6 +27,11 @@ describe("package", () => {
 		);
 		expect(runs).toEqual([pkg.version, pkg.version]);
 		expect(skill).toContain(`allowed-tools: Bash(npx -y ${pkg.name}@${pkg.version}:*)`);
+		const guide = readFileSync(join(root, "llms-install.md"), "utf8");
+		const pins = [...guide.matchAll(new RegExp(`${pkg.name}@(\\d[\\w.-]*)`, "g"))].map(
+			(match) => match[1],
+		);
+		expect(pins).toEqual([pkg.version]);
 	});
 
 	test("exports the documented API", () => {

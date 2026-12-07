@@ -17,12 +17,26 @@
 ReadTube is a TypeScript library and CLI that retrieves the **existing captions** of YouTube videos — manually created
 subtitles and YouTube's automatically generated ones — and turns them into clean text, Markdown, JSON, SRT or WebVTT.
 
-ReadTube does **not** transcribe audio. It never downloads video or audio and does no speech recognition: if a video has no
-captions on YouTube, there is nothing to retrieve.
+It is free and runs on your machine: no account, no API key and no AI in between. ReadTube does **not** transcribe
+audio. It never downloads video or audio and does no speech recognition: if a video has no captions on YouTube, it says
+so instead of guessing.
 
 > [!WARNING]
 > ReadTube uses YouTube's unofficial, undocumented interfaces (the InnerTube API used by YouTube's own apps). They can
 > change at any time without notice, and ReadTube may stop working until it is updated.
+
+## 🎯 What it's for
+
+| You want to…                                  | Run                                                                    |
+| --------------------------------------------- | ---------------------------------------------------------------------- |
+| Summarize a video or ask an AI about it       | `readtube "URL" --format markdown \| claude -p "Summarize this video"` |
+| Quote what was said, with links to the moment | `readtube "URL" --format markdown --timestamps`                        |
+| Download subtitles                            | `readtube "URL" --format srt --output subtitles.srt`                   |
+| See which caption languages a video has       | `readtube "URL" --list`                                                |
+| Get the title, channel, duration and chapters | `readtube "URL" --metadata`                                            |
+| Let Claude Code read videos for you           | [Claude Code plugin](#claude-code-plugin)                              |
+| Let another AI agent use it                   | [`llms-install.md`](llms-install.md)                                   |
+| Use transcripts in your own code              | [Library](#-library)                                                   |
 
 ## Features
 
@@ -461,7 +475,7 @@ claude plugin uninstall readtube@readtube
 ### Other agents
 
 Agents with shell access can call the CLI directly; exit codes and `[ERROR_CODE]` messages on stderr make failures
-easy to handle. In your own agent or tool server, use the library:
+easy to handle. [`llms-install.md`](llms-install.md) tells an agent how to install and use ReadTube. In your own agent or tool server, use the library:
 
 ```typescript
 import { formatTranscript, getTranscript, isReadTubeError } from "readtube";
