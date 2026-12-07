@@ -5,6 +5,11 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Changed
+
+- The README is shorter: the CLI and library references, formats and languages, AI agents and limitations moved to
+  `docs/`, development and releasing to `CONTRIBUTING.md`.
+
 ## [0.4.0] - 2026-12-07
 
 ### Added
@@ -55,8 +60,9 @@ All notable changes to this project are documented in this file. The format foll
     `ReadTubeErrorCode`, `CaptioErrorOptions` → `ReadTubeErrorOptions`. Error messages start with `readtube:`.
   - Homebrew: `brew install ozzyczech/tap/readtube`. To move an installed `captio`, run
     `brew trust --formula ozzyczech/tap/readtube` (Homebrew trusts tap formulae by name), then `brew upgrade captio`.
-  - Claude Code plugin: `readtube@readtube`. Remove the old plugin and marketplace and add the new ones (see the
-    README).
+  - Claude Code plugin: `readtube@readtube`. Remove the old plugin and marketplace
+    (`claude plugin uninstall captio@captio`, `claude plugin marketplace remove captio`) and add the new ones (see
+    [docs/agents.md](docs/agents.md)).
   - Repository: `OzzyCzech/readtube`. GitHub redirects the old URLs.
 
 ## [0.2.1] - 2026-12-05

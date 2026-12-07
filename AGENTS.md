@@ -51,6 +51,7 @@ skills/readtube/SKILL.md    agent skill: runs the CLI via `npx -y readtube@<vers
 llms-install.md           install and usage guide for other AI agents (points to the skill for the rules)
 evals/                    `claude plugin eval` cases for the skill (prompt.md + graders/*.md per case)
 brand/                    icon.svg (master) and icon.png (1024 px render, the plugin icon)
+docs/                     user docs: cli, library, transcripts (formats, languages), agents, limitations
 ```
 
 Retrieval flow for one operation (one `Session`, at most 3 requests):
@@ -76,15 +77,16 @@ Retrieval flow for one operation (one `Session`, at most 3 requests):
 - **Don't fabricate.** Omit metadata YouTube does not provide. Never return a language that was not requested, never
   translate silently.
 - **Errors** are always `ReadTubeError` with a `ReadTubeErrorCode`; keep `cause`, `videoId`, `status` where known.
-  New failure modes get a code mapping in `src/cli/run.ts` (`EXIT_BY_CODE`) and a row in the README table.
+  New failure modes get a code mapping in `src/cli/run.ts` (`EXIT_BY_CODE`) and a row in the error table of
+  `docs/library.md`.
 - **Cache.** Only the CLI caches: `run.ts` gets a `Cache` through `CliIo` (absent means off, as in tests), and
   `cache.ts` stores it on disk. The key holds the version, the video ID and every option that selects the track;
   formatting options are not part of it. Failures are never cached, and any cache error counts as a miss.
   Unit tests never touch the real cache directory.
 - **Several videos** are fetched one after another, never in parallel, and a block (exit 4) stops the rest.
   One video must produce exactly the output it did before.
-- **The skill follows the CLI.** When flags, formats or exit codes change, update `skills/readtube/SKILL.md` and
-  `llms-install.md`.
+- **The skill and the docs follow the CLI.** When flags, formats or exit codes change, update
+  `skills/readtube/SKILL.md`, `llms-install.md` and `docs/cli.md`.
   Biome skips SKILL.md because its formatter breaks the YAML frontmatter. Claude Code caches installed plugins by
   the `plugin.json` version, so skill changes reach users with the next release. The skill runs the CLI of the same
   version (`npx -y readtube@<version>`, written by `scripts/sync-version.ts`), never `@latest`: npx caches
@@ -98,8 +100,8 @@ Retrieval flow for one operation (one `Session`, at most 3 requests):
 - **Brand.** `brand/icon.svg` is the master. After changing it, re-render the PNG (the plugin icon must be a PNG):
   `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars
   --default-background-color=00000000 --window-size=1024,1024 --screenshot="$PWD/brand/icon.png" "file://$PWD/brand/icon.svg"`.
-- **YouTube changes** go into `src/youtube/config.ts`. Update the "last verified" date there and the README section
-  on live verification when you re-verify.
+- **YouTube changes** go into `src/youtube/config.ts`. Update the "last verified" date there and the live
+  verification section of `docs/limitations.md` when you re-verify.
 
 ## Code style
 
@@ -126,6 +128,6 @@ in the files that `scripts/version-pin.ts` lists) → `git push --follow-tags`. 
 `.github/workflows/publish.yml`: test, compile binaries, `npm publish --provenance` (trusted publishing, no token;
 skipped when the version is already on npm), GitHub Release with archives, `SHA256SUMS` and the version's
 `CHANGELOG.md` section, then the Homebrew formula (`scripts/homebrew-formula.ts`) pushed to `OzzyCzech/homebrew-tap`
-with the `HOMEBREW_TAP_DEPLOY_KEY` deploy key. Trusted publishing is configured on npm (see README); a release needs
+with the `HOMEBREW_TAP_DEPLOY_KEY` deploy key. Trusted publishing is configured on npm (see `CONTRIBUTING.md`); a release needs
 a `CHANGELOG.md` section for its version.
 Never publish or push tags unless the maintainer asks.
