@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { CaptioError } from "../../src/errors.js";
+import { ReadTubeError } from "../../src/errors.js";
 import { selectTrack } from "../../src/transcript.js";
 import type { TranscriptOptions } from "../../src/types.js";
 import {
@@ -34,13 +34,13 @@ function pick(captions: CaptionInfo, options: TranscriptOptions = {}): string {
 	return `${selected.languageCode}:${selected.isGenerated ? "asr" : "manual"}${translation ? `→${translation.languageCode}` : ""}`;
 }
 
-function errorOf(captions: CaptionInfo, options: TranscriptOptions): CaptioError {
+function errorOf(captions: CaptionInfo, options: TranscriptOptions): ReadTubeError {
 	try {
 		selectTrack(captions, options, "x");
 	} catch (error) {
-		if (error instanceof CaptioError) return error;
+		if (error instanceof ReadTubeError) return error;
 	}
-	throw new Error("expected a CaptioError");
+	throw new Error("expected a ReadTubeError");
 }
 
 describe("selectTrack", () => {

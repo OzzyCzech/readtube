@@ -1,5 +1,5 @@
 ---
-description: "A Shorts link triggers the skill. The ID is a regular video: Captio reads only the ID."
+description: "A Shorts link triggers the skill. The ID is a regular video: ReadTube reads only the ID."
 allowed_tools: [Skill, Read, Grep]
 max_turns: 15
 timeout_seconds: 600

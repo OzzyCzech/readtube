@@ -1,4 +1,4 @@
-import { CaptioError } from "../errors.js";
+import { ReadTubeError } from "../errors.js";
 import { SHORT_LINK_HOSTS, VIDEO_ID_PATTERN, YOUTUBE_HOSTS } from "./config.js";
 
 /** URL path prefixes that are followed by the video ID. */
@@ -10,7 +10,7 @@ const ID_PATH_PREFIXES = ["shorts", "embed", "live", "v", "e"];
  * Accepts watch, `youtu.be`, Shorts, embed and live URLs, with or without a scheme
  * and with any extra query parameters. Only YouTube hostnames are accepted.
  *
- * @throws {CaptioError} `INVALID_VIDEO_ID` when no valid ID can be extracted.
+ * @throws {ReadTubeError} `INVALID_VIDEO_ID` when no valid ID can be extracted.
  */
 export function parseVideoId(input: string): string {
 	const value = String(input ?? "").trim();
@@ -19,7 +19,7 @@ export function parseVideoId(input: string): string {
 	const id = idFromUrl(value);
 	if (id !== undefined && VIDEO_ID_PATTERN.test(id)) return id;
 
-	throw new CaptioError(
+	throw new ReadTubeError(
 		"INVALID_VIDEO_ID",
 		value === ""
 			? "No video URL or ID was provided."

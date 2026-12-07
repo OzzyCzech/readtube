@@ -1,11 +1,11 @@
 import { parseArgs } from "node:util";
 import {
-	type CaptioErrorCode,
 	formatTranscript,
 	getTranscript,
 	getVideoMetadata,
-	isCaptioError,
+	isReadTubeError,
 	listTranscripts,
+	type ReadTubeErrorCode,
 	TRANSCRIPT_FORMATS,
 	type TranscriptFormat,
 	type TranscriptOptions,
@@ -26,7 +26,7 @@ export const EXIT = {
 	ABORTED: 130,
 } as const;
 
-const EXIT_BY_CODE: Record<CaptioErrorCode, number> = {
+const EXIT_BY_CODE: Record<ReadTubeErrorCode, number> = {
 	INVALID_VIDEO_ID: EXIT.USAGE,
 	VIDEO_UNAVAILABLE: EXIT.NOT_FOUND,
 	TRANSCRIPTS_DISABLED: EXIT.NOT_FOUND,
@@ -56,11 +56,11 @@ export interface CliIo {
 	signal?: AbortSignal;
 }
 
-export const HELP = `captio – video transcripts for humans and AI agents
+export const HELP = `readtube – YouTube transcript and subtitle downloader for humans and AI agents
 
 Usage:
-  captio <url-or-id> [options]
-  echo <url-or-id> | captio [options]
+  readtube <url-or-id> [options]
+  echo <url-or-id> | readtube [options]
 
 Options:
   -l, --lang <codes>       Preferred languages in order, comma-separated (e.g. cs,en)
@@ -80,7 +80,7 @@ Options:
   -V, --version            Show the version
 
 Without --lang, the video's original language is used. Video IDs starting
-with "-" can be passed after "--": captio -- -abcdefghij
+with "-" can be passed after "--": readtube -- -abcdefghij
 
 Exit codes:
   0 success                      4 blocked by YouTube (bot check, rate limit,
@@ -90,10 +90,10 @@ Exit codes:
     language not available       130 interrupted
 
 Examples:
-  captio https://youtu.be/jNQXAC9IVRw
-  captio jNQXAC9IVRw --lang cs,en --format markdown
-  captio "URL" --format json | jq '.segments | length'
-  captio "URL" --format markdown | claude -p "Summarize this video"
+  readtube https://youtu.be/jNQXAC9IVRw
+  readtube jNQXAC9IVRw --lang cs,en --format markdown
+  readtube "URL" --format json | jq '.segments | length'
+  readtube "URL" --format markdown | claude -p "Summarize this video"
 `;
 
 const FORMAT_ALIASES: Record<string, TranscriptFormat> = {
@@ -154,7 +154,7 @@ export async function run(argv: string[], io: CliIo): Promise<number> {
 		const input = positionals[0] ?? (await readInput(io));
 		const format = resolveFormat(values.format, values.output);
 		const timeout = parseTimeout(values.timeout);
-		const debug = verbose ? (message: string) => io.stderr(`captio: ${message}\n`) : undefined;
+		const debug = verbose ? (message: string) => io.stderr(`readtube: ${message}\n`) : undefined;
 
 		const request = {
 			...(timeout === undefined ? {} : { timeout }),
@@ -211,17 +211,17 @@ export async function run(argv: string[], io: CliIo): Promise<number> {
 }
 
 function report(error: unknown, io: CliIo, verbose: boolean): number {
-	if (isCaptioError(error)) {
-		io.stderr(`captio: ${error.message} [${error.code}]\n`);
+	if (isReadTubeError(error)) {
+		io.stderr(`readtube: ${error.message} [${error.code}]\n`);
 		if (verbose && error.cause !== undefined)
-			io.stderr(`captio: cause: ${describe(error.cause)}\n`);
+			io.stderr(`readtube: cause: ${describe(error.cause)}\n`);
 		return EXIT_BY_CODE[error.code] ?? EXIT.ERROR;
 	}
 	if (error instanceof UsageError || isParseArgsError(error)) {
-		io.stderr(`captio: ${(error as Error).message}\nRun "captio --help" for usage.\n`);
+		io.stderr(`readtube: ${(error as Error).message}\nRun "readtube --help" for usage.\n`);
 		return EXIT.USAGE;
 	}
-	io.stderr(`captio: unexpected error: ${describe(error)}\n`);
+	io.stderr(`readtube: unexpected error: ${describe(error)}\n`);
 	if (verbose && error instanceof Error && error.stack) io.stderr(`${error.stack}\n`);
 	return EXIT.ERROR;
 }

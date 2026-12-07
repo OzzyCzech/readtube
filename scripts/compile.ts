@@ -26,7 +26,7 @@ if (unknown.length > 0) {
 
 mkdirSync("dist/bin", { recursive: true });
 for (const target of requested.length > 0 ? requested : TARGETS) {
-	const outfile = `dist/bin/captio-${target}${target.startsWith("windows") ? ".exe" : ""}`;
+	const outfile = `dist/bin/readtube-${target}${target.startsWith("windows") ? ".exe" : ""}`;
 	const result = Bun.spawnSync(
 		[
 			"bun",

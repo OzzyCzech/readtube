@@ -1,6 +1,6 @@
 /**
  * Live tests against YouTube. They verify that YouTube's current API still works with
- * Captio and are skipped unless CAPTIO_LIVE=1 is set:
+ * ReadTube and are skipped unless READTUBE_LIVE=1 is set:
  *
  *   bun run test:live
  *
@@ -12,11 +12,11 @@ import {
 	formatTranscript,
 	getTranscript,
 	getVideoMetadata,
-	isCaptioError,
+	isReadTubeError,
 	listTranscripts,
 } from "../../src/index.js";
 
-const live = process.env.CAPTIO_LIVE === "1";
+const live = process.env.READTUBE_LIVE === "1";
 const timeout = 30_000;
 
 /** "Me at the zoo": manual English and German captions, no automatic captions. */
@@ -106,7 +106,7 @@ describe.skipIf(!live)("live YouTube", () => {
 				expect(transcript.isTranslated).toBe(true);
 				console.log("machine translation works again");
 			} catch (error) {
-				expect(isCaptioError(error, "TRANSLATION_NOT_AVAILABLE")).toBe(true);
+				expect(isReadTubeError(error, "TRANSLATION_NOT_AVAILABLE")).toBe(true);
 			}
 		},
 		timeout,

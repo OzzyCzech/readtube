@@ -109,12 +109,12 @@ jobs:
       - name: Run the binary
         shell: bash
         run: |
-          bin=bin/captio-${{ matrix.target }}
+          bin=bin/readtube-${{ matrix.target }}
           if [ -f "$bin.exe" ]; then bin="$bin.exe"; fi
           chmod +x "$bin"
           expected=$(node -p 'require("./package.json").version')
           actual=$("$bin" --version | tr -d '\r')
-          echo "captio --version: $actual"
+          echo "readtube --version: $actual"
           test "$actual" = "$expected"
           "$bin" --help > /dev/null
           code=0

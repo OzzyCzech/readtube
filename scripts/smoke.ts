@@ -1,6 +1,6 @@
 /**
  * Packs the library like `npm publish` would, installs the tarball into a temporary
- * project and runs tests/smoke/smoke.mjs under Node.js, Bun and Deno, plus the `captio` bin.
+ * project and runs tests/smoke/smoke.mjs under Node.js, Bun and Deno, plus the `readtube` bin.
  *
  *   bun scripts/smoke.ts
  *
@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const { version } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
-const dir = mkdtempSync(join(tmpdir(), "captio-smoke-"));
+const dir = mkdtempSync(join(tmpdir(), "readtube-smoke-"));
 const PROXY_SUPPORT =
 	"process.exit(typeof require('node:http').setGlobalProxyFromEnv === 'function' ? 0 : 1)";
 
@@ -60,7 +60,7 @@ try {
 
 	writeFileSync(
 		join(dir, "package.json"),
-		JSON.stringify({ name: "captio-smoke", private: true, type: "module" }),
+		JSON.stringify({ name: "readtube-smoke", private: true, type: "module" }),
 	);
 	run(
 		["npm", "install", "--no-audit", "--no-fund", "--ignore-scripts", `./${packed.filename}`],
@@ -86,17 +86,19 @@ try {
 		dir,
 		"node_modules",
 		".bin",
-		process.platform === "win32" ? "captio.cmd" : "captio",
+		process.platform === "win32" ? "readtube.cmd" : "readtube",
 	);
 	const printed = run([bin, "--version"], dir).trim();
 	if (printed !== version)
-		throw new Error(`captio --version printed "${printed}", expected "${version}"`);
-	console.log(`✓ bin: captio --version → ${printed}`);
+		throw new Error(`readtube --version printed "${printed}", expected "${version}"`);
+	console.log(`✓ bin: readtube --version → ${printed}`);
 
 	if (Bun.spawnSync(["node", "-e", PROXY_SUPPORT]).exitCode === 0) {
 		const seen = await requestsThroughProxy(bin);
 		if (!seen.some((line) => line.startsWith("CONNECT www.youtube.com:443 "))) {
-			throw new Error(`captio ignored HTTPS_PROXY; the proxy saw: ${seen.join(", ") || "nothing"}`);
+			throw new Error(
+				`readtube ignored HTTPS_PROXY; the proxy saw: ${seen.join(", ") || "nothing"}`,
+			);
 		}
 		console.log("✓ bin: requests go through HTTPS_PROXY");
 	} else {

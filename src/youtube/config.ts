@@ -5,7 +5,7 @@
  * Last verified against live YouTube responses: 2026-12-04.
  */
 
-/** Origin of every request Captio makes. URLs are always built from a validated video ID. */
+/** Origin of every request ReadTube makes. URLs are always built from a validated video ID. */
 export const YOUTUBE_ORIGIN = "https://www.youtube.com";
 
 /** Hostnames accepted in user-supplied video URLs. */

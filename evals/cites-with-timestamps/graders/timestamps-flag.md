@@ -1,5 +1,5 @@
 ---
 type: tool_used
 tool: Bash
-input_match: 'captio@\d+\.\d+\.\d+ .*(--timestamps|-t\b)'
+input_match: 'readtube@\d+\.\d+\.\d+ .*(--timestamps|-t\b)'
 ---

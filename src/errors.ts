@@ -1,8 +1,8 @@
 /**
- * Machine-readable error codes. Every error thrown by Captio is a {@link CaptioError}
+ * Machine-readable error codes. Every error thrown by ReadTube is a {@link ReadTubeError}
  * carrying one of these codes.
  */
-export type CaptioErrorCode =
+export type ReadTubeErrorCode =
 	/** The input is not a YouTube video ID or a supported YouTube URL. */
 	| "INVALID_VIDEO_ID"
 	/** The video does not exist, is private, or cannot be played. */
@@ -23,7 +23,7 @@ export type CaptioErrorCode =
 	| "IP_BLOCKED"
 	/** YouTube answered with HTTP 429 Too Many Requests. */
 	| "RATE_LIMITED"
-	/** The caption URL requires a Proof of Origin token, which Captio does not generate. */
+	/** The caption URL requires a Proof of Origin token, which ReadTube does not generate. */
 	| "PO_TOKEN_REQUIRED"
 	/** The request failed at the network level or with an unexpected HTTP status. */
 	| "NETWORK_ERROR"
@@ -33,10 +33,10 @@ export type CaptioErrorCode =
 	| "ABORTED"
 	/** YouTube returned an empty or malformed response. */
 	| "INVALID_RESPONSE"
-	/** The response no longer has the structure Captio expects. */
+	/** The response no longer has the structure ReadTube expects. */
 	| "API_CHANGED";
 
-export interface CaptioErrorOptions {
+export interface ReadTubeErrorOptions {
 	cause?: unknown;
 	videoId?: string;
 	/** HTTP status code of the failed response. */
@@ -47,16 +47,16 @@ export interface CaptioErrorOptions {
 	availableLanguages?: string[];
 }
 
-/** The single error type thrown by Captio. Check `code` to handle specific failures. */
-export class CaptioError extends Error {
-	override readonly name = "CaptioError";
-	readonly code: CaptioErrorCode;
+/** The single error type thrown by ReadTube. Check `code` to handle specific failures. */
+export class ReadTubeError extends Error {
+	override readonly name = "ReadTubeError";
+	readonly code: ReadTubeErrorCode;
 	readonly videoId?: string;
 	readonly status?: number;
 	readonly retryAfter?: number;
 	readonly availableLanguages?: string[];
 
-	constructor(code: CaptioErrorCode, message: string, options: CaptioErrorOptions = {}) {
+	constructor(code: ReadTubeErrorCode, message: string, options: ReadTubeErrorOptions = {}) {
 		super(message, options.cause === undefined ? undefined : { cause: options.cause });
 		this.code = code;
 		if (options.videoId !== undefined) this.videoId = options.videoId;
@@ -68,7 +68,7 @@ export class CaptioError extends Error {
 	}
 }
 
-/** Type guard for {@link CaptioError}, optionally narrowed to a specific code. */
-export function isCaptioError(error: unknown, code?: CaptioErrorCode): error is CaptioError {
-	return error instanceof CaptioError && (code === undefined || error.code === code);
+/** Type guard for {@link ReadTubeError}, optionally narrowed to a specific code. */
+export function isReadTubeError(error: unknown, code?: ReadTubeErrorCode): error is ReadTubeError {
+	return error instanceof ReadTubeError && (code === undefined || error.code === code);
 }

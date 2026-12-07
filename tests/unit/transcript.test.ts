@@ -1,12 +1,12 @@
 import { describe, expect, test } from "bun:test";
 import {
-	CaptioError,
-	type CaptioErrorCode,
 	getText,
 	getTranscript,
 	getVideoMetadata,
-	isCaptioError,
+	isReadTubeError,
 	listTranscripts,
+	ReadTubeError,
+	type ReadTubeErrorCode,
 } from "../../src/index.js";
 import { extractApiKey, parsePlayerResponse } from "../../src/youtube/client.js";
 import { fixture, mockFetch, status, youtube } from "../helpers.js";
@@ -14,11 +14,11 @@ import { fixture, mockFetch, status, youtube } from "../helpers.js";
 const ZOO = "https://www.youtube.com/watch?v=jNQXAC9IVRw";
 const fast = { retries: 0 };
 
-async function codeOf(promise: Promise<unknown>): Promise<CaptioErrorCode | string> {
+async function codeOf(promise: Promise<unknown>): Promise<ReadTubeErrorCode | string> {
 	try {
 		await promise;
 	} catch (error) {
-		return isCaptioError(error) ? error.code : `not a CaptioError: ${error}`;
+		return isReadTubeError(error) ? error.code : `not a ReadTubeError: ${error}`;
 	}
 	return "resolved";
 }
@@ -120,12 +120,12 @@ describe("getTranscript", () => {
 			captions: status(429, "<html>Sorry</html>"),
 		});
 		const error = await getTranscript("dQw4w9WgXcQ", { fetch, translateTo: "fr" }).catch((e) => e);
-		expect(error).toBeInstanceOf(CaptioError);
+		expect(error).toBeInstanceOf(ReadTubeError);
 		expect(error.code).toBe("TRANSLATION_NOT_AVAILABLE");
 		expect(error.status).toBe(429);
 	});
 
-	test.each<[string, Record<string, string | Response>, CaptioErrorCode]>([
+	test.each<[string, Record<string, string | Response>, ReadTubeErrorCode]>([
 		["no captions", { player: fixture("player-no-captions.json") }, "TRANSCRIPTS_DISABLED"],
 		["bot check", { player: fixture("player-bot.json") }, "IP_BLOCKED"],
 		["age restriction", { player: fixture("player-age.json") }, "AGE_RESTRICTED"],
@@ -163,7 +163,7 @@ describe("getTranscript", () => {
 			status: 429,
 			retryAfter: 120,
 		});
-		expect(error.name).toBe("CaptioError");
+		expect(error.name).toBe("ReadTubeError");
 		expect(error).toBeInstanceOf(Error);
 	});
 

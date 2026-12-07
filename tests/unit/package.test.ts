@@ -2,14 +2,14 @@ import { describe, expect, test } from "bun:test";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import * as captio from "../../src/index.js";
+import * as readtube from "../../src/index.js";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 
 describe("package", () => {
 	test("VERSION matches package.json", () => {
-		expect(captio.VERSION).toBe(pkg.version);
+		expect(readtube.VERSION).toBe(pkg.version);
 	});
 
 	test("Claude Code plugin matches package.json", () => {
@@ -20,8 +20,8 @@ describe("package", () => {
 		expect(plugin.version).toBe(pkg.version);
 		expect(existsSync(join(root, plugin.icon))).toBe(true);
 		expect(marketplace.plugins.map((entry: { name: string }) => entry.name)).toEqual([plugin.name]);
-		const skill = readFileSync(join(root, "skills/captio/SKILL.md"), "utf8");
-		expect(skill).toStartWith("---\nname: captio\n");
+		const skill = readFileSync(join(root, "skills/readtube/SKILL.md"), "utf8");
+		expect(skill).toStartWith("---\nname: readtube\n");
 		const runs = [...skill.matchAll(new RegExp(`${pkg.name}@([\\w.-]+)`, "g"))].map(
 			(match) => match[1],
 		);
@@ -30,15 +30,15 @@ describe("package", () => {
 	});
 
 	test("exports the documented API", () => {
-		expect(Object.keys(captio).sort()).toEqual([
-			"CaptioError",
+		expect(Object.keys(readtube).sort()).toEqual([
+			"ReadTubeError",
 			"TRANSCRIPT_FORMATS",
 			"VERSION",
 			"formatTranscript",
 			"getText",
 			"getTranscript",
 			"getVideoMetadata",
-			"isCaptioError",
+			"isReadTubeError",
 			"listTranscripts",
 			"parseVideoId",
 		]);

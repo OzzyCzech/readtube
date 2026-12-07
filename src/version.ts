@@ -1,2 +1,2 @@
-/** Captio version. Kept in sync with package.json by `scripts/sync-version.ts`. */
+/** ReadTube version. Kept in sync with package.json by `scripts/sync-version.ts`. */
 export const VERSION = "0.2.1";

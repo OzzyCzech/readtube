@@ -1,8 +1,8 @@
 # AGENTS.md
 
-Guidance for AI coding agents and contributors working on Captio.
+Guidance for AI coding agents and contributors working on ReadTube.
 
-## What Captio is
+## What ReadTube is
 
 A zero-dependency TypeScript library and CLI that retrieves **existing** YouTube captions through YouTube's unofficial
 InnerTube API and formats them as text, Markdown, JSON, SRT or WebVTT. No audio/video downloads, no speech recognition,
@@ -31,7 +31,7 @@ bun run dev -- "URL"   # run the CLI from source
 src/
 ├── index.ts              public API (named exports only)
 ├── types.ts              public types – all times in seconds
-├── errors.ts             CaptioError + CaptioErrorCode
+├── errors.ts             ReadTubeError + ReadTubeErrorCode
 ├── version.ts            VERSION, synced from package.json by scripts/sync-version.ts
 ├── transcript.ts         getTranscript, getText, listTranscripts, getVideoMetadata, selectTrack
 ├── youtube/
@@ -46,7 +46,7 @@ src/
     └── run.ts            argument parsing (node:util parseArgs), output, exit codes; testable via run(argv, io)
 
 .claude-plugin/           Claude Code plugin and marketplace manifests (plugin version synced from package.json)
-skills/captio/SKILL.md    agent skill: runs the CLI via `npx -y @ozzyczech/captio@<version>`
+skills/readtube/SKILL.md    agent skill: runs the CLI via `npx -y readtube@<version>`
 evals/                    `claude plugin eval` cases for the skill (prompt.md + graders/*.md per case)
 brand/                    icon.svg (master) and icon.png (1024 px render, the plugin icon)
 ```
@@ -73,12 +73,12 @@ Retrieval flow for one operation (one `Session`, at most 3 requests):
   Never retry HTTP 429 or permanent errors.
 - **Don't fabricate.** Omit metadata YouTube does not provide. Never return a language that was not requested, never
   translate silently.
-- **Errors** are always `CaptioError` with a `CaptioErrorCode`; keep `cause`, `videoId`, `status` where known.
+- **Errors** are always `ReadTubeError` with a `ReadTubeErrorCode`; keep `cause`, `videoId`, `status` where known.
   New failure modes get a code mapping in `src/cli/run.ts` (`EXIT_BY_CODE`) and a row in the README table.
-- **The skill follows the CLI.** When flags, formats or exit codes change, update `skills/captio/SKILL.md`.
+- **The skill follows the CLI.** When flags, formats or exit codes change, update `skills/readtube/SKILL.md`.
   Biome skips that file because its formatter breaks the YAML frontmatter. Claude Code caches installed plugins by
   the `plugin.json` version, so skill changes reach users with the next release. The skill runs the CLI of the same
-  version (`npx -y @ozzyczech/captio@<version>`, written by `scripts/sync-version.ts`), never `@latest`: npx caches
+  version (`npx -y readtube@<version>`, written by `scripts/sync-version.ts`), never `@latest`: npx caches
   a tag as a semver range of the version it first installed, so after a minor release it kept running the old CLI.
 - **Skill evals.** `evals/` holds `claude plugin eval` cases: when the skill triggers (and when it must not) and how
   it behaves (timestamps for quotes, no `--translate`, missing captions). Run `bun run test:skill` after changing
@@ -97,7 +97,7 @@ Retrieval flow for one operation (one `Session`, at most 3 requests):
 - TypeScript strict via `@ozzyczech/tsconfig` (`nodenext`, `erasableSyntaxOnly` – no enums, no parameter properties,
   `noUncheckedIndexedAccess`). Relative imports use `.js` extensions.
 - Biome: tabs, double quotes, line width 100, organized imports.
-- Small composable functions; the only class is `CaptioError`. kebab-case file names.
+- Small composable functions; the only class is `ReadTubeError`. kebab-case file names.
 - English for identifiers, comments, docs, commits. Conventional commits (`feat:`, `fix:`, `chore:`, `ci:`, `docs:`).
 
 ## Testing
@@ -107,7 +107,7 @@ Retrieval flow for one operation (one `Session`, at most 3 requests):
 - Fixtures in `tests/fixtures` are sanitized: keep only `playabilityStatus`, `captions` and `videoDetails`; replace
   `signature`, `ei` and `expire`; no IPs, visitor data or cookies. Check before committing new fixtures.
 - Every bug fix gets a test. New YouTube response shapes get a fixture.
-- `tests/integration/live.test.ts` runs only with `CAPTIO_LIVE=1`. Keep it small (YouTube rate-limits).
+- `tests/integration/live.test.ts` runs only with `READTUBE_LIVE=1`. Keep it small (YouTube rate-limits).
 - `tests/smoke/smoke.mjs` must stay runtime-agnostic (no `node:` imports) – it runs under Node.js, Bun and Deno.
 
 ## Releasing

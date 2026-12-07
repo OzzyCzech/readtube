@@ -1,8 +1,8 @@
 export {
-	CaptioError,
-	type CaptioErrorCode,
-	type CaptioErrorOptions,
-	isCaptioError,
+	isReadTubeError,
+	ReadTubeError,
+	type ReadTubeErrorCode,
+	type ReadTubeErrorOptions,
 } from "./errors.js";
 export { formatTranscript, TRANSCRIPT_FORMATS } from "./formatters/index.js";
 export { getText, getTranscript, getVideoMetadata, listTranscripts } from "./transcript.js";

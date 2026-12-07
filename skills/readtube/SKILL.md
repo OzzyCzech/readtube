@@ -1,5 +1,5 @@
 ---
-name: captio
+name: readtube
 description: >-
   Get what a YouTube video says from its existing captions: summarize it, answer questions about it, quote it with
   timestamps, take notes, or save its transcript or subtitles (SRT, WebVTT). Use this skill whenever the user shares a
@@ -7,18 +7,18 @@ description: >-
   for a transcript, subtitles or caption languages. Prefer it over yt-dlp, fetching the watch page or guessing from
   the title. It does not transcribe audio: a video without captions has no transcript.
 argument-hint: "<youtube-url-or-id> [what to do with it]"
-allowed-tools: Bash(npx -y @ozzyczech/captio@0.2.1:*)
+allowed-tools: Bash(npx -y readtube@0.2.1:*)
 ---
 
-# Captio: YouTube transcripts
+# ReadTube: YouTube transcripts
 
 Arguments (empty when the skill was triggered by a YouTube link in the conversation): $ARGUMENTS
 
-Run the Captio CLI through npx with exactly this version, the one these instructions describe (updating the plugin
+Run the ReadTube CLI through npx with exactly this version, the one these instructions describe (updating the plugin
 updates it):
 
 ```bash
-npx -y @ozzyczech/captio@0.2.1 "<url-or-id>" --format markdown
+npx -y readtube@0.2.1 "<url-or-id>" --format markdown
 ```
 
 Quote the URL. Video IDs (11 characters) work too. Run the command on its own, without `; echo $?`, pipes or
@@ -47,7 +47,7 @@ instead of loading everything at once; the chapter headings show where each part
 
 ## Languages
 
-- Without `--lang`, Captio returns the video's original language, preferring manual captions.
+- Without `--lang`, ReadTube returns the video's original language, preferring manual captions.
 - `--lang cs,en` tries Czech first, then English. `--generated-only` limits it to automatic captions.
 - If the user wants the content in a language the video has no captions in, fetch the original and translate it
   yourself, and say that the translation is yours. Do not use `--translate`: YouTube currently refuses machine
@@ -55,15 +55,15 @@ instead of loading everything at once; the chapter headings show where each part
 
 ## Errors
 
-Errors go to stderr as `captio: <message> [CODE]`. React to the exit code:
+Errors go to stderr as `readtube: <message> [CODE]`. React to the exit code:
 
 - **2** Not a YouTube video URL or ID: ask the user for a valid link.
 - **3** Video, captions or language not available: tell the user. For `LANGUAGE_NOT_AVAILABLE`, offer the languages
-  from the message. For `TRANSCRIPTS_DISABLED`, explain that Captio cannot transcribe audio.
+  from the message. For `TRANSCRIPTS_DISABLED`, explain that ReadTube cannot transcribe audio.
 - **4** Blocked by YouTube (bot check, rate limit, PO token, consent): tell the user. Do not retry in a loop; it
   usually needs time or another network.
 - **5** Network error or timeout: retry once.
-- **6** YouTube's API changed: tell the user; a newer version of the Captio plugin may be needed.
+- **6** YouTube's API changed: tell the user; a newer version of the ReadTube plugin may be needed.
 
 ## Faithfulness
 

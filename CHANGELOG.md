@@ -5,6 +5,17 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Changed
+
+- Captio is now **ReadTube**. Captio was easy to mistype as "caption".
+  - npm: `readtube` (was `@ozzyczech/captio`, now removed from npm). The command is `readtube`.
+  - Library: `CaptioError` → `ReadTubeError`, `isCaptioError` → `isReadTubeError`, `CaptioErrorCode` →
+    `ReadTubeErrorCode`, `CaptioErrorOptions` → `ReadTubeErrorOptions`. Error messages start with `readtube:`.
+  - Homebrew: `brew install ozzyczech/tap/readtube`; `brew upgrade` moves an installed `captio` to it.
+  - Claude Code plugin: `readtube@readtube`. Remove the old plugin and marketplace and add the new ones (see the
+    README).
+  - Repository: `OzzyCzech/readtube`. GitHub redirects the old URLs.
+
 ## [0.2.1] - 2026-12-05
 
 ### Changed
@@ -56,8 +67,8 @@ Published as `@ozzyczech/captio`; npm rejected the unscoped name.
 - `captio` CLI with stdin input, file output, track listing, metadata, verbose mode and meaningful exit codes.
 - Standalone executables for macOS and Linux (x64, arm64) and Windows (x64) via `bun build --compile`.
 
-[Unreleased]: https://github.com/OzzyCzech/captio/compare/v0.2.1...HEAD
-[0.2.1]: https://github.com/OzzyCzech/captio/compare/v0.2.0...v0.2.1
-[0.2.0]: https://github.com/OzzyCzech/captio/compare/v0.1.1...v0.2.0
-[0.1.1]: https://github.com/OzzyCzech/captio/compare/e71bf8f...v0.1.1
-[0.1.0]: https://www.npmjs.com/package/@ozzyczech/captio/v/0.1.0
+[Unreleased]: https://github.com/OzzyCzech/readtube/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/OzzyCzech/readtube/compare/v0.2.0...v0.2.1
+[0.2.0]: https://github.com/OzzyCzech/readtube/compare/v0.1.1...v0.2.0
+[0.1.1]: https://github.com/OzzyCzech/readtube/compare/e71bf8f...v0.1.1
+[0.1.0]: https://github.com/OzzyCzech/readtube/commits/e71bf8f

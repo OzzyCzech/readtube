@@ -1,4 +1,4 @@
-import { CaptioError } from "../errors.js";
+import { ReadTubeError } from "../errors.js";
 import type { TranscriptSegment, TranscriptTrack } from "../types.js";
 import { isRecord, type PlayerResponse, poTokenError, textOf } from "./client.js";
 import { CAPTION_FORMAT, PO_TOKEN_PARAM, TIMEDTEXT_PATH, YOUTUBE_ORIGIN } from "./config.js";
@@ -50,7 +50,7 @@ export function extractCaptions(player: PlayerResponse, videoId: string): Captio
 			typeof item.baseUrl !== "string" ||
 			typeof item.languageCode !== "string"
 		) {
-			throw new CaptioError(
+			throw new ReadTubeError(
 				"API_CHANGED",
 				"A caption track in the player response has an unexpected structure.",
 				{ videoId },
@@ -135,10 +135,13 @@ export function captionUrl(track: CaptionTrack, videoId: string, translateTo?: s
 	try {
 		url = new URL(track.baseUrl, YOUTUBE_ORIGIN);
 	} catch (cause) {
-		throw new CaptioError("API_CHANGED", "A caption track has an invalid URL.", { videoId, cause });
+		throw new ReadTubeError("API_CHANGED", "A caption track has an invalid URL.", {
+			videoId,
+			cause,
+		});
 	}
 	if (url.origin !== YOUTUBE_ORIGIN || url.pathname !== TIMEDTEXT_PATH) {
-		throw new CaptioError(
+		throw new ReadTubeError(
 			"API_CHANGED",
 			`A caption track points to an unexpected location (${url.origin}${url.pathname}).`,
 			{ videoId },
@@ -160,7 +163,7 @@ export function parseCaptions(body: string, videoId?: string): TranscriptSegment
 	const options = videoId === undefined ? {} : { videoId };
 	if (data.startsWith("{")) return normalizeSegments(parseJson3(data, options));
 	if (data.startsWith("<")) return normalizeSegments(parseXml(data));
-	throw new CaptioError("INVALID_RESPONSE", "The caption data is neither JSON nor XML.", options);
+	throw new ReadTubeError("INVALID_RESPONSE", "The caption data is neither JSON nor XML.", options);
 }
 
 function parseJson3(data: string, options: { videoId?: string }): TranscriptSegment[] {
@@ -168,13 +171,13 @@ function parseJson3(data: string, options: { videoId?: string }): TranscriptSegm
 	try {
 		json = JSON.parse(data);
 	} catch (cause) {
-		throw new CaptioError("INVALID_RESPONSE", "The caption data is not valid JSON.", {
+		throw new ReadTubeError("INVALID_RESPONSE", "The caption data is not valid JSON.", {
 			...options,
 			cause,
 		});
 	}
 	if (!isRecord(json)) {
-		throw new CaptioError(
+		throw new ReadTubeError(
 			"INVALID_RESPONSE",
 			"The caption data has an unexpected structure.",
 			options,
@@ -182,7 +185,7 @@ function parseJson3(data: string, options: { videoId?: string }): TranscriptSegm
 	}
 	if (!Array.isArray(json.events)) {
 		if ("wireMagic" in json) return [];
-		throw new CaptioError("INVALID_RESPONSE", "The caption data has no events.", options);
+		throw new ReadTubeError("INVALID_RESPONSE", "The caption data has no events.", options);
 	}
 
 	const segments: TranscriptSegment[] = [];

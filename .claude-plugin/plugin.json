@@ -1,13 +1,13 @@
 {
-	"name": "captio",
+	"name": "readtube",
 	"version": "0.2.1",
 	"description": "YouTube transcripts for AI agents: summarize, quote with timestamps or export subtitles of any YouTube video that has captions.",
 	"author": {
 		"name": "Roman Ožana",
 		"url": "https://ozana.cz"
 	},
-	"homepage": "https://github.com/OzzyCzech/captio#readme",
-	"repository": "https://github.com/OzzyCzech/captio",
+	"homepage": "https://github.com/OzzyCzech/readtube#readme",
+	"repository": "https://github.com/OzzyCzech/readtube",
 	"license": "MIT",
 	"icon": "./brand/icon.png",
 	"keywords": ["youtube", "transcript", "captions", "subtitles", "summary"]

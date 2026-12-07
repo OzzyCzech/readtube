@@ -3,12 +3,12 @@
 import {
 	formatTranscript,
 	getTranscript,
-	isCaptioError,
+	isReadTubeError,
 	listTranscripts,
 	parseVideoId,
 	TRANSCRIPT_FORMATS,
 	VERSION,
-} from "@ozzyczech/captio";
+} from "readtube";
 
 const runtime = globalThis.Deno ? "deno" : globalThis.Bun ? "bun" : "node";
 
@@ -77,7 +77,7 @@ try {
 	await getTranscript("https://evil.example/watch?v=jNQXAC9IVRw", { fetch });
 	assert(false, "invalid URL accepted");
 } catch (error) {
-	assert(isCaptioError(error, "INVALID_VIDEO_ID"), `typed error, got ${error}`);
+	assert(isReadTubeError(error, "INVALID_VIDEO_ID"), `typed error, got ${error}`);
 }
 
-console.log(`✓ ${runtime}: captio ${VERSION} works`);
+console.log(`✓ ${runtime}: readtube ${VERSION} works`);

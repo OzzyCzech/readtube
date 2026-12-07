@@ -1,13 +1,13 @@
 {
-	"name": "@ozzyczech/captio",
+	"name": "readtube",
 	"version": "0.2.1",
-	"description": "Video transcripts for humans and AI agents. Fetch existing YouTube captions as text, Markdown, JSON, SRT or WebVTT.",
+	"description": "YouTube transcript and subtitle downloader for humans and AI agents. Fetches existing captions as text, Markdown, JSON, SRT or WebVTT.",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/OzzyCzech/captio.git"
+		"url": "git+https://github.com/OzzyCzech/readtube.git"
 	},
-	"homepage": "https://github.com/OzzyCzech/captio#readme",
-	"bugs": "https://github.com/OzzyCzech/captio/issues",
+	"homepage": "https://github.com/OzzyCzech/readtube#readme",
+	"bugs": "https://github.com/OzzyCzech/readtube/issues",
 	"publishConfig": {
 		"access": "public"
 	},
@@ -16,6 +16,10 @@
 		"youtube",
 		"transcript",
 		"youtube-transcript",
+		"youtube-subtitles",
+		"youtube-captions",
+		"subtitle-downloader",
+		"transcript-downloader",
 		"captions",
 		"subtitles",
 		"srt",
@@ -23,8 +27,7 @@
 		"cli",
 		"ai",
 		"ai-agents",
-		"llm",
-		"mcp"
+		"llm"
 	],
 	"license": "MIT",
 	"type": "module",
@@ -38,7 +41,7 @@
 		"./package.json": "./package.json"
 	},
 	"bin": {
-		"captio": "dist/cli/index.js"
+		"readtube": "dist/cli/index.js"
 	},
 	"files": [
 		"dist",
@@ -52,17 +55,17 @@
 	"scripts": {
 		"dev": "bun run src/cli/index.ts",
 		"build": "tsc --build tsconfig.build.json --clean && tsc -p tsconfig.build.json",
-		"compile": "bun build ./src/cli/index.ts --compile --minify --outfile ./dist/bin/captio",
+		"compile": "bun build ./src/cli/index.ts --compile --minify --outfile ./dist/bin/readtube",
 		"compile:all": "bun scripts/compile.ts",
 		"prepare": "bun run build",
 		"typecheck": "tsc --noEmit",
 		"test": "tsc --noEmit && bun test tests/unit",
-		"test:live": "CAPTIO_LIVE=1 bun test tests/integration",
+		"test:live": "READTUBE_LIVE=1 bun test tests/integration",
 		"test:smoke": "bun scripts/smoke.ts",
-		"test:skill": "claude plugin eval . --no-publish --allow-tools 'Bash(npx -y @ozzyczech/captio@*)' 'WebFetch(domain:registry.npmjs.org)' 'WebFetch(domain:www.youtube.com)'",
+		"test:skill": "claude plugin eval . --no-publish --allow-tools 'Bash(npx -y readtube@*)' 'WebFetch(domain:registry.npmjs.org)' 'WebFetch(domain:www.youtube.com)'",
 		"format": "biome check --write .",
 		"format:check": "biome check .",
-		"version": "bun scripts/sync-version.ts && git add src/version.ts .claude-plugin/plugin.json skills/captio/SKILL.md"
+		"version": "bun scripts/sync-version.ts && git add src/version.ts .claude-plugin/plugin.json skills/readtube/SKILL.md"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.6.10",

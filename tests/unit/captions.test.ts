@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { CaptioError } from "../../src/errors.js";
+import { ReadTubeError } from "../../src/errors.js";
 import {
 	type CaptionTrack,
 	captionUrl,
@@ -19,7 +19,7 @@ function codeOf(fn: () => unknown): string | undefined {
 	try {
 		fn();
 	} catch (error) {
-		return error instanceof CaptioError ? error.code : `not a CaptioError: ${error}`;
+		return error instanceof ReadTubeError ? error.code : `not a ReadTubeError: ${error}`;
 	}
 	return undefined;
 }

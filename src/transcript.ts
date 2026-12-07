@@ -1,4 +1,4 @@
-import { CaptioError } from "./errors.js";
+import { ReadTubeError } from "./errors.js";
 import { formatTranscript } from "./formatters/index.js";
 import type {
 	FormatOptions,
@@ -35,7 +35,7 @@ import { parseVideoId } from "./youtube/video-id.js";
  * created captions over automatic ones.
  *
  * @param input YouTube URL or video ID.
- * @throws {CaptioError}
+ * @throws {ReadTubeError}
  */
 export async function getTranscript(
 	input: string,
@@ -46,7 +46,7 @@ export async function getTranscript(
 
 	const captions = extractCaptions(player, session.videoId);
 	if (captions.tracks.length === 0) {
-		throw new CaptioError("TRANSCRIPTS_DISABLED", "This video has no captions.", {
+		throw new ReadTubeError("TRANSCRIPTS_DISABLED", "This video has no captions.", {
 			videoId: session.videoId,
 		});
 	}
@@ -72,7 +72,7 @@ export async function getTranscript(
  * Retrieves a transcript as plain text. Shortcut for `getTranscript` + `formatTranscript(…, "text")`.
  *
  * @param input YouTube URL or video ID.
- * @throws {CaptioError}
+ * @throws {ReadTubeError}
  */
 export async function getText(
 	input: string,
@@ -87,7 +87,7 @@ export async function getText(
  * video has no captions.
  *
  * @param input YouTube URL or video ID.
- * @throws {CaptioError}
+ * @throws {ReadTubeError}
  */
 export async function listTranscripts(
 	input: string,
@@ -110,7 +110,7 @@ export async function listTranscripts(
  * Retrieves video details (title, channel, duration, …) as reported by YouTube.
  *
  * @param input YouTube URL or video ID.
- * @throws {CaptioError}
+ * @throws {ReadTubeError}
  */
 export async function getVideoMetadata(
 	input: string,
@@ -119,7 +119,7 @@ export async function getVideoMetadata(
 	const { session, player, video } = await loadVideo(input, options);
 	if (player.videoDetails === undefined) {
 		assertPlayable(player, session.videoId);
-		throw new CaptioError("VIDEO_UNAVAILABLE", "YouTube returned no details for this video.", {
+		throw new ReadTubeError("VIDEO_UNAVAILABLE", "YouTube returned no details for this video.", {
 			videoId: session.videoId,
 		});
 	}
@@ -168,7 +168,7 @@ export function selectTrack(
 		: captions.tracks;
 	const available = describeTracks(captions.tracks);
 	if (pool.length === 0) {
-		throw new CaptioError(
+		throw new ReadTubeError(
 			"TRANSCRIPT_NOT_FOUND",
 			`This video has no automatically generated captions. Available: ${available}.`,
 			{ videoId, availableLanguages: languageCodes(captions.tracks) },
@@ -188,7 +188,7 @@ export function selectTrack(
 		track = findTrack(pool, languages, preferGenerated);
 		if (track === undefined) {
 			const kind = options.generatedOnly ? "automatic captions" : "captions";
-			throw new CaptioError(
+			throw new ReadTubeError(
 				"LANGUAGE_NOT_AVAILABLE",
 				`No ${kind} in the requested language (${languages.join(", ")}). Available: ${available}.`,
 				{ videoId, availableLanguages: languageCodes(pool) },
@@ -211,7 +211,7 @@ export function selectTrack(
 		.sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0))[0]?.language;
 	if (!track.isTranslatable || translation === undefined) {
 		const offered = captions.translationLanguages.map((language) => language.languageCode);
-		throw new CaptioError(
+		throw new ReadTubeError(
 			"TRANSLATION_NOT_AVAILABLE",
 			track.isTranslatable
 				? `YouTube does not offer translation into "${target}". Offered: ${offered.join(", ") || "none"}.`

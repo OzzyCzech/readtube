@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { CaptioError, parseVideoId } from "../../src/index.js";
+import { parseVideoId, ReadTubeError } from "../../src/index.js";
 
 const ID = "dQw4w9WgXcQ";
 
@@ -56,15 +56,15 @@ describe("parseVideoId", () => {
 		[`https://youtu.be/`],
 		[`https://www.youtube.com/watch?v=${ID} extra`],
 	])("rejects %p", (input) => {
-		expect(() => parseVideoId(input)).toThrow(CaptioError);
+		expect(() => parseVideoId(input)).toThrow(ReadTubeError);
 		try {
 			parseVideoId(input);
 		} catch (error) {
-			expect((error as CaptioError).code).toBe("INVALID_VIDEO_ID");
+			expect((error as ReadTubeError).code).toBe("INVALID_VIDEO_ID");
 		}
 	});
 
 	test("never treats non-strings as IDs", () => {
-		expect(() => parseVideoId(undefined as unknown as string)).toThrow(CaptioError);
+		expect(() => parseVideoId(undefined as unknown as string)).toThrow(ReadTubeError);
 	});
 });

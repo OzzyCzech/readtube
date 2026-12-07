@@ -21,7 +21,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ---
 
-Captio's YouTube retrieval logic is derived from youtube-transcript-api
+ReadTube's YouTube retrieval logic is derived from youtube-transcript-api
 (https://github.com/jdepoix/youtube-transcript-api), which is distributed
 under the following license:
 

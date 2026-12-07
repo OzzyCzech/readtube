@@ -40,22 +40,31 @@ jobs:
       - name: Package binaries
         run: |
           cd dist/bin
-          for file in captio-*; do
+          for file in readtube-*; do
             target="${file%.exe}"
             mkdir -p "pkg-$target"
             if [ "$file" != "$target" ]; then
-              cp "$file" "pkg-$target/captio.exe"
-              (cd "pkg-$target" && zip -q "../$target.zip" captio.exe)
+              cp "$file" "pkg-$target/readtube.exe"
+              (cd "pkg-$target" && zip -q "../$target.zip" readtube.exe)
             else
-              cp "$file" "pkg-$target/captio"
-              tar -czf "$target.tar.gz" -C "pkg-$target" captio
+              cp "$file" "pkg-$target/readtube"
+              tar -czf "$target.tar.gz" -C "pkg-$target" readtube
             fi
           done
           sha256sum *.tar.gz *.zip > SHA256SUMS
           cat SHA256SUMS
 
+      # Skipped when the version is already on npm: a re-run release, or a first publish done by hand (trusted
+      # publishing can only be configured for a package that exists).
       - name: Publish to npm
-        run: npm publish --provenance --access public --ignore-scripts
+        run: |
+          name=$(node -p 'require("./package.json").name')
+          version=$(node -p 'require("./package.json").version')
+          if npm view "$name@$version" version > /dev/null 2>&1; then
+            echo "::notice::$name@$version is already on npm, so it was not published again."
+          else
+            npm publish --provenance --access public --ignore-scripts
+          fi
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
@@ -84,10 +93,10 @@ jobs:
           curl -fsSL -H "Authorization: Bearer $GITHUB_TOKEN" https://api.github.com/meta | jq -r '.ssh_keys[] | "github.com " + .' > "$RUNNER_TEMP/known_hosts"
           export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o UserKnownHostsFile=$RUNNER_TEMP/known_hosts"
           git clone --depth 1 git@github.com:OzzyCzech/homebrew-tap.git "$RUNNER_TEMP/tap"
-          bun scripts/homebrew-formula.ts "$version" dist/bin/SHA256SUMS > "$RUNNER_TEMP/tap/Formula/captio.rb"
+          bun scripts/homebrew-formula.ts "$version" dist/bin/SHA256SUMS > "$RUNNER_TEMP/tap/Formula/readtube.rb"
           cd "$RUNNER_TEMP/tap"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Formula/captio.rb
-          git diff --cached --quiet || git commit -m "captio $version"
+          git add Formula/readtube.rb
+          git diff --cached --quiet || git commit -m "readtube $version"
           git push

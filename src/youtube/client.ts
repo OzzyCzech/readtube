@@ -1,4 +1,4 @@
-import { CaptioError, type CaptioErrorCode } from "../errors.js";
+import { ReadTubeError, type ReadTubeErrorCode } from "../errors.js";
 import type { RequestOptions, VideoMetadata } from "../types.js";
 import { parseChapters } from "./chapters.js";
 import {
@@ -15,7 +15,7 @@ import {
 	watchUrl,
 } from "./config.js";
 
-/** Raw InnerTube player response. Only the parts Captio reads are typed. */
+/** Raw InnerTube player response. Only the parts ReadTube reads are typed. */
 export interface PlayerResponse {
 	playabilityStatus?: PlayabilityStatus;
 	videoDetails?: Record<string, unknown>;
@@ -86,7 +86,7 @@ export async function fetchCaptionData(
 ): Promise<string> {
 	const response = await request(session, url);
 	if (response.status === 429 && translated) {
-		throw new CaptioError(
+		throw new ReadTubeError(
 			"TRANSLATION_NOT_AVAILABLE",
 			"YouTube refused the machine-translated captions (HTTP 429). YouTube currently blocks " +
 				"anonymous requests for auto-translated captions even when the original track " +
@@ -105,7 +105,7 @@ export function extractApiKey(html: string, videoId: string): string {
 	if (match?.[1]) return match[1];
 	if (html.includes(RECAPTCHA_MARKER))
 		throw ipBlockedError(videoId, "YouTube asked for a CAPTCHA.");
-	throw new CaptioError(
+	throw new ReadTubeError(
 		"API_CHANGED",
 		"Could not find the InnerTube API key on the YouTube watch page. YouTube may have changed its page structure.",
 		{ videoId },
@@ -114,7 +114,7 @@ export function extractApiKey(html: string, videoId: string): string {
 
 export function parsePlayerResponse(body: string, videoId: string): PlayerResponse {
 	if (body.trim() === "") {
-		throw new CaptioError("INVALID_RESPONSE", "YouTube returned an empty player response.", {
+		throw new ReadTubeError("INVALID_RESPONSE", "YouTube returned an empty player response.", {
 			videoId,
 		});
 	}
@@ -122,7 +122,7 @@ export function parsePlayerResponse(body: string, videoId: string): PlayerRespon
 	try {
 		data = JSON.parse(body);
 	} catch (cause) {
-		throw new CaptioError(
+		throw new ReadTubeError(
 			"INVALID_RESPONSE",
 			"YouTube returned a player response that is not valid JSON.",
 			{
@@ -132,12 +132,12 @@ export function parsePlayerResponse(body: string, videoId: string): PlayerRespon
 		);
 	}
 	if (!isRecord(data)) {
-		throw new CaptioError("INVALID_RESPONSE", "YouTube returned an unexpected player response.", {
+		throw new ReadTubeError("INVALID_RESPONSE", "YouTube returned an unexpected player response.", {
 			videoId,
 		});
 	}
 	if (!isRecord(data.playabilityStatus) && !isRecord(data.videoDetails)) {
-		throw new CaptioError(
+		throw new ReadTubeError(
 			"API_CHANGED",
 			"The player response has neither playability status nor video details. YouTube may have changed its API.",
 			{ videoId },
@@ -161,13 +161,13 @@ export function assertPlayable(player: PlayerResponse, videoId: string): void {
 		status === "AGE_VERIFICATION_REQUIRED" ||
 		/inappropriate for some users|confirm your age|age-restricted/i.test(reason)
 	) {
-		throw new CaptioError(
+		throw new ReadTubeError(
 			"AGE_RESTRICTED",
-			"This video is age-restricted. YouTube only serves it to signed-in users, and Captio does not sign in.",
+			"This video is age-restricted. YouTube only serves it to signed-in users, and ReadTube does not sign in.",
 			{ videoId },
 		);
 	}
-	throw new CaptioError(
+	throw new ReadTubeError(
 		"VIDEO_UNAVAILABLE",
 		details
 			? `The video is unavailable: ${details}`
@@ -245,7 +245,7 @@ async function request(session: Session, url: string, init: RequestInit = {}): P
 				await sleep(session, RETRY_DELAY_MS * 2 ** attempt);
 				continue;
 			}
-			throw new CaptioError("NETWORK_ERROR", `Request to YouTube failed: ${describe(cause)}`, {
+			throw new ReadTubeError("NETWORK_ERROR", `Request to YouTube failed: ${describe(cause)}`, {
 				videoId: session.videoId,
 				cause,
 			});
@@ -266,7 +266,7 @@ async function readText(session: Session, response: Response): Promise<string> {
 		return await response.text();
 	} catch (cause) {
 		throwIfAborted(session, cause);
-		throw new CaptioError(
+		throw new ReadTubeError(
 			"NETWORK_ERROR",
 			`Reading the YouTube response failed: ${describe(cause)}`,
 			{
@@ -281,14 +281,14 @@ function assertOk(response: Response, videoId: string): void {
 	if (response.ok) return;
 	if (response.status === 429) {
 		const retryAfter = parseRetryAfter(response.headers.get("Retry-After"));
-		throw new CaptioError(
+		throw new ReadTubeError(
 			"RATE_LIMITED",
 			"YouTube is rate limiting requests from this IP address (HTTP 429). Wait before trying again" +
 				(retryAfter === undefined ? "." : ` (Retry-After: ${retryAfter} s).`),
 			{ videoId, status: 429, ...(retryAfter === undefined ? {} : { retryAfter }) },
 		);
 	}
-	throw new CaptioError("NETWORK_ERROR", `YouTube responded with HTTP ${response.status}.`, {
+	throw new ReadTubeError("NETWORK_ERROR", `YouTube responded with HTTP ${response.status}.`, {
 		videoId,
 		status: response.status,
 	});
@@ -307,13 +307,13 @@ function storeCookies(session: Session, response: Response): void {
 
 function throwIfAborted(session: Session, cause?: unknown): void {
 	if (session.userSignal?.aborted) {
-		throw new CaptioError("ABORTED", "The operation was aborted.", {
+		throw new ReadTubeError("ABORTED", "The operation was aborted.", {
 			videoId: session.videoId,
 			cause: cause ?? session.userSignal.reason,
 		});
 	}
 	if (session.timeoutSignal.aborted) {
-		throw new CaptioError("TIMEOUT", `The operation timed out after ${session.timeout} ms.`, {
+		throw new ReadTubeError("TIMEOUT", `The operation timed out after ${session.timeout} ms.`, {
 			videoId: session.videoId,
 			cause: cause ?? session.timeoutSignal.reason,
 		});
@@ -375,35 +375,35 @@ function largestThumbnail(value: unknown): string | undefined {
 	return best?.url;
 }
 
-function ipBlockedError(videoId: string, detail: string): CaptioError {
+function ipBlockedError(videoId: string, detail: string): ReadTubeError {
 	return error(
 		"IP_BLOCKED",
 		`YouTube is blocking requests from this IP address. ${detail} This is common for cloud ` +
 			"and datacenter IPs or after many requests. Try again later or from another network; " +
-			"Captio does not bypass YouTube's bot protection.",
+			"ReadTube does not bypass YouTube's bot protection.",
 		videoId,
 	);
 }
 
-function consentError(videoId: string): CaptioError {
+function consentError(videoId: string): ReadTubeError {
 	return error(
 		"CONSENT_REQUIRED",
-		"YouTube showed a cookie consent page that Captio could not accept automatically.",
+		"YouTube showed a cookie consent page that ReadTube could not accept automatically.",
 		videoId,
 	);
 }
 
-export function poTokenError(videoId: string): CaptioError {
+export function poTokenError(videoId: string): ReadTubeError {
 	return error(
 		"PO_TOKEN_REQUIRED",
-		"YouTube only serves this caption track with a Proof of Origin (PO) token, which Captio " +
-			"does not generate. YouTube's API may have changed; check for a newer Captio version.",
+		"YouTube only serves this caption track with a Proof of Origin (PO) token, which ReadTube " +
+			"does not generate. YouTube's API may have changed; check for a newer ReadTube version.",
 		videoId,
 	);
 }
 
-function error(code: CaptioErrorCode, message: string, videoId: string): CaptioError {
-	return new CaptioError(code, message, { videoId });
+function error(code: ReadTubeErrorCode, message: string, videoId: string): ReadTubeError {
+	return new ReadTubeError(code, message, { videoId });
 }
 
 function describe(cause: unknown): string {

@@ -185,11 +185,11 @@ describe("cli", () => {
 	test("--verbose logs requests to stderr only", async () => {
 		const result = await cli(["jNQXAC9IVRw", "--verbose"]);
 		expect(result.stdout).toStartWith("All right");
-		expect(result.stderr).toContain("captio: GET https://www.youtube.com/watch → 200");
+		expect(result.stderr).toContain("readtube: GET https://www.youtube.com/watch → 200");
 		expect(result.stderr).toContain(
-			"captio: POST https://www.youtube.com/youtubei/v1/player → 200",
+			"readtube: POST https://www.youtube.com/youtubei/v1/player → 200",
 		);
-		expect(result.stderr).toContain("captio: selected en (manual), 6 segments");
+		expect(result.stderr).toContain("readtube: selected en (manual), 6 segments");
 		expect(result.stderr).not.toContain("key=");
 	});
 
@@ -275,7 +275,7 @@ describe("cli", () => {
 				const result = await cli(argv, io);
 				expect(result.code).toBe(code);
 				expect(result.stdout).toBe("");
-				expect(result.stderr).toStartWith("captio: ");
+				expect(result.stderr).toStartWith("readtube: ");
 				expect(result.stderr).toContain(message);
 			},
 			15_000,
@@ -289,7 +289,7 @@ describe("cli", () => {
 			},
 		});
 		expect(result.code).toBe(EXIT.ERROR);
-		expect(result.stderr).toBe("captio: unexpected error: disk full\n");
+		expect(result.stderr).toBe("readtube: unexpected error: disk full\n");
 	});
 });
 

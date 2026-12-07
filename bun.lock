@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "captio",
+      "name": "readtube",
       "devDependencies": {
         "@biomejs/biome": "^2.6.10",
         "@ozzyczech/tsconfig": "^2.1.0",

@@ -1,15 +1,15 @@
 {
-	"name": "captio",
+	"name": "readtube",
 	"owner": {
 		"name": "Roman Ožana",
 		"url": "https://github.com/OzzyCzech"
 	},
 	"metadata": {
-		"description": "Captio: video transcripts for humans and AI agents."
+		"description": "ReadTube: YouTube transcript and subtitle downloader for humans and AI agents."
 	},
 	"plugins": [
 		{
-			"name": "captio",
+			"name": "readtube",
 			"source": "./",
 			"description": "YouTube transcripts for AI agents: summarize, quote with timestamps or export subtitles of any YouTube video that has captions.",
 			"category": "productivity"
