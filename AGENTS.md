@@ -18,7 +18,7 @@ bun install            # install dev dependencies (also builds dist/ via "prepar
 bun run test           # tsc --noEmit + unit tests – must pass before every commit
 bun run format         # Biome format + lint (CI runs `biome ci`)
 bun run test:smoke     # npm pack → install → run under Node.js, Bun, Deno + bin check
-bun run test:live      # live YouTube tests – manual only, never in CI
+bun run test:live      # live YouTube tests – manually, and weekly in CI (.github/workflows/live.yml)
 bun run test:skill     # skill evals (claude plugin eval) – manual only, live YouTube, costs API usage
 bun run build          # tsc → dist/ (ESM + .d.ts)
 bun run compile:all    # standalone binaries for all targets → dist/bin/
@@ -118,7 +118,9 @@ Retrieval flow for one operation (one `Session`, at most 3 requests):
 - Fixtures in `tests/fixtures` are sanitized: keep only `playabilityStatus`, `captions` and `videoDetails`; replace
   `signature`, `ei` and `expire`; no IPs, visitor data or cookies. Check before committing new fixtures.
 - Every bug fix gets a test. New YouTube response shapes get a fixture.
-- `tests/integration/live.test.ts` runs only with `READTUBE_LIVE=1`. Keep it small (YouTube rate-limits).
+- `tests/integration/live.test.ts` runs only with `READTUBE_LIVE=1`. Keep it small (YouTube rate-limits). The weekly
+  `live.yml` workflow also sets `READTUBE_LIVE_ALLOW_BLOCKED=1`, which turns `IP_BLOCKED` and `RATE_LIMITED` into
+  warnings (GitHub's IPs are often blocked); every other failure, `PO_TOKEN_REQUIRED` included, still fails.
 - `tests/smoke/smoke.mjs` must stay runtime-agnostic (no `node:` imports) – it runs under Node.js, Bun and Deno.
 
 ## Releasing
