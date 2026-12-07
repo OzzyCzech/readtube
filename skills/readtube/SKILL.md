@@ -45,6 +45,22 @@ headings. Follow those chapters when summarizing or taking notes, and use them t
 For very long videos (well over an hour), save with `--output <file>.md` and search or read the file in parts
 instead of loading everything at once; the chapter headings show where each part starts.
 
+Results are cached for 3 days, so running the command again for the same video (for example with `--timestamps`)
+is instant and sends no requests to YouTube. Use `--no-cache` only when the user says the captions have changed.
+
+## Several videos
+
+Pass all of them to one command instead of running it once per video:
+
+```bash
+npx -y readtube@0.3.2 "<url-1>" "<url-2>" --format markdown
+```
+
+Each video starts with its own title header, and videos are separated by `---` (JSON is an array; SRT and WebVTT
+take one video at a time). When some videos fail, the others are still printed, each error line names its video
+(`readtube: VIDEO_ID: <message> [CODE]`), and the exit code is that of the first failure. Report the failed videos
+to the user and work with the rest.
+
 ## Languages
 
 - Without `--lang`, ReadTube returns the video's original language, preferring manual captions.

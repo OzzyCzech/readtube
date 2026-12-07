@@ -8,8 +8,8 @@ A zero-dependency TypeScript library and CLI that retrieves **existing** YouTube
 InnerTube API and formats them as text, Markdown, JSON, SRT or WebVTT. No audio/video downloads, no speech recognition,
 no AI rewriting of transcripts.
 
-Out of scope until a real use case needs it: web app, REST API, MCP server, database, caching, auth, a provider or
-plugin architecture inside the library, other video platforms, whole channels or playlists.
+Out of scope until a real use case needs it: web app, REST API, MCP server, database, caching in the library, auth,
+a provider or plugin architecture inside the library, other video platforms, whole channels or playlists.
 
 ## Commands
 
@@ -42,7 +42,8 @@ src/
 │   └── chapters.ts       chapters from the video description, by YouTube's rules
 ├── formatters/           text, markdown, json, srt, vtt + shared paragraphs/time helpers
 └── cli/
-    ├── index.ts          process wiring (argv, stdio, SIGINT, EPIPE, files) – the only runtime-specific code
+    ├── index.ts          process wiring (argv, stdio, SIGINT, EPIPE, files, cache) – runtime-specific code
+    ├── cache.ts          on-disk result cache (one file per entry, 3-day TTL) and its directory per platform
     └── run.ts            argument parsing (node:util parseArgs), output, exit codes; testable via run(argv, io)
 
 .claude-plugin/           Claude Code plugin and marketplace manifests (plugin version synced from package.json)
@@ -76,6 +77,12 @@ Retrieval flow for one operation (one `Session`, at most 3 requests):
   translate silently.
 - **Errors** are always `ReadTubeError` with a `ReadTubeErrorCode`; keep `cause`, `videoId`, `status` where known.
   New failure modes get a code mapping in `src/cli/run.ts` (`EXIT_BY_CODE`) and a row in the README table.
+- **Cache.** Only the CLI caches: `run.ts` gets a `Cache` through `CliIo` (absent means off, as in tests), and
+  `cache.ts` stores it on disk. The key holds the version, the video ID and every option that selects the track;
+  formatting options are not part of it. Failures are never cached, and any cache error counts as a miss.
+  Unit tests never touch the real cache directory.
+- **Several videos** are fetched one after another, never in parallel, and a block (exit 4) stops the rest.
+  One video must produce exactly the output it did before.
 - **The skill follows the CLI.** When flags, formats or exit codes change, update `skills/readtube/SKILL.md` and
   `llms-install.md`.
   Biome skips SKILL.md because its formatter breaks the YAML frontmatter. Claude Code caches installed plugins by

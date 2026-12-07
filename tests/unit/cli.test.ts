@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { fileURLToPath } from "node:url";
-import { type CliIo, EXIT, HELP, run } from "../../src/cli/run.js";
+import { type Cache, type CliIo, EXIT, HELP, run } from "../../src/cli/run.js";
 import { VERSION } from "../../src/index.js";
 import { fixture, status, youtube } from "../helpers.js";
 
@@ -205,7 +205,13 @@ describe("cli", () => {
 			],
 			["unknown option", ["x", "--nope"], {}, EXIT.USAGE, "Unknown option '--nope'"],
 			["missing option value", ["jNQXAC9IVRw", "--lang"], {}, EXIT.USAGE, "--lang"],
-			["two inputs", ["jNQXAC9IVRw", "dQw4w9WgXcQ"], {}, EXIT.USAGE, "single video"],
+			[
+				"srt with several videos",
+				["jNQXAC9IVRw", "dQw4w9WgXcQ", "-f", "srt"],
+				{},
+				EXIT.USAGE,
+				"The srt format takes one video at a time.",
+			],
 			["unknown format", ["jNQXAC9IVRw", "-f", "pdf"], {}, EXIT.USAGE, 'Unknown format "pdf"'],
 			["bad timeout", ["jNQXAC9IVRw", "--timeout", "soon"], {}, EXIT.USAGE, "Invalid --timeout"],
 			[
@@ -290,6 +296,220 @@ describe("cli", () => {
 		});
 		expect(result.code).toBe(EXIT.ERROR);
 		expect(result.stderr).toBe("readtube: unexpected error: disk full\n");
+	});
+});
+
+/** A player endpoint that answers per video, from the request body. */
+function playerFor(responses: Record<string, string>) {
+	return youtube({
+		player: (_url, call) => {
+			const videoId = JSON.parse(call.body ?? "{}").videoId as string;
+			return new Response(responses[videoId] ?? fixture("player-zoo.json"));
+		},
+	});
+}
+
+const requested = (calls: { body?: string }[]) =>
+	calls.flatMap((call) => (call.body ? [JSON.parse(call.body).videoId as string] : []));
+
+describe("several videos", () => {
+	const two = ["jNQXAC9IVRw", "dQw4w9WgXcQ"];
+
+	test("text puts a heading before each video", async () => {
+		const { fetch, calls } = youtube();
+		const result = await cli(two, { fetch });
+		expect(result.code).toBe(EXIT.OK);
+		expect(result.stderr).toBe("");
+		expect(result.stdout).toStartWith(
+			"==> Me at the zoo (https://www.youtube.com/watch?v=jNQXAC9IVRw) <==\nAll right",
+		);
+		expect(result.stdout).toContain(
+			"all there is to say\n\n==> Me at the zoo (https://www.youtube.com/watch?v=dQw4w9WgXcQ) <==\nAll right",
+		);
+		expect(result.stdout).toEndWith("all there is to say\n");
+		expect(requested(calls)).toEqual(two);
+	});
+
+	test("markdown separates videos with a rule, JSON is an array", async () => {
+		const markdown = (await cli([...two, "-f", "md"])).stdout;
+		expect(markdown.split("\n\n---\n\n").map((part) => part.split("\n")[0])).toEqual([
+			"# Me at the zoo",
+			"# Me at the zoo",
+		]);
+		const json = JSON.parse((await cli([...two, "-f", "json"])).stdout);
+		expect(json.map((transcript: { video: { id: string } }) => transcript.video.id)).toEqual(two);
+	});
+
+	test("one video keeps its plain output, also when given twice", async () => {
+		const { fetch, calls } = youtube();
+		const twice = await cli(["jNQXAC9IVRw", "https://youtu.be/jNQXAC9IVRw", "-f", "json"], {
+			fetch,
+		});
+		expect(twice.stdout).toBe((await cli(["jNQXAC9IVRw", "-f", "json"])).stdout);
+		expect(requested(calls)).toEqual(["jNQXAC9IVRw"]);
+	});
+
+	test("reads one video per line from stdin", async () => {
+		const result = await cli([], { readStdin: async () => "jNQXAC9IVRw\n\n dQw4w9WgXcQ \n" });
+		expect(result.code).toBe(EXIT.OK);
+		expect(result.stdout.match(/^==> /gm)).toHaveLength(2);
+	});
+
+	test("checks every input before the first request", async () => {
+		const { fetch, calls } = youtube();
+		const result = await cli(["jNQXAC9IVRw", "not a video"], { fetch });
+		expect(result.code).toBe(EXIT.USAGE);
+		expect(result.stderr).toContain("[INVALID_VIDEO_ID]");
+		expect(calls).toHaveLength(0);
+	});
+
+	test("a failed video is reported and the others are printed", async () => {
+		const { fetch } = playerFor({ dQw4w9WgXcQ: fixture("player-no-captions.json") });
+		const result = await cli(["dQw4w9WgXcQ", "jNQXAC9IVRw"], { fetch });
+		expect(result.code).toBe(EXIT.NOT_FOUND);
+		expect(result.stderr).toBe(
+			"readtube: dQw4w9WgXcQ: This video has no captions. [TRANSCRIPTS_DISABLED]\n",
+		);
+		expect(result.stdout).toStartWith(
+			"==> Me at the zoo (https://www.youtube.com/watch?v=jNQXAC9IVRw)",
+		);
+		expect(result.stdout).not.toContain("dQw4w9WgXcQ");
+	});
+
+	test("a block stops the remaining videos", async () => {
+		const { fetch, calls } = playerFor({ dQw4w9WgXcQ: fixture("player-bot.json") });
+		const result = await cli(["jNQXAC9IVRw", "dQw4w9WgXcQ", "aircAruvnKk", "M9pvOiEDc0k"], {
+			fetch,
+		});
+		expect(result.code).toBe(EXIT.BLOCKED);
+		expect(result.stderr).toContain("readtube: dQw4w9WgXcQ: ");
+		expect(result.stderr).toContain("[IP_BLOCKED]");
+		expect(result.stderr).toEndWith("readtube: stopped; 2 more videos were not requested.\n");
+		expect(requested(calls)).toEqual(["jNQXAC9IVRw", "dQw4w9WgXcQ"]);
+		expect(result.stdout).toStartWith("==> Me at the zoo");
+	});
+
+	test("an unexpected error names its video too", async () => {
+		const zoo = youtube().fetch;
+		const fetch = (async (input: RequestInfo | URL, init?: RequestInit) =>
+			String(input).includes("dQw4w9WgXcQ") ? undefined : zoo(input, init)) as typeof zoo;
+		const result = await cli(["dQw4w9WgXcQ", "jNQXAC9IVRw"], { fetch });
+		expect(result.code).toBe(EXIT.ERROR);
+		expect(result.stderr).toStartWith("readtube: dQw4w9WgXcQ: unexpected error: ");
+		expect(result.stdout).toStartWith("==> Me at the zoo");
+	});
+
+	test("nothing is written when every video fails", async () => {
+		const { fetch } = playerFor({
+			jNQXAC9IVRw: fixture("player-no-captions.json"),
+			dQw4w9WgXcQ: fixture("player-no-captions.json"),
+		});
+		const result = await cli([...two, "-o", "out.txt"], { fetch });
+		expect(result.code).toBe(EXIT.NOT_FOUND);
+		expect(result.files).toEqual({});
+		expect(result.stderr.split("\n").filter(Boolean)).toHaveLength(2);
+	});
+
+	test("--list and --metadata", async () => {
+		const list = await cli([...two, "--list"]);
+		expect(list.stdout).toStartWith("==> https://www.youtube.com/watch?v=jNQXAC9IVRw <==\nen");
+		expect(list.stdout).toContain("\n\n==> https://www.youtube.com/watch?v=dQw4w9WgXcQ <==\nen");
+		const metadata = JSON.parse((await cli([...two, "--metadata", "-f", "json"])).stdout);
+		expect(metadata.map((video: { id: string }) => video.id)).toEqual(two);
+	});
+});
+
+/** An in-memory cache that records what the CLI does with it. */
+function memoryCache() {
+	const entries = new Map<string, string>();
+	const writes: string[] = [];
+	const cache: Cache = {
+		get: async (key) => entries.get(key),
+		set: async (key, value) => {
+			writes.push(key);
+			entries.set(key, value);
+		},
+	};
+	return { cache, entries, writes };
+}
+
+describe("cache", () => {
+	test("a cached transcript needs no requests, in any format", async () => {
+		const { cache } = memoryCache();
+		const first = await cli(["jNQXAC9IVRw"], { cache });
+		const { fetch, calls } = youtube();
+		const again = await cli(["https://youtu.be/jNQXAC9IVRw"], { cache, fetch });
+		expect(again).toEqual(first);
+		expect((await cli(["jNQXAC9IVRw", "-f", "md", "-t"], { cache, fetch })).stdout).toStartWith(
+			"# Me at the zoo",
+		);
+		expect(calls).toHaveLength(0);
+	});
+
+	test("the key holds the version and everything that selects the track", async () => {
+		const { cache, writes } = memoryCache();
+		await cli(["jNQXAC9IVRw", "--list"], { cache });
+		await cli(["jNQXAC9IVRw", "-l", "en", "-g", "--translate", "de"], { cache, fetch: multi() });
+		expect(writes.map((key) => JSON.parse(key))).toEqual([
+			{ version: VERSION, mode: "list", id: "jNQXAC9IVRw" },
+			{
+				version: VERSION,
+				mode: "transcript",
+				id: "jNQXAC9IVRw",
+				languages: ["en"],
+				generatedOnly: true,
+				translateTo: "de",
+			},
+		]);
+		const { fetch, calls } = youtube();
+		await cli(["jNQXAC9IVRw"], { cache, fetch });
+		await cli(["jNQXAC9IVRw", "--lang", "en"], { cache, fetch });
+		expect(requested(calls)).toEqual(["jNQXAC9IVRw", "jNQXAC9IVRw"]);
+	});
+
+	test("--no-cache fetches again and refreshes the entry", async () => {
+		const { cache, writes } = memoryCache();
+		await cli(["jNQXAC9IVRw"], { cache });
+		const { fetch, calls } = youtube();
+		expect((await cli(["jNQXAC9IVRw", "--no-cache"], { cache, fetch })).code).toBe(EXIT.OK);
+		expect(requested(calls)).toEqual(["jNQXAC9IVRw"]);
+		expect(writes).toHaveLength(2);
+	});
+
+	test("failures are not cached", async () => {
+		const { cache, writes } = memoryCache();
+		const fetch = youtube({ player: fixture("player-no-captions.json") }).fetch;
+		expect((await cli(["jNQXAC9IVRw"], { cache, fetch })).code).toBe(EXIT.NOT_FOUND);
+		expect(writes).toEqual([]);
+	});
+
+	test("a broken cache behaves like no cache", async () => {
+		const expected = await cli(["jNQXAC9IVRw"]);
+		const broken: Cache = {
+			get: async () => {
+				throw new Error("EACCES: permission denied");
+			},
+			set: async () => {
+				throw new Error("EROFS: read-only file system");
+			},
+		};
+		expect(await cli(["jNQXAC9IVRw"], { cache: broken })).toEqual(expected);
+		for (const entry of ['{"video":', "null", '{"video":{"id":"x"}}', "[]"]) {
+			const garbled: Cache = { get: async () => entry, set: async () => {} };
+			expect(await cli(["jNQXAC9IVRw"], { cache: garbled })).toEqual(expected);
+		}
+
+		const verbose = await cli(["jNQXAC9IVRw", "-v"], { cache: broken });
+		expect(verbose.stderr).toContain("readtube: cache read failed: EACCES: permission denied");
+		expect(verbose.stderr).toContain("readtube: cache write failed: EROFS: read-only file system");
+	});
+
+	test("--verbose says when a result comes from the cache", async () => {
+		const { cache } = memoryCache();
+		await cli(["jNQXAC9IVRw"], { cache });
+		const result = await cli(["jNQXAC9IVRw", "-v"], { cache });
+		expect(result.stderr).toContain("readtube: from the cache\n");
+		expect(result.stderr).not.toContain("GET ");
 	});
 });
 

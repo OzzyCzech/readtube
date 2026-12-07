@@ -29,7 +29,12 @@ readtube "<url-or-id>" --format markdown --timestamps  # quotes with links to th
 readtube "<url-or-id>" --format srt --output video.srt # subtitle file (or --format vtt)
 readtube "<url-or-id>" --list                          # which caption languages exist
 readtube "<url-or-id>" --lang cs,en                    # preferred languages, in order
+readtube "<url-1>" "<url-2>" --format markdown         # several videos in one command
 ```
+
+Results are cached for 3 days, so running the command again for the same video sends no requests to YouTube
+(`--no-cache` fetches again). With several videos, a failed one is reported on stderr with its ID, the others are
+still printed, and the exit code is that of the first failure.
 
 Quote the URL. Run the command on its own, without pipes or `; echo $?`, and react to the exit code:
 

@@ -79,10 +79,14 @@ describe("package", () => {
 	});
 
 	test("the CLI only uses the public API", () => {
-		for (const file of ["cli/index.ts", "cli/run.ts"]) {
+		const allowed = ["../index.js", "./run.js", "./cache.js"];
+		for (const file of ["cli/index.ts", "cli/run.ts", "cli/cache.ts"]) {
 			const source = readFileSync(join(root, "src", file), "utf8");
 			const imports = [...source.matchAll(/from "(\.[^"]+)"/g)].map((match) => match[1]);
-			expect(imports.every((path) => path === "../index.js" || path === "./run.js")).toBe(true);
+			expect({ file, imports: imports.filter((path) => !allowed.includes(path ?? "")) }).toEqual({
+				file,
+				imports: [],
+			});
 		}
 	});
 });

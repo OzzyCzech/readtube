@@ -150,7 +150,9 @@ readtube "URL" --translate de                 # YouTube machine translation (see
 readtube "URL" --list                         # available caption tracks
 readtube "URL" --metadata                     # video details instead of the transcript
 readtube "URL" --output transcript.md         # write to a file; format inferred from the extension
-echo "URL" | readtube                         # read the URL from standard input
+readtube "URL1" "URL2" --format markdown      # several videos, one after another
+echo "URL" | readtube                         # read URLs from standard input, one per line
+readtube "URL" --no-cache                     # fetch again instead of using the cached result
 ```
 
 | Option                 | Description                                                   |
@@ -167,6 +169,7 @@ echo "URL" | readtube                         # read the URL from standard input
 | `--metadata`           | Print video details (`--format json` or `markdown` supported) |
 | `-o, --output <file>`  | Write to a file instead of standard output                    |
 | `--timeout <seconds>`  | Give up after this many seconds (default: 30)                 |
+| `--no-cache`           | Fetch from YouTube again instead of using a cached result     |
 | `-v, --verbose`        | Log requests and the selected track to standard error         |
 | `-h, --help`           | Show help                                                     |
 | `-V, --version`        | Show the version                                              |
@@ -194,6 +197,29 @@ Errors go to standard error as `readtube: <message> [ERROR_CODE]`, and the exit 
 | `130`     | Interrupted (Ctrl+C)                                                      |
 
 Video IDs that start with `-` work as they are (`readtube -abcdefghij`) or after `--`.
+
+### Several videos
+
+Pass several URLs or IDs, or one per line on standard input. ReadTube checks them all first, then fetches them one
+after another. Text output puts `==> title (URL) <==` before each video, Markdown separates them with `---`, and JSON
+becomes an array. SRT and WebVTT take one video at a time.
+
+When a video fails, its error names it (`readtube: VIDEO_ID: <message> [CODE]`), the other videos are still printed,
+and the exit code is that of the first failure. A block by YouTube (exit code `4`) or Ctrl+C stops the remaining
+videos, because further requests would make the block worse.
+
+### Cache
+
+The CLI keeps each result for 3 days, so asking about the same video again (in another format, with timestamps…)
+sends no requests to YouTube. Failures are never cached. The cache holds the video IDs and transcripts you fetched, in
+`~/Library/Caches/readtube` on macOS, `%LOCALAPPDATA%\readtube\Cache` on Windows and `$XDG_CACHE_HOME/readtube` or
+`~/.cache/readtube` elsewhere.
+
+- `--no-cache` fetches again and replaces the cached result.
+- `READTUBE_CACHE_DIR=<dir>` moves the cache.
+- `READTUBE_NO_CACHE=1` turns it off: nothing is read or written.
+
+The library does not cache.
 
 ## 📚 Library
 

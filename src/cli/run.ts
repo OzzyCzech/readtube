@@ -1,12 +1,16 @@
 import { parseArgs } from "node:util";
 import {
+	type FormatOptions,
 	formatTranscript,
 	getTranscript,
 	getVideoMetadata,
 	isReadTubeError,
 	listTranscripts,
+	parseVideoId,
 	type ReadTubeErrorCode,
+	type RequestOptions,
 	TRANSCRIPT_FORMATS,
+	type Transcript,
 	type TranscriptFormat,
 	type TranscriptOptions,
 	type TranscriptTrack,
@@ -54,12 +58,21 @@ export interface CliIo {
 	writeFile: (path: string, content: string) => Promise<void>;
 	fetch?: typeof globalThis.fetch;
 	signal?: AbortSignal;
+	/** Results from YouTube kept between runs; without it, nothing is cached. */
+	cache?: Cache;
+}
+
+/** Stores strings by key. Any error it throws is treated as a cache miss. */
+export interface Cache {
+	/** The value stored under the key, or undefined when there is none or it has expired. */
+	get: (key: string) => Promise<string | undefined>;
+	set: (key: string, value: string) => Promise<void>;
 }
 
 export const HELP = `readtube – YouTube transcript and subtitle downloader for humans and AI agents
 
 Usage:
-  readtube <url-or-id> [options]
+  readtube <url-or-id>... [options]
   echo <url-or-id> | readtube [options]
 
 Options:
@@ -75,6 +88,7 @@ Options:
       --metadata           Print video details instead of the transcript
   -o, --output <file>      Write to a file instead of standard output
       --timeout <seconds>  Give up after this many seconds (default: 30)
+      --no-cache           Fetch from YouTube again instead of using a cached result
   -v, --verbose            Print diagnostics to standard error
   -h, --help               Show this help
   -V, --version            Show the version
@@ -82,18 +96,29 @@ Options:
 Without --lang, the video's original language is used. Video IDs starting
 with "-" can be passed after "--": readtube -- -abcdefghij
 
+Several videos: pass several URLs or IDs, or one per line on standard input.
+They are fetched one after another; text output puts "==> title (URL) <=="
+before each video, markdown separates them with "---", and JSON is an array.
+srt and vtt take one video at a time.
+
+Results are cached for 3 days in the user cache directory. READTUBE_CACHE_DIR
+moves the cache, READTUBE_NO_CACHE=1 turns it off.
+
 Exit codes:
   0 success                      4 blocked by YouTube (bot check, rate limit,
   1 unexpected error               PO token, consent)
   2 invalid usage or video ID    5 network error or timeout
   3 video, transcript or         6 unexpected response from YouTube
     language not available       130 interrupted
+With several videos, the exit code is that of the first failed video, and the
+others are still printed. A block (4) or an interrupt stops the remaining ones.
 
 Examples:
   readtube https://youtu.be/jNQXAC9IVRw
   readtube jNQXAC9IVRw --lang cs,en --format markdown
   readtube "URL" --format json | jq '.segments | length'
   readtube "URL" --format markdown | claude -p "Summarize this video"
+  readtube "URL1" "URL2" --format markdown > videos.md
 `;
 
 const FORMAT_ALIASES: Record<string, TranscriptFormat> = {
@@ -122,8 +147,17 @@ const OPTIONS = {
 	metadata: { type: "boolean" },
 	output: { type: "string", short: "o" },
 	timeout: { type: "string" },
+	"no-cache": { type: "boolean" },
 	verbose: { type: "boolean", short: "v" },
 } as const;
+
+type Mode = "transcript" | "list" | "metadata";
+
+/** What one video produced, by mode. */
+type Result =
+	| { mode: "transcript"; id: string; value: Transcript }
+	| { mode: "list"; id: string; value: TranscriptTrack[] }
+	| { mode: "metadata"; id: string; value: VideoMetadata };
 
 class UsageError extends Error {}
 
@@ -149,54 +183,95 @@ export async function run(argv: string[], io: CliIo): Promise<number> {
 		}
 		if (values.list && values.metadata)
 			throw new UsageError("Use either --list or --metadata, not both.");
-		if (positionals.length > 1) throw new UsageError("Pass a single video URL or ID.");
 
-		const input = positionals[0] ?? (await readInput(io));
+		const inputs = positionals.length > 0 ? positionals : await readInputs(io);
 		const format = resolveFormat(values.format, values.output);
 		const timeout = parseTimeout(values.timeout);
+		const mode: Mode = values.list ? "list" : values.metadata ? "metadata" : "transcript";
+		const ids = [...new Set(inputs.map((input) => parseVideoId(input)))];
+		const single = ids.length === 1;
+		if (!single && mode === "transcript" && (format === "srt" || format === "vtt")) {
+			throw new UsageError(`The ${format} format takes one video at a time.`);
+		}
 		const debug = verbose ? (message: string) => io.stderr(`readtube: ${message}\n`) : undefined;
 
-		const request = {
+		const request: RequestOptions = {
 			...(timeout === undefined ? {} : { timeout }),
 			...(io.signal === undefined ? {} : { signal: io.signal }),
 			...(io.fetch === undefined && debug === undefined
 				? {}
 				: { fetch: debug ? loggingFetch(io.fetch ?? globalThis.fetch, debug) : io.fetch }),
 		};
+		const languages = (values.lang ?? [])
+			.flatMap((value) => value.split(","))
+			.map((code) => code.trim())
+			.filter(Boolean);
+		const selection: TranscriptOptions = {
+			...(languages.length > 0 ? { languages } : {}),
+			...(values["generated-only"] ? { generatedOnly: true } : {}),
+			...(values["prefer-generated"] ? { preferGenerated: true } : {}),
+			...(values.translate ? { translateTo: values.translate } : {}),
+		};
+		const cache =
+			io.cache === undefined ? undefined : { store: io.cache, read: !values["no-cache"] };
 
-		let output: string;
-		if (values.list) {
-			const tracks = await listTranscripts(input, request);
-			output = format === "json" ? JSON.stringify(tracks, null, 2) : formatTracks(tracks);
-		} else if (values.metadata) {
-			const metadata = await getVideoMetadata(input, request);
-			output = formatMetadata(metadata, format);
-		} else {
-			const languages = (values.lang ?? [])
-				.flatMap((value) => value.split(","))
-				.map((code) => code.trim())
-				.filter(Boolean);
-			const options: TranscriptOptions = {
-				...request,
-				...(languages.length > 0 ? { languages } : {}),
-				...(values["generated-only"] ? { generatedOnly: true } : {}),
-				...(values["prefer-generated"] ? { preferGenerated: true } : {}),
-				...(values.translate ? { translateTo: values.translate } : {}),
-			};
+		const load = async (id: string): Promise<Result> => {
+			const label = single ? "" : `${id}: `;
+			if (mode === "list") {
+				const value = await cached(cache, debug, label, { mode, id }, Array.isArray, () =>
+					listTranscripts(id, request),
+				);
+				return { mode, id, value };
+			}
+			if (mode === "metadata") {
+				const value = await cached(cache, debug, label, { mode, id }, isVideo, () =>
+					getVideoMetadata(id, request),
+				);
+				return { mode, id, value };
+			}
 			const started = Date.now();
-			const transcript = await getTranscript(input, options);
-			debug?.(
-				`selected ${transcript.languageCode} (${transcript.isGenerated ? "auto-generated" : "manual"}` +
-					`${transcript.isTranslated ? `, translated from ${transcript.translatedFrom}` : ""}), ` +
-					`${transcript.segments.length} segments in ${Date.now() - started} ms`,
+			const value = await cached(
+				cache,
+				debug,
+				label,
+				{ mode, id, ...selection },
+				isTranscript,
+				() => getTranscript(id, { ...request, ...selection }),
 			);
-			output = formatTranscript(transcript, format, {
-				timestamps: values.timestamps === true,
-				metadata: values["no-header"] !== true,
-				chapters: values["no-chapters"] !== true,
-			});
-		}
+			debug?.(
+				`${label}selected ${value.languageCode} (${value.isGenerated ? "auto-generated" : "manual"}` +
+					`${value.isTranslated ? `, translated from ${value.translatedFrom}` : ""}), ` +
+					`${value.segments.length} segments in ${Date.now() - started} ms`,
+			);
+			return { mode, id, value };
+		};
 
+		const results: Result[] = [];
+		let exitCode: number = EXIT.OK;
+		for (const [index, id] of ids.entries()) {
+			try {
+				results.push(await load(id));
+			} catch (error) {
+				// One video keeps the plain error message; with several, each failure names its video.
+				if (single) throw error;
+				const code = report(error, io, verbose, id);
+				if (exitCode === EXIT.OK) exitCode = code;
+				const remaining = ids.length - index - 1;
+				if ((code === EXIT.BLOCKED || code === EXIT.ABORTED) && remaining > 0) {
+					io.stderr(
+						`readtube: stopped; ${remaining} more ${remaining === 1 ? "video was" : "videos were"} not requested.\n`,
+					);
+					break;
+				}
+			}
+		}
+		if (results.length === 0) return exitCode;
+
+		const output = render(results, format, single, {
+			timestamps: values.timestamps === true,
+			metadata: values["no-header"] !== true,
+			chapters: values["no-chapters"] !== true,
+		});
 		const content = output.endsWith("\n") || output === "" ? output : `${output}\n`;
 		if (values.output !== undefined) {
 			await io.writeFile(values.output, content);
@@ -204,15 +279,107 @@ export async function run(argv: string[], io: CliIo): Promise<number> {
 		} else {
 			await io.stdout(content);
 		}
-		return EXIT.OK;
+		return exitCode;
 	} catch (error) {
 		return report(error, io, verbose);
 	}
 }
 
-function report(error: unknown, io: CliIo, verbose: boolean): number {
+/**
+ * Returns the cached result for the key, or fetches it and caches it. The key includes the
+ * version, because the shape of a result may change between releases. Cache errors are misses.
+ */
+async function cached<T>(
+	cache: { store: Cache; read: boolean } | undefined,
+	debug: ((message: string) => void) | undefined,
+	label: string,
+	request: Record<string, unknown>,
+	isValid: (value: unknown) => boolean,
+	fetchValue: () => Promise<T>,
+): Promise<T> {
+	const key = JSON.stringify({ version: VERSION, ...request });
+	if (cache?.read) {
+		try {
+			const hit = await cache.store.get(key);
+			if (hit !== undefined) {
+				const value: unknown = JSON.parse(hit);
+				if (!isValid(value)) throw new Error("unexpected entry");
+				debug?.(`${label}from the cache`);
+				return value as T;
+			}
+		} catch (error) {
+			debug?.(`${label}cache read failed: ${describe(error)}`);
+		}
+	}
+	const value = await fetchValue();
+	if (cache !== undefined) {
+		try {
+			await cache.store.set(key, JSON.stringify(value));
+		} catch (error) {
+			debug?.(`${label}cache write failed: ${describe(error)}`);
+		}
+	}
+	return value;
+}
+
+function isVideo(value: unknown): boolean {
+	return (
+		typeof value === "object" && value !== null && typeof (value as VideoMetadata).id === "string"
+	);
+}
+
+function isTranscript(value: unknown): boolean {
+	const transcript = value as Transcript | null;
+	return (
+		typeof transcript === "object" &&
+		transcript !== null &&
+		isVideo(transcript.video) &&
+		Array.isArray(transcript.segments)
+	);
+}
+
+/** One video's output as before; several are separated, and JSON becomes an array. */
+function render(
+	results: Result[],
+	format: TranscriptFormat,
+	single: boolean,
+	options: FormatOptions,
+): string {
+	if (format === "json") {
+		const values = results.map((result) => result.value);
+		return JSON.stringify(single ? values[0] : values, null, 2);
+	}
+	const blocks = results.map((result) => {
+		switch (result.mode) {
+			case "list":
+				return formatTracks(result.value);
+			case "metadata":
+				return formatMetadata(result.value, format);
+			default:
+				return formatTranscript(result.value, format, options);
+		}
+	});
+	if (single) return blocks[0] ?? "";
+	if (format === "markdown") return blocks.map((block) => block.trimEnd()).join("\n\n---\n\n");
+	return results
+		.map((result, index) => `==> ${heading(result)} <==\n${(blocks[index] ?? "").trimEnd()}`)
+		.join("\n\n");
+}
+
+function heading(result: Result): string {
+	const video =
+		result.mode === "transcript"
+			? result.value.video
+			: result.mode === "metadata"
+				? result.value
+				: undefined;
+	const url = video?.url ?? `https://www.youtube.com/watch?v=${result.id}`;
+	return video?.title === undefined ? url : `${video.title} (${url})`;
+}
+
+function report(error: unknown, io: CliIo, verbose: boolean, videoId?: string): number {
 	if (isReadTubeError(error)) {
-		io.stderr(`readtube: ${error.message} [${error.code}]\n`);
+		io.stderr(`readtube: ${videoId ? `${videoId}: ` : ""}${error.message} [${error.code}]\n`);
 		if (verbose && error.cause !== undefined)
 			io.stderr(`readtube: cause: ${describe(error.cause)}\n`);
 		return EXIT_BY_CODE[error.code] ?? EXIT.ERROR;
@@ -221,19 +388,20 @@ function report(error: unknown, io: CliIo, verbose: boolean): number {
 		io.stderr(`readtube: ${(error as Error).message}\nRun "readtube --help" for usage.\n`);
 		return EXIT.USAGE;
 	}
-	io.stderr(`readtube: unexpected error: ${describe(error)}\n`);
+	io.stderr(`readtube: ${videoId ? `${videoId}: ` : ""}unexpected error: ${describe(error)}\n`);
 	if (verbose && error instanceof Error && error.stack) io.stderr(`${error.stack}\n`);
 	return EXIT.ERROR;
 }
 
-async function readInput(io: CliIo): Promise<string> {
+/** Every non-empty line of standard input is a video. */
+async function readInputs(io: CliIo): Promise<string[]> {
 	const text = io.readStdin ? await io.readStdin() : "";
-	const line = text
+	const lines = text
 		.split(/\r?\n/)
 		.map((value) => value.trim())
-		.find(Boolean);
-	if (line === undefined) throw new UsageError("No video URL or ID given.");
-	return line;
+		.filter(Boolean);
+	if (lines.length === 0) throw new UsageError("No video URL or ID given.");
+	return lines;
 }
 
 function resolveFormat(value: string | undefined, output: string | undefined): TranscriptFormat {

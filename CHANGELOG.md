@@ -5,6 +5,19 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Added
+
+- Several videos in one call: `readtube URL1 URL2`, or one per line on standard input. Text output puts
+  `==> title (URL) <==` before each video, Markdown separates them with `---`, and JSON is an array. A failed video is
+  reported with its ID and the others are still printed; a block by YouTube stops the remaining ones.
+- The CLI caches results on disk for 3 days, so asking about the same video again (in another format, with
+  timestamps…) sends no requests to YouTube. `--no-cache` fetches again, `READTUBE_CACHE_DIR` moves the cache and
+  `READTUBE_NO_CACHE=1` turns it off.
+
+### Changed
+
+- Standard input with several lines is read as several videos; before, only the first line was used.
+
 ## [0.3.2] - 2026-12-07
 
 ### Changed

@@ -5,8 +5,11 @@
  */
 import { writeFile } from "node:fs/promises";
 import http from "node:http";
+import { homedir } from "node:os";
+import { isAbsolute } from "node:path";
 import process from "node:process";
-import { EXIT, run } from "./run.js";
+import { cacheDirectory, fileCache } from "./cache.js";
+import { type Cache, EXIT, run } from "./run.js";
 
 // Node.js's fetch ignores HTTP_PROXY and HTTPS_PROXY unless told otherwise (Bun and Deno honor them),
 // so behind a proxy, such as Claude Code's sandbox, every request would fail. Node.js versions
@@ -38,6 +41,7 @@ const exitCode = await run(process.argv.slice(2), {
 	readStdin: process.stdin.isTTY ? undefined : readStdin,
 	writeFile: (path, content) => writeFile(path, content, "utf8"),
 	signal: controller.signal,
+	cache: openCache(),
 });
 process.exitCode = exitCode;
 
@@ -45,4 +49,19 @@ async function readStdin(): Promise<string> {
 	const chunks: Buffer[] = [];
 	for await (const chunk of process.stdin) chunks.push(Buffer.from(chunk));
 	return Buffer.concat(chunks).toString("utf8");
+}
+
+/**
+ * The on-disk cache, unless READTUBE_NO_CACHE is set. Without a home directory, the default location
+ * would be relative to the working directory, so there is no cache then.
+ */
+function openCache(): Cache | undefined {
+	if (process.env.READTUBE_NO_CACHE) return undefined;
+	try {
+		const directory = cacheDirectory(process.env, process.platform, homedir());
+		if (!isAbsolute(directory) && !process.env.READTUBE_CACHE_DIR) return undefined;
+		return fileCache(directory);
+	} catch {
+		return undefined;
+	}
 }
