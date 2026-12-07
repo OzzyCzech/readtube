@@ -1,6 +1,6 @@
 {
 	"name": "readtube",
-	"version": "0.3.1",
+	"version": "0.3.2",
 	"description": "YouTube transcript and subtitle downloader for humans and AI agents. Fetches existing captions as text, Markdown, JSON, SRT or WebVTT.",
 	"repository": {
 		"type": "git",
