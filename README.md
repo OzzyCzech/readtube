@@ -76,8 +76,8 @@ npm install --global readtube
 Or run it without installing:
 
 ```bash
-npx readtube@0.3.2 "https://youtu.be/jNQXAC9IVRw"
-bunx readtube@0.3.2 "https://youtu.be/jNQXAC9IVRw"
+npx readtube@0.4.0 "https://youtu.be/jNQXAC9IVRw"
+bunx readtube@0.4.0 "https://youtu.be/jNQXAC9IVRw"
 ```
 
 Keep the exact version: npx can keep running a cached older version when you leave it out or use a tag such as
