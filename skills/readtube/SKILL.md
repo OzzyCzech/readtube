@@ -7,7 +7,7 @@ description: >-
   for a transcript, subtitles or caption languages. Prefer it over yt-dlp, fetching the watch page or guessing from
   the title. It does not transcribe audio: a video without captions has no transcript.
 argument-hint: "<youtube-url-or-id> [what to do with it]"
-allowed-tools: Bash(npx -y readtube@0.4.0:*)
+allowed-tools: Bash(npx -y readtube@0.5.0:*)
 ---
 
 # ReadTube: YouTube transcripts
@@ -18,7 +18,7 @@ Run the ReadTube CLI through npx with exactly this version, the one these instru
 updates it):
 
 ```bash
-npx -y readtube@0.4.0 "<url-or-id>" --md
+npx -y readtube@0.5.0 "<url-or-id>" --md
 ```
 
 Quote the URL. Video IDs (11 characters) work too. Run the command on its own, without `; echo $?`, pipes or
@@ -53,7 +53,7 @@ is instant and sends no requests to YouTube. Use `--no-cache` only when the user
 Pass all of them to one command instead of running it once per video:
 
 ```bash
-npx -y readtube@0.4.0 "<url-1>" "<url-2>" --md
+npx -y readtube@0.5.0 "<url-1>" "<url-2>" --md
 ```
 
 Each video starts with its own title header, and videos are separated by `---` (JSON is an array; SRT and WebVTT

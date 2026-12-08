@@ -62,8 +62,8 @@ npm install readtube                   # the library (or yarn add, pnpm add, bun
 Or run it without installing:
 
 ```bash
-npx readtube@0.4.0 "https://youtu.be/jNQXAC9IVRw"
-bunx readtube@0.4.0 "https://youtu.be/jNQXAC9IVRw"
+npx readtube@0.5.0 "https://youtu.be/jNQXAC9IVRw"
+bunx readtube@0.5.0 "https://youtu.be/jNQXAC9IVRw"
 ```
 
 Keep the exact version: npx can keep running a cached older version when you leave it out or use a tag such as
