@@ -18,7 +18,7 @@ Run the ReadTube CLI through npx with exactly this version, the one these instru
 updates it):
 
 ```bash
-npx -y readtube@0.4.0 "<url-or-id>" --format markdown
+npx -y readtube@0.4.0 "<url-or-id>" --md
 ```
 
 Quote the URL. Video IDs (11 characters) work too. Run the command on its own, without `; echo $?`, pipes or
@@ -26,14 +26,14 @@ redirects: the Bash tool already reports a non-zero exit code, and a longer comm
 
 ## Pick the output
 
-| Goal                                       | Flags                                                    |
-| ------------------------------------------ | -------------------------------------------------------- |
-| Summary, questions, notes                  | `--format markdown`                                      |
-| Quotes or "where does it say…" (citations) | `--format markdown --timestamps`                         |
-| Structured data                            | `--format json`                                          |
-| Subtitle file                              | `--format srt` or `--format vtt`, plus `--output <file>` |
-| Which languages exist                      | `--list`                                                 |
-| Title, channel, duration only              | `--metadata`                                             |
+| Goal                                       | Flags                                          |
+| ------------------------------------------ | ---------------------------------------------- |
+| Summary, questions, notes                  | `--md`                                         |
+| Quotes or "where does it say…" (citations) | `--md --timestamps`                            |
+| Structured data                            | `--json`                                       |
+| Subtitle file                              | `--output <file>.srt` or `--output <file>.vtt` |
+| Which languages exist                      | `--list`                                       |
+| Title, channel, duration only              | `--metadata`                                   |
 
 Markdown starts with the title, link, author, duration, language and whether the captions are manually created or
 automatically generated. With `--timestamps`, every line is `- [mm:ss](link to that moment) text`; reuse those
@@ -53,7 +53,7 @@ is instant and sends no requests to YouTube. Use `--no-cache` only when the user
 Pass all of them to one command instead of running it once per video:
 
 ```bash
-npx -y readtube@0.4.0 "<url-1>" "<url-2>" --format markdown
+npx -y readtube@0.4.0 "<url-1>" "<url-2>" --md
 ```
 
 Each video starts with its own title header, and videos are separated by `---` (JSON is an array; SRT and WebVTT
@@ -66,8 +66,7 @@ to the user and work with the rest.
 - Without `--lang`, ReadTube returns the video's original language, preferring manual captions.
 - `--lang cs,en` tries Czech first, then English. `--generated-only` limits it to automatic captions.
 - If the user wants the content in a language the video has no captions in, fetch the original and translate it
-  yourself, and say that the translation is yours. Do not use `--translate`: YouTube currently refuses machine
-  translations (`TRANSLATION_NOT_AVAILABLE`).
+  yourself, and say that the translation is yours. ReadTube does not translate.
 
 ## Errors
 

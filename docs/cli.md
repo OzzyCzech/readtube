@@ -9,29 +9,28 @@ echo <url-or-id> | readtube [options]
 
 ## Options
 
-| Option                 | Description                                                   |
-| ---------------------- | ------------------------------------------------------------- |
-| `-l, --lang <codes>`   | Preferred languages in order, comma-separated or repeated     |
-| `-f, --format <fmt>`   | `text` (default), `markdown`, `json`, `srt`, `vtt`            |
-| `-t, --timestamps`     | Timestamps in text and Markdown output                        |
-| `--no-header`          | Markdown without the video details header                     |
-| `--no-chapters`        | Markdown without the video's chapter headings                 |
-| `-g, --generated-only` | Only use automatically generated captions                     |
-| `--prefer-generated`   | Prefer automatic captions over manual ones                    |
-| `--translate <code>`   | Translate into a language using YouTube's machine translation |
-| `--list`               | List the available caption tracks (`--format json` for JSON)  |
-| `--metadata`           | Print video details (`--format json` or `markdown` supported) |
-| `-o, --output <file>`  | Write to a file instead of standard output                    |
-| `--timeout <seconds>`  | Give up after this many seconds (default: 30)                 |
-| `--no-cache`           | Fetch from YouTube again instead of using a cached result     |
-| `-v, --verbose`        | Log requests and the selected track to standard error         |
-| `-h, --help`           | Show help                                                     |
-| `-V, --version`        | Show the version                                              |
+| Option                 | Description                                                     |
+| ---------------------- | --------------------------------------------------------------- |
+| `--md, --markdown`     | Markdown with the title, video details and chapters             |
+| `--json`               | Complete structured data                                        |
+| `--srt`, `--vtt`       | Subtitles, one video at a time                                  |
+| `-t, --timestamps`     | Timestamps in text and Markdown                                 |
+| `-o, --output <file>`  | Write to a file; `.md`, `.json`, `.srt`, `.vtt` pick the format |
+| `-l, --lang <codes>`   | Preferred languages in order, comma-separated or repeated       |
+| `-g, --generated-only` | Only use automatically generated captions                       |
+| `--list`               | List the available caption tracks instead of the transcript     |
+| `--metadata`           | Print the video details instead of the transcript               |
+| `--timeout <seconds>`  | Give up after this many seconds (default: 30)                   |
+| `--no-cache`           | Fetch from YouTube again instead of using a cached result       |
+| `-v, --verbose`        | Log requests and the selected track to standard error           |
+| `-h, --help`           | Show help                                                       |
+| `-V, --version`        | Show the version                                                |
 
-How formats look and how the language is chosen: [Transcripts](transcripts.md).
+Without a format option the output is plain text. A format option wins over the extension of `--output`, and
+`--list` and `--metadata` take `--json` (and `--metadata` also `--md`). How formats look and how the language is
+chosen: [Transcripts](transcripts.md).
 
-With `--output`, the format follows the file extension (`.md`, `.json`, `.srt`, `.vtt`, `.txt`) unless `--format`
-says otherwise. Video IDs that start with `-` work as they are (`readtube -abcdefghij`) or after `--`.
+Video IDs that start with `-` work as they are (`readtube -abcdefghij`) or after `--`.
 
 ## Standard output and errors
 
@@ -40,23 +39,23 @@ ReadTube writes only the requested data to standard output, so it composes with 
 ```bash
 readtube "URL" | pbcopy
 readtube "URL" > transcript.txt
-readtube "URL" --format json | jq '.segments | length'
-readtube "URL" --format markdown | claude -p "Summarize this video"
+readtube "URL" --json | jq '.segments | length'
+readtube "URL" --md | claude -p "Summarize this video"
 ```
 
 Errors go to standard error as `readtube: <message> [ERROR_CODE]` (the codes are listed in
 [Library › Errors](library.md#errors)), and the exit code tells what happened:
 
-| Exit code | Meaning                                                                   |
-| --------- | ------------------------------------------------------------------------- |
-| `0`       | Success                                                                   |
-| `1`       | Unexpected error                                                          |
-| `2`       | Invalid usage or video URL/ID                                             |
-| `3`       | Video, captions, language or translation not available, or age-restricted |
-| `4`       | Blocked by YouTube: bot check, rate limit, PO token or consent page       |
-| `5`       | Network error or timeout                                                  |
-| `6`       | Unexpected response from YouTube (the API may have changed)               |
-| `130`     | Interrupted (Ctrl+C)                                                      |
+| Exit code | Meaning                                                             |
+| --------- | ------------------------------------------------------------------- |
+| `0`       | Success                                                             |
+| `1`       | Unexpected error                                                    |
+| `2`       | Invalid usage or video URL/ID                                       |
+| `3`       | Video, captions or language not available, or age-restricted        |
+| `4`       | Blocked by YouTube: bot check, rate limit, PO token or consent page |
+| `5`       | Network error or timeout                                            |
+| `6`       | Unexpected response from YouTube (the API may have changed)         |
+| `130`     | Interrupted (Ctrl+C)                                                |
 
 ## Several videos
 

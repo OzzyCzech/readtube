@@ -42,7 +42,7 @@ are never taken for chapters. YouTube's automatically generated chapters are not
 supported.
 
 Markdown then puts each chapter under a heading that links to its start, and paragraphs never cross a chapter
-boundary (`--no-chapters` or `chapters: false` turns this off). JSON and `--metadata` include the `chapters` list.
+boundary (the library's `chapters: false` turns this off). JSON and `--metadata` include the `chapters` list.
 Text, SRT and WebVTT are unchanged.
 
 ```markdown
@@ -57,8 +57,7 @@ This is a 3. It's sloppily written and rendered at an extremely low resolution o
 
 ## Language selection
 
-The CLI options are `--lang`, `--prefer-generated`, `--generated-only` and `--translate`; the library options are
-named below.
+The CLI options are `--lang` and `--generated-only`; the library options are named below.
 
 1. **No `languages`** – the video's original (spoken) language. For videos with several audio tracks (dubbing) it is
    the original audio track; otherwise the language of YouTube's automatic captions, which are generated from the

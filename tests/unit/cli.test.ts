@@ -49,57 +49,48 @@ describe("cli", () => {
 		expect(await cli(["-V"])).toMatchObject({ code: 0, stdout: `${VERSION}\n` });
 	});
 
-	test("--format json writes nothing but JSON", async () => {
-		const result = await cli(["jNQXAC9IVRw", "--format", "json"]);
+	test("--json writes nothing but JSON", async () => {
+		const result = await cli(["jNQXAC9IVRw", "--json"]);
 		const data = JSON.parse(result.stdout);
 		expect(data.video.title).toBe("Me at the zoo");
 		expect(data.segments).toHaveLength(6);
 	});
 
 	test.each([
-		["markdown", "# Me at the zoo\n"],
-		["md", "# Me at the zoo\n"],
-		["srt", "1\n00:00:01,200 --> 00:00:03,360\n"],
-		["vtt", "WEBVTT\n\n00:00:01.200"],
-		["webvtt", "WEBVTT\n\n"],
-		["TEXT", "All right"],
-	])("--format %s", async (format, start) => {
-		const result = await cli(["jNQXAC9IVRw", "-f", format]);
+		[["--md"], "# Me at the zoo\n"],
+		[["--markdown"], "# Me at the zoo\n"],
+		[["--md", "--markdown"], "# Me at the zoo\n"],
+		[["--srt"], "1\n00:00:01,200 --> 00:00:03,360\n"],
+		[["--vtt"], "WEBVTT\n\n00:00:01.200"],
+	])("%p", async (flags, start) => {
+		const result = await cli(["jNQXAC9IVRw", ...flags]);
 		expect(result.code).toBe(0);
 		expect(result.stdout).toStartWith(start);
 	});
 
-	test("--timestamps and --no-header", async () => {
+	test("--timestamps in text and Markdown", async () => {
 		expect((await cli(["jNQXAC9IVRw", "-t"])).stdout).toStartWith("[00:01] All right");
-		const markdown = await cli([
-			"jNQXAC9IVRw",
-			"--format",
-			"markdown",
-			"--timestamps",
-			"--no-header",
-		]);
-		expect(markdown.stdout).toStartWith(
-			"- [00:01](https://www.youtube.com/watch?v=jNQXAC9IVRw&t=1s) All right",
+		const markdown = await cli(["jNQXAC9IVRw", "--md", "--timestamps"]);
+		expect(markdown.stdout).toStartWith("# Me at the zoo\n");
+		expect(markdown.stdout).toContain(
+			"\n- [00:01](https://www.youtube.com/watch?v=jNQXAC9IVRw&t=1s) All right",
 		);
 	});
 
 	test("--lang accepts comma-separated and repeated values", async () => {
 		const { fetch, calls } = youtube({ player: fixture("player-multi.json") });
-		await cli(["dQw4w9WgXcQ", "--lang", "cs, ja", "--format", "json"], { fetch });
+		await cli(["dQw4w9WgXcQ", "--lang", "cs, ja", "--json"], { fetch });
 		expect(calls[2]?.url.searchParams.get("lang")).toBe("ja");
 		await cli(["dQw4w9WgXcQ", "-l", "cs", "-l", "de"], { fetch });
 		expect(calls[5]?.url.searchParams.get("lang")).toBe("de-DE");
 	});
 
-	test("--generated-only, --prefer-generated and --translate", async () => {
+	test("--generated-only", async () => {
 		const { fetch, calls } = youtube({ player: fixture("player-multi.json") });
 		await cli(["dQw4w9WgXcQ", "--generated-only"], { fetch });
 		expect(calls[2]?.url.searchParams.get("caps")).toBe("asr");
-		await cli(["dQw4w9WgXcQ", "--prefer-generated"], { fetch });
+		await cli(["dQw4w9WgXcQ", "-g"], { fetch });
 		expect(calls[5]?.url.searchParams.get("caps")).toBe("asr");
-		const translated = await cli(["dQw4w9WgXcQ", "--translate", "fr", "-f", "json"], { fetch });
-		expect(calls[8]?.url.searchParams.get("tlang")).toBe("fr");
-		expect(JSON.parse(translated.stdout)).toMatchObject({ languageCode: "fr", isTranslated: true });
 	});
 
 	test("--list as a table and as JSON", async () => {
@@ -109,7 +100,7 @@ describe("cli", () => {
 			"en      English                  manual          translatable",
 		);
 		expect(table.stdout).toContain("en      English                  auto-generated  translatable");
-		const json = await cli(["dQw4w9WgXcQ", "--list", "--format", "json"], { fetch: multi() });
+		const json = await cli(["dQw4w9WgXcQ", "--list", "--json"], { fetch: multi() });
 		expect(JSON.parse(json.stdout)).toHaveLength(6);
 		const none = await cli(["jNQXAC9IVRw", "--list"], {
 			fetch: youtube({ player: fixture("player-no-captions.json") }).fetch,
@@ -123,11 +114,11 @@ describe("cli", () => {
 			"ID: jNQXAC9IVRw\nURL: https://www.youtube.com/watch?v=jNQXAC9IVRw\nTitle: Me at the zoo\n",
 		);
 		expect(text.stdout).toContain("Duration: 0:19\n");
-		const markdown = await cli(["jNQXAC9IVRw", "--metadata", "-f", "md"]);
+		const markdown = await cli(["jNQXAC9IVRw", "--metadata", "--md"]);
 		expect(markdown.stdout).toStartWith(
 			"# Me at the zoo\n\n- Source: https://www.youtube.com/watch?v=jNQXAC9IVRw\n",
 		);
-		const json = await cli(["jNQXAC9IVRw", "--metadata", "-f", "json"]);
+		const json = await cli(["jNQXAC9IVRw", "--metadata", "--json"]);
 		expect(JSON.parse(json.stdout)).toMatchObject({ id: "jNQXAC9IVRw", duration: 19 });
 	});
 
@@ -137,23 +128,20 @@ describe("cli", () => {
 		expect(text.stdout).toContain(
 			"\n\nChapters:\n0:00 Introduction example\n1:07 Series preview\n",
 		);
-		const markdown = await cli(["aircAruvnKk", "--metadata", "-f", "md"], { fetch });
+		const markdown = await cli(["aircAruvnKk", "--metadata", "--md"], { fetch });
 		expect(markdown.stdout).toContain(
 			"\n\n## Chapters\n\n- [0:00](https://www.youtube.com/watch?v=aircAruvnKk&t=0s) Introduction example\n",
 		);
-		const json = await cli(["aircAruvnKk", "--metadata", "-f", "json"], { fetch });
+		const json = await cli(["aircAruvnKk", "--metadata", "--json"], { fetch });
 		expect(JSON.parse(json.stdout).chapters).toHaveLength(12);
 	});
 
-	test("markdown has chapter headings unless --no-chapters", async () => {
+	test("markdown has chapter headings", async () => {
 		const fetch = youtube({ player: fixture("player-chapters.json") }).fetch;
-		const markdown = await cli(["aircAruvnKk", "-f", "md"], { fetch });
+		const markdown = await cli(["aircAruvnKk", "--md"], { fetch });
 		expect(markdown.stdout).toContain(
 			"## Transcript\n\n### [00:00](https://www.youtube.com/watch?v=aircAruvnKk&t=0s) Introduction example\n\n",
 		);
-		const plain = await cli(["aircAruvnKk", "-f", "md", "--no-chapters"], { fetch });
-		expect(plain.code).toBe(EXIT.OK);
-		expect(plain.stdout).not.toContain("###");
 	});
 
 	test("--output writes a file and infers the format from its extension", async () => {
@@ -161,9 +149,12 @@ describe("cli", () => {
 		expect(result).toMatchObject({ code: 0, stdout: "", stderr: "" });
 		expect(result.files["transcript.md"]).toStartWith("# Me at the zoo\n");
 		expect((await cli(["jNQXAC9IVRw", "-o", "out.srt"])).files["out.srt"]).toStartWith("1\n");
-		expect(
-			(await cli(["jNQXAC9IVRw", "-o", "out.txt", "-f", "json"])).files["out.txt"],
-		).toStartWith("{");
+		expect((await cli(["jNQXAC9IVRw", "-o", "out.webvtt"])).files["out.webvtt"]).toStartWith(
+			"WEBVTT\n",
+		);
+		expect((await cli(["jNQXAC9IVRw", "-o", "out.txt", "--json"])).files["out.txt"]).toStartWith(
+			"{",
+		);
 		expect((await cli(["jNQXAC9IVRw", "-o", "transcript"])).files.transcript).toStartWith(
 			"All right",
 		);
@@ -207,12 +198,46 @@ describe("cli", () => {
 			["missing option value", ["jNQXAC9IVRw", "--lang"], {}, EXIT.USAGE, "--lang"],
 			[
 				"srt with several videos",
-				["jNQXAC9IVRw", "dQw4w9WgXcQ", "-f", "srt"],
+				["jNQXAC9IVRw", "dQw4w9WgXcQ", "--srt"],
 				{},
 				EXIT.USAGE,
-				"The srt format takes one video at a time.",
+				"--srt takes one video at a time.",
 			],
-			["unknown format", ["jNQXAC9IVRw", "-f", "pdf"], {}, EXIT.USAGE, 'Unknown format "pdf"'],
+			[
+				"two formats",
+				["jNQXAC9IVRw", "--md", "--json"],
+				{},
+				EXIT.USAGE,
+				"Use only one of --md, --json, --srt and --vtt.",
+			],
+			[
+				"removed --format",
+				["jNQXAC9IVRw", "--format", "json"],
+				{},
+				EXIT.USAGE,
+				"--format was removed: use --md, --json, --srt or --vtt.",
+			],
+			[
+				"removed -f",
+				["jNQXAC9IVRw", "-f", "md"],
+				{},
+				EXIT.USAGE,
+				"-f was removed: use --md, --json, --srt or --vtt.",
+			],
+			[
+				"removed --translate=",
+				["jNQXAC9IVRw", "--translate=fr"],
+				{},
+				EXIT.USAGE,
+				"--translate was removed: YouTube refuses machine translations.",
+			],
+			[
+				"removed --no-header",
+				["jNQXAC9IVRw", "--md", "--no-header"],
+				{},
+				EXIT.USAGE,
+				"--no-header was removed: Markdown always has the video details",
+			],
 			["bad timeout", ["jNQXAC9IVRw", "--timeout", "soon"], {}, EXIT.USAGE, "Invalid --timeout"],
 			[
 				"list and metadata",
@@ -331,21 +356,21 @@ describe("several videos", () => {
 	});
 
 	test("markdown separates videos with a rule, JSON is an array", async () => {
-		const markdown = (await cli([...two, "-f", "md"])).stdout;
+		const markdown = (await cli([...two, "--md"])).stdout;
 		expect(markdown.split("\n\n---\n\n").map((part) => part.split("\n")[0])).toEqual([
 			"# Me at the zoo",
 			"# Me at the zoo",
 		]);
-		const json = JSON.parse((await cli([...two, "-f", "json"])).stdout);
+		const json = JSON.parse((await cli([...two, "--json"])).stdout);
 		expect(json.map((transcript: { video: { id: string } }) => transcript.video.id)).toEqual(two);
 	});
 
 	test("one video keeps its plain output, also when given twice", async () => {
 		const { fetch, calls } = youtube();
-		const twice = await cli(["jNQXAC9IVRw", "https://youtu.be/jNQXAC9IVRw", "-f", "json"], {
+		const twice = await cli(["jNQXAC9IVRw", "https://youtu.be/jNQXAC9IVRw", "--json"], {
 			fetch,
 		});
-		expect(twice.stdout).toBe((await cli(["jNQXAC9IVRw", "-f", "json"])).stdout);
+		expect(twice.stdout).toBe((await cli(["jNQXAC9IVRw", "--json"])).stdout);
 		expect(requested(calls)).toEqual(["jNQXAC9IVRw"]);
 	});
 
@@ -414,7 +439,7 @@ describe("several videos", () => {
 		const list = await cli([...two, "--list"]);
 		expect(list.stdout).toStartWith("==> https://www.youtube.com/watch?v=jNQXAC9IVRw <==\nen");
 		expect(list.stdout).toContain("\n\n==> https://www.youtube.com/watch?v=dQw4w9WgXcQ <==\nen");
-		const metadata = JSON.parse((await cli([...two, "--metadata", "-f", "json"])).stdout);
+		const metadata = JSON.parse((await cli([...two, "--metadata", "--json"])).stdout);
 		expect(metadata.map((video: { id: string }) => video.id)).toEqual(two);
 	});
 });
@@ -440,7 +465,7 @@ describe("cache", () => {
 		const { fetch, calls } = youtube();
 		const again = await cli(["https://youtu.be/jNQXAC9IVRw"], { cache, fetch });
 		expect(again).toEqual(first);
-		expect((await cli(["jNQXAC9IVRw", "-f", "md", "-t"], { cache, fetch })).stdout).toStartWith(
+		expect((await cli(["jNQXAC9IVRw", "--md", "-t"], { cache, fetch })).stdout).toStartWith(
 			"# Me at the zoo",
 		);
 		expect(calls).toHaveLength(0);
@@ -449,7 +474,7 @@ describe("cache", () => {
 	test("the key holds the version and everything that selects the track", async () => {
 		const { cache, writes } = memoryCache();
 		await cli(["jNQXAC9IVRw", "--list"], { cache });
-		await cli(["jNQXAC9IVRw", "-l", "en", "-g", "--translate", "de"], { cache, fetch: multi() });
+		await cli(["jNQXAC9IVRw", "-l", "en", "-g"], { cache, fetch: multi() });
 		expect(writes.map((key) => JSON.parse(key))).toEqual([
 			{ version: VERSION, mode: "list", id: "jNQXAC9IVRw" },
 			{
@@ -458,7 +483,6 @@ describe("cache", () => {
 				id: "jNQXAC9IVRw",
 				languages: ["en"],
 				generatedOnly: true,
-				translateTo: "de",
 			},
 		]);
 		const { fetch, calls } = youtube();

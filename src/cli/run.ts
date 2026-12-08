@@ -9,7 +9,6 @@ import {
 	parseVideoId,
 	type ReadTubeErrorCode,
 	type RequestOptions,
-	TRANSCRIPT_FORMATS,
 	type Transcript,
 	type TranscriptFormat,
 	type TranscriptOptions,
@@ -75,18 +74,22 @@ Usage:
   readtube <url-or-id>... [options]
   echo <url-or-id> | readtube [options]
 
-Options:
+Output (plain text by default):
+      --md, --markdown     Markdown with the title, video details and chapters
+      --json               Complete structured data
+      --srt, --vtt         Subtitles (one video at a time)
+  -t, --timestamps         Add timestamps to text and Markdown
+  -o, --output <file>      Write to a file; .md, .json, .srt and .vtt pick the format
+
+Captions:
   -l, --lang <codes>       Preferred languages in order, comma-separated (e.g. cs,en)
-  -f, --format <format>    text (default), markdown, json, srt or vtt
-  -t, --timestamps         Add timestamps to text and markdown output
-      --no-header          Markdown without the video details header
-      --no-chapters        Markdown without the video's chapter headings
   -g, --generated-only     Only use automatically generated captions
-      --prefer-generated   Prefer automatic captions over manual ones
-      --translate <code>   Translate into a language (YouTube machine translation)
+
+Instead of the transcript:
       --list               List the available caption tracks
-      --metadata           Print video details instead of the transcript
-  -o, --output <file>      Write to a file instead of standard output
+      --metadata           Print the video details
+
+Other:
       --timeout <seconds>  Give up after this many seconds (default: 30)
       --no-cache           Fetch from YouTube again instead of using a cached result
   -v, --verbose            Print diagnostics to standard error
@@ -98,8 +101,7 @@ with "-" can be passed after "--": readtube -- -abcdefghij
 
 Several videos: pass several URLs or IDs, or one per line on standard input.
 They are fetched one after another; text output puts "==> title (URL) <=="
-before each video, markdown separates them with "---", and JSON is an array.
-srt and vtt take one video at a time.
+before each video, Markdown separates them with "---", and JSON is an array.
 
 Results are cached for 3 days in the user cache directory. READTUBE_CACHE_DIR
 moves the cache, READTUBE_NO_CACHE=1 turns it off.
@@ -115,34 +117,56 @@ others are still printed. A block (4) or an interrupt stops the remaining ones.
 
 Examples:
   readtube https://youtu.be/jNQXAC9IVRw
-  readtube jNQXAC9IVRw --lang cs,en --format markdown
-  readtube "URL" --format json | jq '.segments | length'
-  readtube "URL" --format markdown | claude -p "Summarize this video"
-  readtube "URL1" "URL2" --format markdown > videos.md
+  readtube jNQXAC9IVRw --lang cs,en --md
+  readtube "URL" --json | jq '.segments | length'
+  readtube "URL" --md | claude -p "Summarize this video"
+  readtube "URL" -o subtitles.srt
+  readtube "URL1" "URL2" --md > videos.md
 `;
 
-const FORMAT_ALIASES: Record<string, TranscriptFormat> = {
-	text: "text",
-	txt: "text",
-	markdown: "markdown",
+/** The output format options and the format each one selects. */
+const FORMAT_FLAGS = {
 	md: "markdown",
+	markdown: "markdown",
 	json: "json",
 	srt: "srt",
 	vtt: "vtt",
-	webvtt: "vtt",
-};
+} as const satisfies Record<string, TranscriptFormat>;
+
+type FormatFlag = keyof typeof FORMAT_FLAGS;
+
+const FORMAT_BY_EXTENSION = new Map<string, TranscriptFormat>([
+	["txt", "text"],
+	["text", "text"],
+	["md", "markdown"],
+	["markdown", "markdown"],
+	["json", "json"],
+	["srt", "srt"],
+	["vtt", "vtt"],
+	["webvtt", "vtt"],
+]);
+
+/** Options that earlier versions had, with what to do instead. */
+const REMOVED_OPTIONS = new Map([
+	["--format", "use --md, --json, --srt or --vtt"],
+	["-f", "use --md, --json, --srt or --vtt"],
+	["--no-header", "Markdown always has the video details, plain text has none"],
+	["--no-chapters", "Markdown always has the chapter headings, plain text has none"],
+	["--prefer-generated", "use -g, --generated-only for automatic captions"],
+	["--translate", "YouTube refuses machine translations"],
+]);
 
 const OPTIONS = {
 	help: { type: "boolean", short: "h" },
 	version: { type: "boolean", short: "V" },
 	lang: { type: "string", short: "l", multiple: true },
-	format: { type: "string", short: "f" },
+	md: { type: "boolean" },
+	markdown: { type: "boolean" },
+	json: { type: "boolean" },
+	srt: { type: "boolean" },
+	vtt: { type: "boolean" },
 	timestamps: { type: "boolean", short: "t" },
-	"no-header": { type: "boolean" },
-	"no-chapters": { type: "boolean" },
 	"generated-only": { type: "boolean", short: "g" },
-	"prefer-generated": { type: "boolean" },
-	translate: { type: "string" },
 	list: { type: "boolean" },
 	metadata: { type: "boolean" },
 	output: { type: "string", short: "o" },
@@ -165,6 +189,7 @@ class UsageError extends Error {}
 export async function run(argv: string[], io: CliIo): Promise<number> {
 	let verbose = false;
 	try {
+		rejectRemovedOptions(argv);
 		const { values, positionals } = parseArgs({
 			args: moveDashIdsToPositionals(argv),
 			options: OPTIONS,
@@ -185,13 +210,13 @@ export async function run(argv: string[], io: CliIo): Promise<number> {
 			throw new UsageError("Use either --list or --metadata, not both.");
 
 		const inputs = positionals.length > 0 ? positionals : await readInputs(io);
-		const format = resolveFormat(values.format, values.output);
+		const format = resolveFormat(values, values.output);
 		const timeout = parseTimeout(values.timeout);
 		const mode: Mode = values.list ? "list" : values.metadata ? "metadata" : "transcript";
 		const ids = [...new Set(inputs.map((input) => parseVideoId(input)))];
 		const single = ids.length === 1;
 		if (!single && mode === "transcript" && (format === "srt" || format === "vtt")) {
-			throw new UsageError(`The ${format} format takes one video at a time.`);
+			throw new UsageError(`--${format} takes one video at a time.`);
 		}
 		const debug = verbose ? (message: string) => io.stderr(`readtube: ${message}\n`) : undefined;
 
@@ -209,8 +234,6 @@ export async function run(argv: string[], io: CliIo): Promise<number> {
 		const selection: TranscriptOptions = {
 			...(languages.length > 0 ? { languages } : {}),
 			...(values["generated-only"] ? { generatedOnly: true } : {}),
-			...(values["prefer-generated"] ? { preferGenerated: true } : {}),
-			...(values.translate ? { translateTo: values.translate } : {}),
 		};
 		const cache =
 			io.cache === undefined ? undefined : { store: io.cache, read: !values["no-cache"] };
@@ -239,8 +262,7 @@ export async function run(argv: string[], io: CliIo): Promise<number> {
 				() => getTranscript(id, { ...request, ...selection }),
 			);
 			debug?.(
-				`${label}selected ${value.languageCode} (${value.isGenerated ? "auto-generated" : "manual"}` +
-					`${value.isTranslated ? `, translated from ${value.translatedFrom}` : ""}), ` +
+				`${label}selected ${value.languageCode} (${value.isGenerated ? "auto-generated" : "manual"}), ` +
 					`${value.segments.length} segments in ${Date.now() - started} ms`,
 			);
 			return { mode, id, value };
@@ -267,11 +289,7 @@ export async function run(argv: string[], io: CliIo): Promise<number> {
 		}
 		if (results.length === 0) return exitCode;
 
-		const output = render(results, format, single, {
-			timestamps: values.timestamps === true,
-			metadata: values["no-header"] !== true,
-			chapters: values["no-chapters"] !== true,
-		});
+		const output = render(results, format, single, { timestamps: values.timestamps === true });
 		const content = output.endsWith("\n") || output === "" ? output : `${output}\n`;
 		if (values.output !== undefined) {
 			await io.writeFile(values.output, content);
@@ -404,18 +422,31 @@ async function readInputs(io: CliIo): Promise<string[]> {
 	return lines;
 }
 
-function resolveFormat(value: string | undefined, output: string | undefined): TranscriptFormat {
-	if (value !== undefined) {
-		const format = FORMAT_ALIASES[value.toLowerCase()];
-		if (format === undefined) {
-			throw new UsageError(
-				`Unknown format "${value}". Use one of: ${TRANSCRIPT_FORMATS.join(", ")}.`,
-			);
-		}
-		return format;
-	}
+/** A format option wins over the extension of --output; plain text is the default. */
+function resolveFormat(
+	flags: Partial<Record<FormatFlag, boolean | undefined>>,
+	output: string | undefined,
+): TranscriptFormat {
+	const chosen = new Set(
+		(Object.keys(FORMAT_FLAGS) as FormatFlag[])
+			.filter((flag) => flags[flag] === true)
+			.map((flag) => FORMAT_FLAGS[flag]),
+	);
+	if (chosen.size > 1) throw new UsageError("Use only one of --md, --json, --srt and --vtt.");
+	const [format] = chosen;
+	if (format !== undefined) return format;
 	const extension = output?.match(/\.([a-z0-9]+)$/i)?.[1]?.toLowerCase();
-	return (extension !== undefined ? FORMAT_ALIASES[extension] : undefined) ?? "text";
+	return (extension !== undefined ? FORMAT_BY_EXTENSION.get(extension) : undefined) ?? "text";
+}
+
+/** Options of earlier versions fail with a hint instead of a bare "Unknown option". */
+function rejectRemovedOptions(argv: string[]): void {
+	for (const token of argv) {
+		if (token === "--") return;
+		const name = token.split("=")[0] ?? token;
+		const hint = REMOVED_OPTIONS.get(name);
+		if (hint !== undefined) throw new UsageError(`${name} was removed: ${hint}.`);
+	}
 }
 
 function parseTimeout(value: string | undefined): number | undefined {

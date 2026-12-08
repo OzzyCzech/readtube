@@ -29,12 +29,12 @@ so instead of guessing.
 
 | You want to…                                  | Run                                                                                  |
 | --------------------------------------------- | ------------------------------------------------------------------------------------ |
-| Summarize a video or ask an AI about it       | `readtube "URL" --format markdown`, then give it to the AI ([examples](#-ai-agents)) |
-| Quote what was said, with links to the moment | `readtube "URL" --format markdown --timestamps`                                      |
-| Download subtitles                            | `readtube "URL" --format srt --output subtitles.srt`                                 |
+| Summarize a video or ask an AI about it       | `readtube "URL" --md`, then give it to the AI ([examples](#-ai-agents))              |
+| Quote what was said, with links to the moment | `readtube "URL" --md --timestamps`                                                   |
+| Download subtitles                            | `readtube "URL" --output subtitles.srt`                                              |
 | See which caption languages a video has       | `readtube "URL" --list`                                                              |
 | Get the title, channel, duration and chapters | `readtube "URL" --metadata`                                                          |
-| Read several videos at once                   | `readtube "URL1" "URL2" --format markdown`                                           |
+| Read several videos at once                   | `readtube "URL1" "URL2" --md`                                                        |
 | Let Claude Code read videos for you           | [Claude Code plugin](#claude-code-plugin)                                            |
 | Let another AI agent use it                   | [`llms-install.md`](https://github.com/OzzyCzech/readtube/blob/main/llms-install.md) |
 | Use transcripts in your own code              | [Library](#-library)                                                                 |
@@ -88,14 +88,14 @@ really really long trunks and that's cool (baaaaaaaaaaahhh!!) and that's pretty 
 readtube "YOUTUBE_URL"                        # plain text in the original language
 readtube "VIDEO_ID"                           # a bare 11-character video ID works too
 readtube "URL" --lang cs,en                   # ordered preferences: Czech, otherwise English
-readtube "URL" --format markdown              # Markdown with title, author, language… and chapters
-readtube "URL" --format json                  # complete structured transcript
-readtube "URL" --format srt                   # SubRip subtitles (or --format vtt)
+readtube "URL" --md                           # Markdown with title, author, language… and chapters
+readtube "URL" --json                         # complete structured transcript
+readtube "URL" --srt                          # SubRip subtitles (or --vtt for WebVTT)
 readtube "URL" --timestamps                   # one "[mm:ss] text" line per caption
 readtube "URL" --list                         # available caption tracks
 readtube "URL" --metadata                     # video details instead of the transcript
 readtube "URL" --output transcript.md         # write to a file; format inferred from the extension
-readtube "URL1" "URL2" --format markdown      # several videos, one after another
+readtube "URL1" "URL2" --md                   # several videos, one after another
 echo "URL" | readtube                         # read URLs from standard input, one per line
 ```
 
@@ -124,8 +124,8 @@ const markdown = formatTranscript(transcript, "markdown");
 Markdown gives an agent the transcript plus the context to cite it:
 
 ```bash
-readtube "URL" --format markdown | claude -p "Summarize this video in five bullet points"
-readtube "URL" --format markdown --timestamps | claude -p "Where does the speaker talk about pricing? Cite timestamps."
+readtube "URL" --md | claude -p "Summarize this video in five bullet points"
+readtube "URL" --md --timestamps | claude -p "Where does the speaker talk about pricing? Cite timestamps."
 ```
 
 ### Claude Code plugin

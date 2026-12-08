@@ -5,8 +5,8 @@
 Markdown gives an agent the transcript plus the context to cite it:
 
 ```bash
-readtube "URL" --format markdown | claude -p "Summarize this video in five bullet points"
-readtube "URL" --format markdown --timestamps | claude -p "Where does the speaker talk about pricing? Cite timestamps."
+readtube "URL" --md | claude -p "Summarize this video in five bullet points"
+readtube "URL" --md --timestamps | claude -p "Where does the speaker talk about pricing? Cite timestamps."
 ```
 
 ## Claude Code plugin

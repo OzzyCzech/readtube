@@ -24,12 +24,12 @@ Check the installation with `readtube --version` (or `npx -y readtube@0.4.0 --ve
 ## Use
 
 ```bash
-readtube "<url-or-id>" --format markdown               # summarize, answer questions, take notes
-readtube "<url-or-id>" --format markdown --timestamps  # quotes with links to the moment
-readtube "<url-or-id>" --format srt --output video.srt # subtitle file (or --format vtt)
-readtube "<url-or-id>" --list                          # which caption languages exist
-readtube "<url-or-id>" --lang cs,en                    # preferred languages, in order
-readtube "<url-1>" "<url-2>" --format markdown         # several videos in one command
+readtube "<url-or-id>" --md                   # summarize, answer questions, take notes
+readtube "<url-or-id>" --md --timestamps      # quotes with links to the moment
+readtube "<url-or-id>" --output video.srt     # subtitle file (or video.vtt)
+readtube "<url-or-id>" --list                 # which caption languages exist
+readtube "<url-or-id>" --lang cs,en           # preferred languages, in order
+readtube "<url-1>" "<url-2>" --md             # several videos in one command
 ```
 
 Results are cached for 3 days, so running the command again for the same video sends no requests to YouTube
@@ -60,5 +60,5 @@ that folder as a skill. The most important rules:
 
 - Answer only from the transcript, and keep the video's title and link so the user can check the source.
 - Automatic captions contain recognition errors; say so when you quote them.
-- To get the content in another language, fetch the original and translate it yourself. Do not use `--translate`.
+- To get the content in another language, fetch the original and translate it yourself. ReadTube does not translate.
 - If the video has no captions, tell the user. ReadTube cannot transcribe audio.

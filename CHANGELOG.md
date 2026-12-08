@@ -7,8 +7,18 @@ All notable changes to this project are documented in this file. The format foll
 
 ### Changed
 
+- The CLI's output format is an option of its own: `--md` (or `--markdown`), `--json`, `--srt` and `--vtt` replace
+  `-f, --format <format>`. Plain text stays the default, and `--output` still picks the format from the file
+  extension.
 - The README is shorter: the CLI and library references, formats and languages, AI agents and limitations moved to
   `docs/`, development and releasing to `CONTRIBUTING.md`.
+
+### Removed
+
+- The CLI options `--no-header`, `--no-chapters`, `--prefer-generated` and `--translate`. Markdown always has the video
+  details and chapter headings (plain text has neither), `-g, --generated-only` selects automatic captions, and
+  YouTube refuses machine translations. The library keeps `metadata`, `chapters`, `preferGenerated` and
+  `translateTo`. A removed option, `--format` included, fails with a hint at what to use instead.
 
 ## [0.4.0] - 2026-12-07
 
