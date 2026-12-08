@@ -13,13 +13,13 @@ Pick one:
 - **macOS or Linux without Node.js:** `brew install ozzyczech/tap/readtube`. This also puts `readtube` on the PATH.
 - **Windows without Node.js:** download `readtube-windows-x64.zip` from the
   [latest GitHub Release](https://github.com/OzzyCzech/readtube/releases/latest) and run `readtube.exe` from it.
-- **Without installing (Node.js 22 or later):** run `npx -y readtube@0.5.0` in place of `readtube` in every command
+- **Without installing (Node.js 22 or later):** run `npx -y readtube@0.5.1` in place of `readtube` in every command
   below. Keep the exact version: npx can keep running a cached older version for a tag such as `@latest`.
 - **Claude Code:** install the plugin, which includes a skill that runs ReadTube through npx (Node.js 22 or later):
   `claude plugin marketplace add OzzyCzech/readtube`, then `claude plugin install readtube@readtube`. The skill is
   available in the next session.
 
-Check the installation with `readtube --version` (or `npx -y readtube@0.5.0 --version`).
+Check the installation with `readtube --version` (or `npx -y readtube@0.5.1 --version`).
 
 ## Use
 
