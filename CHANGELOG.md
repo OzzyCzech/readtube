@@ -5,6 +5,11 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Changed
+
+- `--list` no longer has a "translatable" column, since the CLI does not translate. `--list --json` keeps
+  `isTranslatable`.
+
 ## [0.5.0] - 2026-12-08
 
 ### Changed

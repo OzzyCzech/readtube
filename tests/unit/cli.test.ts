@@ -96,10 +96,8 @@ describe("cli", () => {
 	test("--list as a table and as JSON", async () => {
 		const table = await cli(["dQw4w9WgXcQ", "--list"], { fetch: multi() });
 		expect(table.code).toBe(0);
-		expect(table.stdout.split("\n")[0]).toBe(
-			"en      English                  manual          translatable",
-		);
-		expect(table.stdout).toContain("en      English                  auto-generated  translatable");
+		expect(table.stdout.split("\n")[0]).toBe("en      English                  manual");
+		expect(table.stdout).toContain("\nen      English                  auto-generated\n");
 		const json = await cli(["dQw4w9WgXcQ", "--list", "--json"], { fetch: multi() });
 		expect(JSON.parse(json.stdout)).toHaveLength(6);
 		const none = await cli(["jNQXAC9IVRw", "--list"], {

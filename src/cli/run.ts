@@ -481,11 +481,8 @@ function formatTracks(tracks: TranscriptTrack[]): string {
 			[
 				track.languageCode.padEnd(codeWidth),
 				track.language.padEnd(nameWidth),
-				(track.isGenerated ? "auto-generated" : "manual").padEnd(14),
-				track.isTranslatable ? "translatable" : "",
-			]
-				.join("  ")
-				.trimEnd(),
+				track.isGenerated ? "auto-generated" : "manual",
+			].join("  "),
 		)
 		.join("\n");
 }
