@@ -124,7 +124,15 @@ async function requestsThroughProxy(bin: string): Promise<string[]> {
 	const url = `http://127.0.0.1:${(proxy.address() as AddressInfo).port}`;
 	const child = Bun.spawn([bin, "jNQXAC9IVRw", "--timeout", "10"], {
 		cwd: dir,
-		env: { ...process.env, HTTPS_PROXY: url, https_proxy: url, NO_PROXY: "", no_proxy: "" },
+		// Without READTUBE_NO_CACHE, a video fetched before comes from the cache and sends no request.
+		env: {
+			...process.env,
+			HTTPS_PROXY: url,
+			https_proxy: url,
+			NO_PROXY: "",
+			no_proxy: "",
+			READTUBE_NO_CACHE: "1",
+		},
 		stdout: "ignore",
 		stderr: "ignore",
 	});
