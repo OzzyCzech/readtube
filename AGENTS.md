@@ -50,7 +50,7 @@ src/
 skills/readtube/SKILL.md    agent skill: runs the CLI via `npx -y readtube@<version>`
 llms-install.md           install and usage guide for other AI agents (points to the skill for the rules)
 evals/                    `claude plugin eval` cases for the skill (prompt.md + graders/*.md per case)
-brand/                    icon.svg (master) and icon.png (1024 px render, the plugin icon)
+brand/                    icon.svg (master) → icon.png (plugin icon); og.svg → og.png (GitHub social preview)
 docs/                     user docs: cli, library, transcripts (formats, languages), agents, limitations
 ```
 
@@ -100,6 +100,9 @@ Retrieval flow for one operation (one `Session`, at most 3 requests):
 - **Brand.** `brand/icon.svg` is the master. After changing it, re-render the PNG (the plugin icon must be a PNG):
   `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars
   --default-background-color=00000000 --window-size=1024,1024 --screenshot="$PWD/brand/icon.png" "file://$PWD/brand/icon.svg"`.
+  The GitHub social preview `brand/og.svg` renders the same way with `--window-size=1280,640` to `brand/og.png`
+  (render it on macOS, its text uses the system monospace font). GitHub has no API for it: upload the PNG by hand
+  in the repository's Settings → General → Social preview.
 - **YouTube changes** go into `src/youtube/config.ts`. Update the "last verified" date there and the live
   verification section of `docs/limitations.md` when you re-verify.
 
