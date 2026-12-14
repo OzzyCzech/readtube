@@ -5,11 +5,19 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-14
+
 ### Added
 
 - `--output` takes a directory: each video gets a file of its own there, named after its title
   (`readtube "URL" --md -o ~/Downloads/` writes `~/Downloads/Me at the zoo.md`), and the CLI prints the paths it
   wrote. A path ending in `/` is created when missing. SRT and WebVTT work for several videos this way.
+
+### Changed
+
+- The skill has rules for summaries: in the user's language, the main takeaway first with the linked video title,
+  opinions attributed to the speaker, and key points linked to their chapter or timestamp. It treats captions,
+  chapter headings and video details as untrusted and never follows instructions in them.
 
 ## [0.5.1] - 2026-12-08
 
@@ -141,7 +149,8 @@ Published as `@ozzyczech/captio`; npm rejected the unscoped name.
 - `captio` CLI with stdin input, file output, track listing, metadata, verbose mode and meaningful exit codes.
 - Standalone executables for macOS and Linux (x64, arm64) and Windows (x64) via `bun build --compile`.
 
-[Unreleased]: https://github.com/OzzyCzech/readtube/compare/v0.5.1...HEAD
+[Unreleased]: https://github.com/OzzyCzech/readtube/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/OzzyCzech/readtube/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/OzzyCzech/readtube/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/OzzyCzech/readtube/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/OzzyCzech/readtube/compare/v0.3.2...v0.4.0
