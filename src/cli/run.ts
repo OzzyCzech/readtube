@@ -55,6 +55,10 @@ export interface CliIo {
 	/** Reads all of standard input; undefined when stdin is an interactive terminal. */
 	readStdin?: () => Promise<string>;
 	writeFile: (path: string, content: string) => Promise<void>;
+	/** Whether the path is an existing directory; false when it cannot be checked. */
+	isDirectory?: (path: string) => Promise<boolean>;
+	/** Creates the directory and its parents; does nothing when it exists. */
+	makeDirectory?: (path: string) => Promise<void>;
 	fetch?: typeof globalThis.fetch;
 	signal?: AbortSignal;
 	/** Results from YouTube kept between runs; without it, nothing is cached. */
@@ -77,9 +81,11 @@ Usage:
 Output (plain text by default):
       --md, --markdown     Markdown with the title, video details and chapters
       --json               Complete structured data
-      --srt, --vtt         Subtitles (one video at a time)
+      --srt, --vtt         Subtitles (one video per file)
   -t, --timestamps         Add timestamps to text and Markdown
-  -o, --output <file>      Write to a file; .md, .json, .srt and .vtt pick the format
+  -o, --output <path>      Write to a file; .md, .json, .srt and .vtt pick the format
+                           A directory (or a path ending in /) gets one file per
+                           video, named after its title
 
 Captions:
   -l, --lang <codes>       Preferred languages in order, comma-separated (e.g. cs,en)
@@ -121,6 +127,7 @@ Examples:
   readtube "URL" --json | jq '.segments | length'
   readtube "URL" --md | claude -p "Summarize this video"
   readtube "URL" -o subtitles.srt
+  readtube "URL1" "URL2" --md -o ~/Downloads/
   readtube "URL1" "URL2" --md > videos.md
 `;
 
@@ -210,13 +217,19 @@ export async function run(argv: string[], io: CliIo): Promise<number> {
 			throw new UsageError("Use either --list or --metadata, not both.");
 
 		const inputs = positionals.length > 0 ? positionals : await readInputs(io);
-		const format = resolveFormat(values, values.output);
+		const directory = await outputDirectory(values.output, io);
+		const format = resolveFormat(values, directory === undefined ? values.output : undefined);
 		const timeout = parseTimeout(values.timeout);
 		const mode: Mode = values.list ? "list" : values.metadata ? "metadata" : "transcript";
+		// Their files would take the names of the transcripts and replace them.
+		if (directory !== undefined && mode !== "transcript") {
+			throw new UsageError(`--${mode} takes a file for --output, not a directory.`);
+		}
 		const ids = [...new Set(inputs.map((input) => parseVideoId(input)))];
 		const single = ids.length === 1;
-		if (!single && mode === "transcript" && (format === "srt" || format === "vtt")) {
-			throw new UsageError(`--${format} takes one video at a time.`);
+		const subtitles = format === "srt" || format === "vtt";
+		if (!single && mode === "transcript" && subtitles && directory === undefined) {
+			throw new UsageError(`--${format} takes one video at a time, or give --output a directory.`);
 		}
 		const debug = verbose ? (message: string) => io.stderr(`readtube: ${message}\n`) : undefined;
 
@@ -289,8 +302,22 @@ export async function run(argv: string[], io: CliIo): Promise<number> {
 		}
 		if (results.length === 0) return exitCode;
 
-		const output = render(results, format, single, { timestamps: values.timestamps === true });
-		const content = output.endsWith("\n") || output === "" ? output : `${output}\n`;
+		const options: FormatOptions = { timestamps: values.timestamps === true };
+		if (directory !== undefined) {
+			await io.makeDirectory?.(directory);
+			const used = new Set<string>();
+			for (const result of results) {
+				const path = joinPath(
+					directory,
+					uniqueName(fileName(videoOf(result)?.title, result.id), format, used),
+				);
+				await io.writeFile(path, withNewline(render([result], format, true, options)));
+				debug?.(`wrote ${path}`);
+				await io.stdout(`${path}\n`);
+			}
+			return exitCode;
+		}
+		const content = withNewline(render(results, format, single, options));
 		if (values.output !== undefined) {
 			await io.writeFile(values.output, content);
 			debug?.(`wrote ${values.output}`);
@@ -384,13 +411,18 @@ function render(
 		.join("\n\n");
 }
 
+function withNewline(output: string): string {
+	return output.endsWith("\n") || output === "" ? output : `${output}\n`;
+}
+
+/** The video details of a result; track lists have none. */
+function videoOf(result: Result): VideoMetadata | undefined {
+	if (result.mode === "transcript") return result.value.video;
+	return result.mode === "metadata" ? result.value : undefined;
+}
+
 function heading(result: Result): string {
-	const video =
-		result.mode === "transcript"
-			? result.value.video
-			: result.mode === "metadata"
-				? result.value
-				: undefined;
+	const video = videoOf(result);
 	const url = video?.url ?? `https://www.youtube.com/watch?v=${result.id}`;
 	return video?.title === undefined ? url : `${video.title} (${url})`;
 }
@@ -420,6 +452,84 @@ async function readInputs(io: CliIo): Promise<string[]> {
 		.filter(Boolean);
 	if (lines.length === 0) throw new UsageError("No video URL or ID given.");
 	return lines;
+}
+
+/**
+ * The directory --output names: a path ending in a slash (created when missing) or an existing
+ * directory. Anything else, also when it cannot be checked, is a file.
+ */
+async function outputDirectory(output: string | undefined, io: CliIo): Promise<string | undefined> {
+	if (output === undefined || output === "") return undefined;
+	if (/[\\/]$/.test(output)) return output;
+	try {
+		return (await io.isDirectory?.(output)) ? output : undefined;
+	} catch {
+		return undefined;
+	}
+}
+
+const EXTENSION_BY_FORMAT: Record<TranscriptFormat, string> = {
+	text: "txt",
+	markdown: "md",
+	json: "json",
+	srt: "srt",
+	vtt: "vtt",
+};
+
+/** Room for " (2)" and the extension within the 255 bytes most file systems allow. */
+const MAX_NAME_BYTES = 200;
+
+/** Names Windows reserves for devices, also with an extension. */
+const RESERVED_NAME = /^(con|prn|aux|nul|com[0-9¹²³]|lpt[0-9¹²³])(\..*)?$/i;
+
+/**
+ * A file name (without extension) from a video title that is safe on every platform: no path
+ * separators or characters Windows and macOS refuse, no control or bidirectional characters, no
+ * leading dots (hidden files, "..") and no trailing dots or spaces. Falls back to the video ID
+ * when the video has no title or nothing usable is left of it.
+ */
+export function fileName(title: string | undefined, id: string): string {
+	const cleaned = (title ?? "")
+		.normalize("NFC")
+		.replace(/[\p{Cc}\u200e\u200f\u202a-\u202e\u2066-\u2069/\\:*?"<>|]+/gu, " ")
+		.replace(/\s+/g, " ")
+		.replace(/^[\s.]+/, "");
+	const name = truncateBytes(cleaned, MAX_NAME_BYTES).replace(/[\s.]+$/, "");
+	return name === "" || RESERVED_NAME.test(name) ? id : name;
+}
+
+/** The text cut to at most this many UTF-8 bytes, never inside a character. */
+function truncateBytes(text: string, maxBytes: number): string {
+	const encoder = new TextEncoder();
+	if (encoder.encode(text).length <= maxBytes) return text;
+	let result = "";
+	let bytes = 0;
+	for (const character of text) {
+		bytes += encoder.encode(character).length;
+		if (bytes > maxBytes) break;
+		result += character;
+	}
+	return result;
+}
+
+/**
+ * The name with the format's extension and, when an earlier video of this run took it, a number:
+ * "Title (2).md". Names are compared ignoring case, as macOS and Windows do.
+ */
+function uniqueName(name: string, format: TranscriptFormat, used: Set<string>): string {
+	const extension = EXTENSION_BY_FORMAT[format];
+	for (let number = 1; ; number++) {
+		const candidate = `${name}${number === 1 ? "" : ` (${number})`}.${extension}`;
+		const key = candidate.toLowerCase();
+		if (!used.has(key)) {
+			used.add(key);
+			return candidate;
+		}
+	}
+}
+
+function joinPath(directory: string, name: string): string {
+	return /[\\/]$/.test(directory) ? `${directory}${name}` : `${directory}/${name}`;
 }
 
 /** A format option wins over the extension of --output; plain text is the default. */

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { fileURLToPath } from "node:url";
-import { type Cache, type CliIo, EXIT, HELP, run } from "../../src/cli/run.js";
+import { type Cache, type CliIo, EXIT, fileName, HELP, run } from "../../src/cli/run.js";
 import { VERSION } from "../../src/index.js";
 import { fixture, status, youtube } from "../helpers.js";
 
@@ -199,7 +199,7 @@ describe("cli", () => {
 				["jNQXAC9IVRw", "dQw4w9WgXcQ", "--srt"],
 				{},
 				EXIT.USAGE,
-				"--srt takes one video at a time.",
+				"--srt takes one video at a time, or give --output a directory.",
 			],
 			[
 				"two formats",
@@ -563,5 +563,142 @@ describe("cli process", () => {
 		const result = spawn([], "https://example.com/not-youtube\n");
 		expect(result.code).toBe(2);
 		expect(result.stderr).toContain("example.com");
+	});
+});
+
+describe("--output with a directory", () => {
+	const two = ["jNQXAC9IVRw", "dQw4w9WgXcQ"];
+
+	async function save(argv: string[], io: Partial<CliIo> = {}) {
+		const made: string[] = [];
+		const result = await cli(argv, {
+			makeDirectory: async (path) => {
+				made.push(path);
+			},
+			...io,
+		});
+		return { ...result, made };
+	}
+
+	function titled(title: string) {
+		const player = JSON.parse(fixture("player-zoo.json"));
+		player.videoDetails.title = title;
+		return youtube({ player: JSON.stringify(player) }).fetch;
+	}
+
+	test("a path ending in a slash gets a file named after the video, and prints its path", async () => {
+		const result = await save(["jNQXAC9IVRw", "--md", "-o", "downloads/"]);
+		expect(result).toMatchObject({
+			code: EXIT.OK,
+			stdout: "downloads/Me at the zoo.md\n",
+			stderr: "",
+			made: ["downloads/"],
+		});
+		expect(result.files["downloads/Me at the zoo.md"]).toBe(
+			(await cli(["jNQXAC9IVRw", "--md"])).stdout,
+		);
+	});
+
+	test("an existing directory needs no slash, and its name picks no format", async () => {
+		const result = await save(["jNQXAC9IVRw", "-o", "notes.md"], {
+			isDirectory: async (path) => path === "notes.md",
+		});
+		expect(result.stdout).toBe("notes.md/Me at the zoo.txt\n");
+		expect(result.files["notes.md/Me at the zoo.txt"]).toStartWith("All right");
+	});
+
+	test("a path that cannot be checked is a file", async () => {
+		const result = await save(["jNQXAC9IVRw", "-o", "out.md"], {
+			isDirectory: async () => {
+				throw new Error("EACCES");
+			},
+		});
+		expect(Object.keys(result.files)).toEqual(["out.md"]);
+		expect(result.made).toEqual([]);
+	});
+
+	test("several videos get a file each, a repeated title gets a number", async () => {
+		const result = await save([...two, "--json", "-o", "out/"]);
+		expect(result.stdout).toBe("out/Me at the zoo.json\nout/Me at the zoo (2).json\n");
+		const second = JSON.parse(result.files["out/Me at the zoo (2).json"] ?? "");
+		expect(second.video.id).toBe("dQw4w9WgXcQ");
+		expect(second.segments).toHaveLength(6);
+	});
+
+	test("subtitles of several videos", async () => {
+		const result = await save([...two, "--srt", "-o", "C:\\Subtitles\\"]);
+		expect(result.code).toBe(EXIT.OK);
+		expect(Object.keys(result.files)).toEqual([
+			"C:\\Subtitles\\Me at the zoo.srt",
+			"C:\\Subtitles\\Me at the zoo (2).srt",
+		]);
+		expect(result.files["C:\\Subtitles\\Me at the zoo.srt"]).toStartWith("1\n");
+	});
+
+	test("a failed video gets no file, and nothing is created when all fail", async () => {
+		const partial = await save([...two, "--md", "-o", "out/"], {
+			fetch: playerFor({ dQw4w9WgXcQ: fixture("player-no-captions.json") }).fetch,
+		});
+		expect(partial.code).toBe(EXIT.NOT_FOUND);
+		expect(partial.stdout).toBe("out/Me at the zoo.md\n");
+		expect(Object.keys(partial.files)).toEqual(["out/Me at the zoo.md"]);
+
+		const none = await save([...two, "--md", "-o", "out/"], {
+			fetch: playerFor({
+				jNQXAC9IVRw: fixture("player-no-captions.json"),
+				dQw4w9WgXcQ: fixture("player-no-captions.json"),
+			}).fetch,
+		});
+		expect(none.code).toBe(EXIT.NOT_FOUND);
+		expect(none).toMatchObject({ stdout: "", files: {}, made: [] });
+	});
+
+	test("the title cannot leave the directory", async () => {
+		const result = await save(["jNQXAC9IVRw", "--md", "-o", "out/"], {
+			fetch: titled("../../etc/passwd"),
+		});
+		expect(Object.keys(result.files)).toEqual(["out/etc passwd.md"]);
+		const dots = await save(["jNQXAC9IVRw", "--md", "-o", "out/"], { fetch: titled("..") });
+		expect(Object.keys(dots.files)).toEqual(["out/jNQXAC9IVRw.md"]);
+	});
+
+	test.each(["--list", "--metadata"])("%s takes a file, not a directory", async (option) => {
+		const { fetch, calls } = youtube();
+		const result = await save(["jNQXAC9IVRw", option, "-o", "out/"], { fetch });
+		expect(result.code).toBe(EXIT.USAGE);
+		expect(result.stderr).toStartWith(
+			`readtube: ${option} takes a file for --output, not a directory.`,
+		);
+		expect(calls).toHaveLength(0);
+		expect(result).toMatchObject({ files: {}, made: [] });
+	});
+});
+
+describe("fileName", () => {
+	test.each([
+		["Me at the zoo", "Me at the zoo"],
+		['AC/DC: Live? <2024> | "Best"', "AC DC Live 2024 Best"],
+		["back\\slash*star", "back slash star"],
+		["../../etc/passwd", "etc passwd"],
+		["  .hidden file.  ", "hidden file"],
+		["Line\nbreak\ttab", "Line break tab"],
+		["\u202egnp.exe", "gnp.exe"],
+		["Příliš žluťoučký kůň 🐴", "Příliš žluťoučký kůň 🐴"],
+		["Console", "Console"],
+	])("%j → %j", (title, name) => {
+		expect(fileName(title, "jNQXAC9IVRw")).toBe(name);
+	});
+
+	test.each([undefined, "", "???", "...", " / ", "CON", "nul.txt", "COM1", "lpt9"])(
+		"%j falls back to the video ID",
+		(title) => {
+			expect(fileName(title, "jNQXAC9IVRw")).toBe("jNQXAC9IVRw");
+		},
+	);
+
+	test("long titles are cut to 200 bytes, never inside a character", () => {
+		expect(fileName("ž".repeat(150), "id")).toBe("ž".repeat(100));
+		expect(fileName(`a${"🐴".repeat(60)}`, "id")).toBe(`a${"🐴".repeat(49)}`);
+		expect(fileName(`${"a".repeat(199)} and more`, "id")).toBe("a".repeat(199));
 	});
 });

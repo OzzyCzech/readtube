@@ -5,6 +5,12 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Added
+
+- `--output` takes a directory: each video gets a file of its own there, named after its title
+  (`readtube "URL" --md -o ~/Downloads/` writes `~/Downloads/Me at the zoo.md`), and the CLI prints the paths it
+  wrote. A path ending in `/` is created when missing. SRT and WebVTT work for several videos this way.
+
 ## [0.5.1] - 2026-12-08
 
 ### Changed

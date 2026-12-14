@@ -32,6 +32,7 @@ redirects: the Bash tool already reports a non-zero exit code, and a longer comm
 | Quotes or "where does it say…" (citations) | `--md --timestamps`                            |
 | Structured data                            | `--json`                                       |
 | Subtitle file                              | `--output <file>.srt` or `--output <file>.vtt` |
+| Save to a folder (file named by the title) | `--md --output <dir>/`                         |
 | Which languages exist                      | `--list`                                       |
 | Title, channel, duration only              | `--metadata`                                   |
 
@@ -44,6 +45,9 @@ headings. Use them to navigate the transcript and organize longer summaries or n
 
 For very long videos (well over an hour), save with `--output <file>.md` and search or read the file in parts
 instead of loading everything at once; the chapter headings show where each part starts.
+
+With `--output <dir>/` (ending in `/`), every video gets its own file in that directory, named after the video's
+title; the command prints the path of each file it wrote. Without a format option the files are plain text.
 
 Results are cached for 3 days, so running the command again for the same video (for example with `--timestamps`)
 is instant and sends no requests to YouTube. Use `--no-cache` only when the user says the captions have changed.

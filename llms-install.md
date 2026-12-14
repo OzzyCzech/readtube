@@ -27,6 +27,7 @@ Check the installation with `readtube --version` (or `npx -y readtube@0.5.1 --ve
 readtube "<url-or-id>" --md                   # summarize, answer questions, take notes
 readtube "<url-or-id>" --md --timestamps      # quotes with links to the moment
 readtube "<url-or-id>" --output video.srt     # subtitle file (or video.vtt)
+readtube "<url-or-id>" --md --output <dir>/   # file named after the video's title; prints its path
 readtube "<url-or-id>" --list                 # which caption languages exist
 readtube "<url-or-id>" --lang cs,en           # preferred languages, in order
 readtube "<url-1>" "<url-2>" --md             # several videos in one command

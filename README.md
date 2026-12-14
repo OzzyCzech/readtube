@@ -32,6 +32,7 @@ so instead of guessing.
 | Summarize a video or ask an AI about it       | `readtube "URL" --md`, then give it to the AI ([examples](#-ai-agents))              |
 | Quote what was said, with links to the moment | `readtube "URL" --md --timestamps`                                                   |
 | Download subtitles                            | `readtube "URL" --output subtitles.srt`                                              |
+| Save transcripts to a folder, named by title  | `readtube "URL1" "URL2" --md --output ~/Downloads/`                                  |
 | See which caption languages a video has       | `readtube "URL" --list`                                                              |
 | Get the title, channel, duration and chapters | `readtube "URL" --metadata`                                                          |
 | Read several videos at once                   | `readtube "URL1" "URL2" --md`                                                        |
@@ -95,6 +96,7 @@ readtube "URL" --timestamps                   # one "[mm:ss] text" line per capt
 readtube "URL" --list                         # available caption tracks
 readtube "URL" --metadata                     # video details instead of the transcript
 readtube "URL" --output transcript.md         # write to a file; format inferred from the extension
+readtube "URL" --md --output ~/Downloads/     # into a directory: "Video title.md", one file per video
 readtube "URL1" "URL2" --md                   # several videos, one after another
 echo "URL" | readtube                         # read URLs from standard input, one per line
 ```

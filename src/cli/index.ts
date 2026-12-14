@@ -3,7 +3,7 @@
  * CLI entry point: wires the process (arguments, streams, signals, files) to `run()`.
  * All runtime-specific code lives here; it uses Node.js APIs that Bun and Deno also provide.
  */
-import { writeFile } from "node:fs/promises";
+import { mkdir, stat, writeFile } from "node:fs/promises";
 import http from "node:http";
 import { homedir } from "node:os";
 import { isAbsolute } from "node:path";
@@ -40,6 +40,10 @@ const exitCode = await run(process.argv.slice(2), {
 	},
 	readStdin: process.stdin.isTTY ? undefined : readStdin,
 	writeFile: (path, content) => writeFile(path, content, "utf8"),
+	isDirectory: async (path) => (await stat(path)).isDirectory(),
+	makeDirectory: async (path) => {
+		await mkdir(path, { recursive: true });
+	},
 	signal: controller.signal,
 	cache: openCache(),
 });
