@@ -5,6 +5,8 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-21
+
 ### Changed
 
 - ReadTube is now a native binary of about 2 MB, rewritten in Rust (it was about 89 MB with Bun). The CLI behaves as
@@ -166,7 +168,8 @@ Published as `@ozzyczech/captio`; npm rejected the unscoped name.
 - `captio` CLI with stdin input, file output, track listing, metadata, verbose mode and meaningful exit codes.
 - Standalone executables for macOS and Linux (x64, arm64) and Windows (x64) via `bun build --compile`.
 
-[Unreleased]: https://github.com/OzzyCzech/readtube/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/OzzyCzech/readtube/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/OzzyCzech/readtube/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/OzzyCzech/readtube/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/OzzyCzech/readtube/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/OzzyCzech/readtube/compare/v0.4.0...v0.5.0
