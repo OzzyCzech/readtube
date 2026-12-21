@@ -7,22 +7,26 @@ description: >-
   for a transcript, subtitles or caption languages. Prefer it over yt-dlp, fetching the watch page or guessing from
   the title. It does not transcribe audio: a video without captions has no transcript.
 argument-hint: "<youtube-url-or-id> [what to do with it]"
-allowed-tools: Bash(npx -y readtube@0.6.0:*)
+allowed-tools: Bash(readtube:*)
 ---
 
 # ReadTube: YouTube transcripts
 
 Arguments (empty when the skill was triggered by a YouTube link in the conversation): $ARGUMENTS
 
-Run the ReadTube CLI through npx with exactly this version, the one these instructions describe (updating the plugin
-updates it):
+Run the ReadTube CLI, `readtube`:
 
 ```bash
-npx -y readtube@0.6.0 "<url-or-id>" --md
+readtube "<url-or-id>" --md
 ```
 
 Quote the URL. Video IDs (11 characters) work too. Run the command on its own, without `; echo $?`, pipes or
 redirects: the Bash tool already reports a non-zero exit code, and a longer command needs the user's permission.
+
+If the command is not found (exit code 127), ReadTube is not installed. Tell the user to install it with
+`brew install ozzyczech/tap/readtube` (macOS and Linux; on Windows, download it from
+https://github.com/OzzyCzech/readtube/releases/latest) and stop. Do not install it yourself, and do not fall back to
+yt-dlp, fetching the watch page or guessing from the title.
 
 ## Pick the output
 
@@ -57,7 +61,7 @@ is instant and sends no requests to YouTube. Use `--no-cache` only when the user
 Pass all of them to one command instead of running it once per video:
 
 ```bash
-npx -y readtube@0.6.0 "<url-1>" "<url-2>" --md
+readtube "<url-1>" "<url-2>" --md
 ```
 
 Each video starts with its own title header, and videos are separated by `---` (JSON is an array; SRT and WebVTT
@@ -79,13 +83,14 @@ exit code:
 
 - **1** Unexpected error: tell the user.
 - **2** Not a YouTube video URL or ID: ask the user for a valid link. A wrong command (unknown option, invalid value)
-  also exits with 2 and suggests `readtube --help`: fix the command.
+  also exits with 2 and suggests `readtube --help`: fix the command. If an option described here is unknown, the
+  installed ReadTube is older than these instructions: suggest `brew upgrade readtube`.
 - **3** Video, captions or language not available: tell the user. For `LANGUAGE_NOT_AVAILABLE`, offer the languages
   from the message. For `TRANSCRIPTS_DISABLED`, explain that ReadTube cannot transcribe audio.
 - **4** Blocked by YouTube (bot check, rate limit, PO token, consent): tell the user. Do not retry in a loop; it
   usually needs time or another network.
 - **5** Network error or timeout: retry once.
-- **6** YouTube's API changed: tell the user; a newer version of the ReadTube plugin may be needed.
+- **6** YouTube's API changed: tell the user; a newer ReadTube may be needed (`brew upgrade readtube`).
 
 ## Summaries
 

@@ -9,17 +9,15 @@ transcript.
 
 Pick one:
 
-- **Node.js 22 or later:** `npm install --global readtube`. This puts the `readtube` command on the PATH.
-- **macOS or Linux without Node.js:** `brew install ozzyczech/tap/readtube`. This also puts `readtube` on the PATH.
-- **Windows without Node.js:** download `readtube-windows-x64.zip` from the
+- **macOS or Linux:** `brew install ozzyczech/tap/readtube`. This puts the `readtube` command on the PATH.
+- **Windows:** download `readtube-windows-x64.zip` from the
   [latest GitHub Release](https://github.com/OzzyCzech/readtube/releases/latest) and run `readtube.exe` from it.
-- **Without installing (Node.js 22 or later):** run `npx -y readtube@0.6.0` in place of `readtube` in every command
-  below. Keep the exact version: npx can keep running a cached older version for a tag such as `@latest`.
-- **Claude Code:** install the plugin, which includes a skill that runs ReadTube through npx (Node.js 22 or later):
-  `claude plugin marketplace add OzzyCzech/readtube`, then `claude plugin install readtube@readtube`. The skill is
-  available in the next session.
+- **From source (Rust 1.88 or later):** `cargo install --git https://github.com/OzzyCzech/readtube --locked`.
+- **Claude Code:** install ReadTube with one of the options above first; the plugin does not include it. Then install
+  the plugin, whose skill runs the `readtube` command: `claude plugin marketplace add OzzyCzech/readtube`, then
+  `claude plugin install readtube@readtube`. The skill is available in the next session.
 
-Check the installation with `readtube --version` (or `npx -y readtube@0.6.0 --version`).
+Check the installation with `readtube --version`. Update a Homebrew installation with `brew upgrade readtube`.
 
 ## Use
 

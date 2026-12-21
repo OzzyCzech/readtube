@@ -1,8 +1,7 @@
 name: CI Tests
 
 # Tags are left out: the publish workflow tests the release itself. Changes that touch only these files need no CI;
-# README.md, SKILL.md and llms-install.md are tested, because a unit test checks the npx version pinned in them,
-# and brand/ is tested, because Biome lints its SVGs.
+# README.md, SKILL.md and llms-install.md are tested, because a test checks how they install and run the CLI.
 on:
   push:
     branches: ["**"]
@@ -25,113 +24,56 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  # aws-lc-sys (TLS) uses its prebuilt NASM objects on Windows instead of requiring NASM.
+  AWS_LC_SYS_PREBUILT_NASM: 1
+
 jobs:
-  code-quality:
-    name: Code quality
+  lint:
+    name: Format and Clippy
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version-file: package.json
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
-      - name: Biome
-        run: bunx biome ci .
+      - name: Rust toolchain
+        run: |
+          rustup toolchain install stable --profile minimal --component rustfmt,clippy
+          rustup default stable
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets --locked -- -D warnings
 
-  # Linux only: the unit tests mock the network and take the platform as a parameter where it matters.
-  # The binaries job below still runs the executable on macOS and Windows.
-  test-bun:
-    name: Typecheck and unit tests
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version-file: package.json
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
-      - name: Typecheck and unit tests
-        run: bun run test
-
-  package:
-    name: Package on Node.js ${{ matrix.node-version }}, Bun and Deno
-    runs-on: ubuntu-latest
-
-    strategy:
-      fail-fast: false
-      matrix:
-        node-version: [22, 24, 26, current]
-
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: ${{ matrix.node-version }}
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version-file: package.json
-      - uses: denoland/setup-deno@v2
-        with:
-          deno-version: v2.x
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
-      - name: Pack, install and run under Node.js, Bun and Deno
-        run: bun run test:smoke
-
-  compile:
-    name: Standalone binaries
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version-file: package.json
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
-      - name: Compile all targets
-        run: bun run compile:all
-      - uses: actions/upload-artifact@v7
-        with:
-          name: binaries
-          path: dist/bin/
-          retention-days: 1
-
-  binaries:
-    name: Binary on ${{ matrix.target }}
-    needs: compile
+  test:
+    name: Tests on ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { target: darwin-arm64, os: macos-latest }
-          - { target: darwin-x64, os: macos-15-intel }
-          - { target: linux-arm64, os: ubuntu-24.04-arm }
-          - { target: linux-x64, os: ubuntu-latest }
-          - { target: windows-x64, os: windows-latest }
+        os: [ubuntu-latest, macos-latest, windows-latest]
     steps:
       - uses: actions/checkout@v7
-        with:
-          sparse-checkout: package.json
-          sparse-checkout-cone-mode: false
-      - uses: actions/download-artifact@v8
-        with:
-          name: binaries
-          path: bin
-      # The binaries are cross-compiled on Linux, as in the release; run each on its own OS and CPU.
-      - name: Run the binary
+      - name: Rust toolchain
         shell: bash
         run: |
-          bin=bin/readtube-${{ matrix.target }}
-          if [ -f "$bin.exe" ]; then bin="$bin.exe"; fi
-          chmod +x "$bin"
-          expected=$(node -p 'require("./package.json").version')
-          actual=$("$bin" --version | tr -d '\r')
-          echo "readtube --version: $actual"
-          test "$actual" = "$expected"
-          "$bin" --help > /dev/null
-          code=0
-          "$bin" "https://example.com/" 2> /dev/null || code=$?
-          echo "exit code for a non-YouTube URL: $code"
-          test "$code" = 2
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+      - run: cargo test --locked
+
+  # The oldest Rust that `cargo install` supports, as Cargo.toml's rust-version says.
+  msrv:
+    name: Minimum Rust version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Rust toolchain
+        run: |
+          version=$(sed -n 's/^rust-version = "\(.*\)"$/\1/p' Cargo.toml)
+          rustup toolchain install "$version" --profile minimal
+          rustup default "$version"
+      - run: cargo check --locked --all-targets
+
+  binaries:
+    name: Binaries
+    uses: ./.github/workflows/build.yml

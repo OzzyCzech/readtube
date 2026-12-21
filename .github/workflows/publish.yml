@@ -1,4 +1,4 @@
-name: Publish to npm & Create Release
+name: Create Release
 
 on:
   push:
@@ -8,84 +8,74 @@ on:
 
 permissions: {}
 
+env:
+  CARGO_TERM_COLOR: always
+
 jobs:
-  publish:
+  test:
+    name: Test
     runs-on: ubuntu-latest
     permissions:
-      contents: write
-      id-token: write
+      contents: read
     steps:
       - uses: actions/checkout@v7
 
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version-file: package.json
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version: "26"
-          registry-url: "https://registry.npmjs.org"
-
-      - run: bun install --frozen-lockfile
-      - run: bun run build
-      - run: bun run test
-
-      - name: Check that the tag matches package.json
+      - name: Check that the tag matches Cargo.toml
         if: startsWith(github.ref, 'refs/tags/')
-        run: test "v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
+        run: test "v$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -n 1)" = "$GITHUB_REF_NAME"
 
-      - name: Compile standalone binaries
-        run: bun run compile:all
-
-      - name: Package binaries
+      - name: Rust toolchain
         run: |
-          cd dist/bin
-          for file in readtube-*; do
-            target="${file%.exe}"
-            mkdir -p "pkg-$target"
-            if [ "$file" != "$target" ]; then
-              cp "$file" "pkg-$target/readtube.exe"
-              (cd "pkg-$target" && zip -q "../$target.zip" readtube.exe)
-            else
-              cp "$file" "pkg-$target/readtube"
-              tar -czf "$target.tar.gz" -C "pkg-$target" readtube
-            fi
-          done
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+      - run: cargo test --locked
+
+  binaries:
+    name: Binaries
+    needs: test
+    permissions:
+      contents: read
+    uses: ./.github/workflows/build.yml
+
+  release:
+    name: Release
+    needs: binaries
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: readtube-*
+          path: dist
+          merge-multiple: true
+
+      - name: Checksums
+        run: |
+          cd dist
           sha256sum *.tar.gz *.zip > SHA256SUMS
           cat SHA256SUMS
-
-      # Skipped when the version is already on npm: a re-run release, or a first publish done by hand (trusted
-      # publishing can only be configured for a package that exists).
-      - name: Publish to npm
-        run: |
-          name=$(node -p 'require("./package.json").name')
-          version=$(node -p 'require("./package.json").version')
-          if npm view "$name@$version" version > /dev/null 2>&1; then
-            echo "::notice::$name@$version is already on npm, so it was not published again."
-          else
-            npm publish --provenance --access public --ignore-scripts
-          fi
 
       # The release text is the version's section of CHANGELOG.md; GitHub appends the generated notes.
       - name: Release notes from the changelog
         run: |
           notes="$RUNNER_TEMP/release-notes.md"
-          : > "$notes"
-          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
-            version="${GITHUB_REF_NAME#v}"
-            # GitHub shows every line break of a release, so join wrapped list items into one line.
-            awk -v heading="## [$version]" '
-              index($0, heading) == 1 { found = 1; next }
-              found && /^## \[/ { exit }
-              found && /^  +[^ -]/ && line != "" { sub(/^ +/, ""); line = line " " $0; next }
-              found && /^$/ { if (line != "") print line; line = ""; print; next }
-              found { if (line != "") print line; line = $0 }
-              END { if (line != "") print line }
-            ' CHANGELOG.md > "$notes"
-            if ! grep -q '[^[:space:]]' "$notes"; then
-              echo "::error::CHANGELOG.md has no section for $version."
-              exit 1
-            fi
+          version="${GITHUB_REF_NAME#v}"
+          # GitHub shows every line break of a release, so join wrapped list items into one line.
+          awk -v heading="## [$version]" '
+            index($0, heading) == 1 { found = 1; next }
+            found && /^## \[/ { exit }
+            found && /^  +[^ -]/ && line != "" { sub(/^ +/, ""); line = line " " $0; next }
+            found && /^$/ { if (line != "") print line; line = ""; print; next }
+            found { if (line != "") print line; line = $0 }
+            END { if (line != "") print line }
+          ' CHANGELOG.md > "$notes"
+          if ! grep -q '[^[:space:]]' "$notes"; then
+            echo "::error::CHANGELOG.md has no section for $version."
+            exit 1
           fi
           cat "$notes"
 
@@ -95,13 +85,12 @@ jobs:
           body_path: ${{ runner.temp }}/release-notes.md
           generate_release_notes: true
           files: |
-            dist/bin/*.tar.gz
-            dist/bin/*.zip
-            dist/bin/SHA256SUMS
+            dist/*.tar.gz
+            dist/*.zip
+            dist/SHA256SUMS
 
       # Pushes the new formula to OzzyCzech/homebrew-tap with a deploy key that can write only to the tap.
       - name: Update the Homebrew formula
-        if: startsWith(github.ref, 'refs/tags/')
         env:
           DEPLOY_KEY: ${{ secrets.HOMEBREW_TAP_DEPLOY_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
@@ -117,7 +106,7 @@ jobs:
           curl -fsSL -H "Authorization: Bearer $GITHUB_TOKEN" https://api.github.com/meta | jq -r '.ssh_keys[] | "github.com " + .' > "$RUNNER_TEMP/known_hosts"
           export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o UserKnownHostsFile=$RUNNER_TEMP/known_hosts"
           git clone --depth 1 git@github.com:OzzyCzech/homebrew-tap.git "$RUNNER_TEMP/tap"
-          bun scripts/homebrew-formula.ts "$version" dist/bin/SHA256SUMS > "$RUNNER_TEMP/tap/Formula/readtube.rb"
+          sh scripts/homebrew-formula.sh "$version" dist/SHA256SUMS > "$RUNNER_TEMP/tap/Formula/readtube.rb"
           cd "$RUNNER_TEMP/tap"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

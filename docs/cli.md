@@ -43,8 +43,8 @@ readtube "URL" --json | jq '.segments | length'
 readtube "URL" --md | claude -p "Summarize this video"
 ```
 
-Errors go to standard error as `readtube: <message> [ERROR_CODE]` (the codes are listed in
-[Library › Errors](library.md#errors)), and the exit code tells what happened:
+Errors go to standard error as `readtube: <message> [ERROR_CODE]` (see [Error codes](#error-codes)), and the exit
+code tells what happened:
 
 | Exit code | Meaning                                                             |
 | --------- | ------------------------------------------------------------------- |
@@ -56,6 +56,32 @@ Errors go to standard error as `readtube: <message> [ERROR_CODE]` (the codes are
 | `5`       | Network error or timeout                                            |
 | `6`       | Unexpected response from YouTube (the API may have changed)         |
 | `130`     | Interrupted (Ctrl+C)                                                |
+
+Usage errors (an unknown option, an invalid value) have no code; they suggest `readtube --help` instead. With
+`--verbose`, an error is followed by its cause, such as the underlying network error.
+
+### Error codes
+
+| Code                     | Exit  | Meaning                                                                       |
+| ------------------------ | ----- | ----------------------------------------------------------------------------- |
+| `INVALID_VIDEO_ID`       | `2`   | Not a video ID or a supported YouTube URL                                     |
+| `VIDEO_UNAVAILABLE`      | `3`   | Video removed, private, region-blocked or otherwise unplayable                |
+| `TRANSCRIPTS_DISABLED`   | `3`   | The video has no captions                                                     |
+| `TRANSCRIPT_NOT_FOUND`   | `3`   | Captions exist, but no automatic ones (`--generated-only`)                    |
+| `LANGUAGE_NOT_AVAILABLE` | `3`   | None of the requested languages exists; the message lists the available ones  |
+| `AGE_RESTRICTED`         | `3`   | YouTube requires sign-in; ReadTube does not sign in                           |
+| `CONSENT_REQUIRED`       | `4`   | A cookie consent page could not be accepted automatically                     |
+| `IP_BLOCKED`             | `4`   | YouTube's bot check or CAPTCHA blocked the request                            |
+| `RATE_LIMITED`           | `4`   | HTTP 429; the message includes YouTube's `Retry-After` when it sends one      |
+| `PO_TOKEN_REQUIRED`      | `4`   | The caption URL needs a Proof of Origin token, which ReadTube does not create |
+| `NETWORK_ERROR`          | `5`   | Network failure or an unexpected HTTP status                                  |
+| `TIMEOUT`                | `5`   | Fetching the video took longer than `--timeout`                               |
+| `ABORTED`                | `130` | Interrupted with Ctrl+C                                                       |
+| `INVALID_RESPONSE`       | `6`   | Empty or malformed response                                                   |
+| `API_CHANGED`            | `6`   | The response no longer has the expected structure                             |
+
+Network errors and HTTP 5xx responses are retried up to twice with exponential backoff; HTTP 429 and the other
+errors are never retried.
 
 ## Several videos
 
@@ -98,9 +124,16 @@ sends no requests to YouTube. Failures are never cached. The cache holds the vid
 - `READTUBE_CACHE_DIR=<dir>` moves the cache.
 - `READTUBE_NO_CACHE=1` turns it off: nothing is read or written.
 
-The library does not cache.
-
 ## Proxies
 
-The CLI honors `HTTPS_PROXY`, `HTTP_PROXY` and `NO_PROXY` under Bun, Deno and Node.js 24.14+ or 25.4+. On older
-Node.js versions, also set `NODE_USE_ENV_PROXY=1`.
+ReadTube sends its requests, all of them HTTPS, through the proxy in `HTTPS_PROXY` (or `https_proxy`), except for the
+hosts listed in `NO_PROXY`:
+
+```bash
+HTTPS_PROXY=http://proxy.example.com:8080 readtube "URL"
+```
+
+ReadTube tunnels its HTTPS requests through the proxy with `CONNECT`; put `user:password@` in the proxy URL when it
+needs a login. `HTTP_PROXY` (for plain HTTP) and `ALL_PROXY` are not used, and neither are SOCKS proxies: a `socks`
+URL means no proxy. ReadTube trusts only its built-in root certificates, so a proxy that intercepts TLS with its own
+certificate authority is rejected (see [Limitations](limitations.md)).

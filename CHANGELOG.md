@@ -5,6 +5,23 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Changed
+
+- ReadTube is now a native binary of about 2 MB, rewritten in Rust (it was about 89 MB with Bun). The CLI behaves as
+  in 0.6.0: the same options, output, messages, exit codes and cache.
+- Install it with `brew install ozzyczech/tap/readtube` (macOS and Linux, arm64 and x64; the Linux binaries are
+  static), from the Windows `.zip` of the GitHub Release, or from source with
+  `cargo install --git https://github.com/OzzyCzech/readtube --locked`.
+- The Claude Code skill runs the installed `readtube` command and asks the user to install it when it is missing; the
+  plugin no longer brings the CLI along. Install ReadTube first, then the plugin.
+- The proxy comes from `HTTPS_PROXY` and `NO_PROXY` on every platform; `NODE_USE_ENV_PROXY` is no longer
+  needed. TLS uses the root certificates built into the binary, not the system's.
+
+### Removed
+
+- The JavaScript/TypeScript library and the npm package. 0.6.0 stays on npm; there are no further releases there.
+- Support for Node.js, Bun and Deno.
+
 ## [0.6.0] - 2026-12-14
 
 ### Added

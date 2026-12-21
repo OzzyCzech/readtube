@@ -6,15 +6,14 @@
 
 **YouTube transcript and subtitle downloader for humans and AI agents.**
 
-[![NPM Downloads](https://img.shields.io/npm/dm/readtube?style=for-the-badge)](https://www.npmjs.com/package/readtube)
-[![NPM Version](https://img.shields.io/npm/v/readtube?style=for-the-badge)](https://www.npmjs.com/package/readtube)
-[![NPM License](https://img.shields.io/npm/l/readtube?style=for-the-badge)](https://github.com/OzzyCzech/readtube/blob/main/LICENSE)
+[![GitHub Release](https://img.shields.io/github/v/release/OzzyCzech/readtube?style=for-the-badge)](https://github.com/OzzyCzech/readtube/releases/latest)
+[![License](https://img.shields.io/github/license/OzzyCzech/readtube?style=for-the-badge)](https://github.com/OzzyCzech/readtube/blob/main/LICENSE)
 [![Last Commit](https://img.shields.io/github/last-commit/OzzyCzech/readtube?style=for-the-badge)](https://github.com/OzzyCzech/readtube/commits/main)
 [![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/OzzyCzech/readtube/main.yml?style=for-the-badge)](https://github.com/OzzyCzech/readtube/actions)
 
 </div>
 
-ReadTube is a TypeScript library and CLI that retrieves the **existing captions** of YouTube videos — manually created
+ReadTube is a command-line tool that retrieves the **existing captions** of YouTube videos — manually created
 subtitles and YouTube's automatically generated ones — and turns them into clean text, Markdown, JSON, SRT or WebVTT.
 
 It is free and runs on your machine: no account, no API key and no AI in between. ReadTube does **not** transcribe
@@ -38,7 +37,6 @@ so instead of guessing.
 | Read several videos at once                   | `readtube "URL1" "URL2" --md`                                                        |
 | Let Claude Code read videos for you           | [Claude Code plugin](#claude-code-plugin)                                            |
 | Let another AI agent use it                   | [`llms-install.md`](https://github.com/OzzyCzech/readtube/blob/main/llms-install.md) |
-| Use transcripts in your own code              | [Library](#-library)                                                                 |
 
 ## Features
 
@@ -46,30 +44,27 @@ so instead of guessing.
 - **🌍 Predictable language selection** – original language by default, ordered preferences, manual vs. automatic
   captions
 - **🧹 Clean text** – HTML entities decoded, formatting tags removed, whitespace normalized, duplicated cues merged
-- **🛑 Typed errors** – machine-readable error codes for every failure, with actionable messages
+- **🛑 Clear errors** – a machine-readable error code and exit code for every failure, with actionable messages
 - **🔒 Safe for servers** – never fetches user-supplied URLs; requests are built from a validated video ID
-- **🚀 Zero dependencies** – native `fetch`, works in Node.js, Bun and Deno
-- **⌨️ Unix-friendly CLI** – stdout for data, stderr for diagnostics, meaningful exit codes, a local cache, standalone
-  binaries
+- **🚀 A single small binary** – about 2 MB for macOS, Linux and Windows, no runtime to install
+- **⌨️ Unix-friendly CLI** – stdout for data, stderr for diagnostics, meaningful exit codes, a local cache
 
 ## 📦 Installation
 
 ```bash
-npm install --global readtube          # the readtube command (Node.js 22 or later)
-brew install ozzyczech/tap/readtube    # standalone executable for macOS and Linux, no Node.js needed
-npm install readtube                   # the library (or yarn add, pnpm add, bun add)
+brew install ozzyczech/tap/readtube    # macOS and Linux (arm64 and x64)
 ```
 
-Or run it without installing:
+On Windows, download `readtube-windows-x64.zip` from the
+[latest GitHub Release](https://github.com/OzzyCzech/readtube/releases/latest) and put `readtube.exe` on your `PATH`.
+The release also has archives for macOS and Linux; the Linux binaries are static and run on any distribution. With
+[Rust](https://www.rust-lang.org/tools/install) 1.88 or later you can build it from source:
 
 ```bash
-npx readtube@0.6.0 "https://youtu.be/jNQXAC9IVRw"
-bunx readtube@0.6.0 "https://youtu.be/jNQXAC9IVRw"
+cargo install --git https://github.com/OzzyCzech/readtube --locked
 ```
 
-Keep the exact version: npx can keep running a cached older version when you leave it out or use a tag such as
-`@latest`. Standalone executables for macOS, Linux and Windows are attached to each
-[GitHub Release](https://github.com/OzzyCzech/readtube/releases). Coming from Captio? See the
+Check it with `readtube --version`, and update with `brew upgrade readtube`. Coming from Captio? See the
 [0.3.0 changelog](https://github.com/OzzyCzech/readtube/blob/main/CHANGELOG.md#030---2026-12-07).
 
 ## 🚀 Quick start
@@ -104,22 +99,10 @@ echo "URL" | readtube                         # read URLs from standard input, o
 Data goes to standard output and errors to standard error as `readtube: <message> [ERROR_CODE]`, with an exit code
 that tells what happened. Results are cached for 3 days, so asking about the same video again sends no requests.
 
-- **[CLI reference](https://github.com/OzzyCzech/readtube/blob/main/docs/cli.md)** – all options, exit codes,
-  several videos, the cache and proxies
+- **[CLI reference](https://github.com/OzzyCzech/readtube/blob/main/docs/cli.md)** – all options, exit and error
+  codes, several videos, the cache and proxies
 - **[Transcripts](https://github.com/OzzyCzech/readtube/blob/main/docs/transcripts.md)** – what each format looks
   like, chapters, and how the language is chosen
-
-## 📚 Library
-
-```typescript
-import { formatTranscript, getTranscript } from "readtube";
-
-const transcript = await getTranscript("https://youtu.be/jNQXAC9IVRw", { languages: ["cs", "en"] });
-const markdown = formatTranscript(transcript, "markdown");
-```
-
-- **[Library reference](https://github.com/OzzyCzech/readtube/blob/main/docs/library.md)** – functions, options,
-  data types and error codes
 
 ## 🤖 AI agents
 
@@ -133,8 +116,9 @@ readtube "URL" --md --timestamps | claude -p "Where does the speaker talk about 
 ### Claude Code plugin
 
 This repository is also a [Claude Code](https://claude.com/product/claude-code) plugin. Its `readtube` skill lets Claude
-read YouTube videos: share a link, ask a question, and Claude fetches the transcript itself and answers from it. It
-only needs Node.js 22 or later. Type in Claude Code, then start a new session:
+read YouTube videos: share a link, ask a question, and Claude fetches the transcript itself and answers from it. The
+skill runs the `readtube` command, so [install ReadTube](#-installation) first. Then type in Claude Code and start a
+new session:
 
 ```text
 /plugin marketplace add OzzyCzech/readtube
@@ -149,10 +133,11 @@ only needs Node.js 22 or later. Type in Claude Code, then start a new session:
 ## ⚠️ Limitations
 
 ReadTube cannot transcribe audio, does not sign in (no age-restricted or private videos) and does not get around
-YouTube's bot checks, which often block cloud and datacenter IPs. YouTube currently refuses machine translations.
+YouTube's bot checks, which often block cloud and datacenter IPs. It does not translate: YouTube currently refuses
+machine translations.
 
 - **[Limitations and compatibility](https://github.com/OzzyCzech/readtube/blob/main/docs/limitations.md)** – details,
-  supported runtimes, and what has been verified against live YouTube
+  supported platforms, and what has been verified against live YouTube
 
 ## 📜 License and attribution
 

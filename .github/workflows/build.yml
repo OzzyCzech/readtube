@@ -1,0 +1,93 @@
+name: Build binaries
+
+# Builds the release archives on a runner of each OS and CPU, so every binary also runs where it was built. CI runs
+# it for every push, so a release builds exactly what CI built; the publish workflow uploads the archives.
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  # aws-lc-sys (TLS) uses its prebuilt NASM objects on Windows instead of requiring NASM.
+  AWS_LC_SYS_PREBUILT_NASM: 1
+
+jobs:
+  build:
+    name: Binary for ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: darwin-arm64, rust: aarch64-apple-darwin, os: macos-latest }
+          - { target: darwin-x64, rust: x86_64-apple-darwin, os: macos-15-intel }
+          # musl links statically, so the binaries run on any Linux, whatever its glibc.
+          - { target: linux-arm64, rust: aarch64-unknown-linux-musl, os: ubuntu-24.04-arm }
+          - { target: linux-x64, rust: x86_64-unknown-linux-musl, os: ubuntu-latest }
+          - { target: windows-x64, rust: x86_64-pc-windows-msvc, os: windows-latest }
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Rust toolchain
+        shell: bash
+        run: |
+          rustup toolchain install stable --profile minimal --target ${{ matrix.rust }}
+          rustup default stable
+
+      - name: musl C compiler
+        if: contains(matrix.rust, 'musl')
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y musl-tools
+
+      - name: Build
+        shell: bash
+        env:
+          # The C runtime is linked statically on Windows, so no Visual C++ redistributable is needed.
+          RUSTFLAGS: ${{ contains(matrix.rust, 'windows') && '-C target-feature=+crt-static' || '' }}
+          CC_aarch64_unknown_linux_musl: musl-gcc
+          CC_x86_64_unknown_linux_musl: musl-gcc
+        run: cargo build --release --locked --target ${{ matrix.rust }}
+
+      - name: Check the binary
+        shell: bash
+        run: |
+          bin=target/${{ matrix.rust }}/release/readtube
+          if [ -f "$bin.exe" ]; then bin="$bin.exe"; fi
+          expected=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -n 1)
+          actual=$("$bin" --version | tr -d '\r')
+          echo "readtube --version: $actual"
+          test "$actual" = "$expected"
+          "$bin" --help > /dev/null
+          code=0
+          "$bin" "https://example.com/" 2> /dev/null || code=$?
+          echo "exit code for a non-YouTube URL: $code"
+          test "$code" = 2
+          size=$(wc -c < "$bin" | tr -d ' ')
+          echo "size: $size bytes"
+          # The Bun build was 89 MB; a much larger binary means a heavy dependency slipped in.
+          test "$size" -lt 5000000
+          if [ "${{ runner.os }}" = Linux ]; then
+            file "$bin"
+            file "$bin" | grep -Eq 'statically linked|static-pie linked'
+          fi
+
+      - name: Package
+        shell: bash
+        run: |
+          mkdir -p dist
+          cd target/${{ matrix.rust }}/release
+          if [ -f readtube.exe ]; then
+            7z a -tzip ../../../dist/readtube-${{ matrix.target }}.zip readtube.exe > /dev/null
+          else
+            tar -czf ../../../dist/readtube-${{ matrix.target }}.tar.gz readtube
+          fi
+          ls -l ../../../dist
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: readtube-${{ matrix.target }}
+          path: dist/
+          retention-days: 3
