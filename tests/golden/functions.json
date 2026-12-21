@@ -1,0 +1,2068 @@
+{
+	"videoId": [
+		[
+			"dQw4w9WgXcQ",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"  dQw4w9WgXcQ\n",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"-abc_DEF123",
+			"-abc_DEF123"
+		],
+		[
+			" dQw4w9WgXcQ　",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"﻿dQw4w9WgXcQ",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"https://youtube.com/watch?v=dQw4w9WgXcQ",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"http://www.youtube.com/watch?v=dQw4w9WgXcQ",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"www.youtube.com/watch?v=dQw4w9WgXcQ",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"youtube.com/watch?v=dQw4w9WgXcQ",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"https://m.youtube.com/watch?v=dQw4w9WgXcQ",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"https://music.youtube.com/watch?v=dQw4w9WgXcQ&list=RDAMVM",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"https://www.youtube.com/watch?feature=share&v=dQw4w9WgXcQ&t=42s",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=PL123&index=2#t=1m",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"https://WWW.YouTube.com/watch?v=dQw4w9WgXcQ",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"HTTPS://www.youtube.com/watch?v=dQw4w9WgXcQ",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"https://youtu.be/dQw4w9WgXcQ",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"https://youtu.be/dQw4w9WgXcQ?si=abcdef&t=10",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"youtu.be/dQw4w9WgXcQ",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"https://www.youtu.be/dQw4w9WgXcQ",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"https://youtu.be/dQw4w9WgXcQ/extra",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"https://www.youtube.com/shorts/dQw4w9WgXcQ",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"https://youtube.com/shorts/dQw4w9WgXcQ?feature=share",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"https://www.youtube.com/embed/dQw4w9WgXcQ?start=30",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"https://youtube-nocookie.com/embed/dQw4w9WgXcQ",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"https://www.youtube.com/live/dQw4w9WgXcQ?feature=shared",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"https://www.youtube.com/v/dQw4w9WgXcQ",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"https://www.youtube.com/e/dQw4w9WgXcQ",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"https://www.youtube.com/watch/dQw4w9WgXcQ",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"https://www.youtube.com/watch?v=dQw4w9WgXcQ&v=other",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"https://www.youtube.com/watch?v=&v=dQw4w9WgXcQ",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"https://www.youtube.com/watch?v=&v=dQw4w9WgXcQ\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"https://www.youtube.com/watch?V=dQw4w9WgXcQ",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"https://www.youtube.com/watch?V=dQw4w9WgXcQ\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"https://www.youtube.com/watch?v=dQw4w9WgXc%51",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"https://www.youtube.com/watch?v%3D=dQw4w9WgXcQ",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"https://www.youtube.com/watch?v%3D=dQw4w9WgXcQ\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"https://www.youtube.com/watch?v=dQw4w9WgXcQ#",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"https://www.youtube.com//watch?v=dQw4w9WgXcQ",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"https://www.youtube.com/watch/?v=dQw4w9WgXcQ",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"https://www.youtube.com/shorts//dQw4w9WgXcQ",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"https://www.youtube.com/SHORTS/dQw4w9WgXcQ",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"https://www.youtube.com/SHORTS/dQw4w9WgXcQ\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"https://www.youtube.com/shorts/dQw4w9WgXcQ/",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"https://www.youtube.com./watch?v=dQw4w9WgXcQ",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"https://www.youtube.com./watch?v=dQw4w9WgXcQ\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"https://www.youtube.com:443/watch?v=dQw4w9WgXcQ",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"https://www.youtube.com:/watch?v=dQw4w9WgXcQ",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"https://@www.youtube.com/watch?v=dQw4w9WgXcQ",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"https://www.youtube.com/watch?v=dQw4w9WgXcQ%20",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"https://www.youtube.com/watch?v=dQw4w9WgXcQ%20\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"https://www.youtube.com/watch?v=+dQw4w9WgXcQ",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"https://www.youtube.com/watch?v=+dQw4w9WgXcQ\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"https://www.youtube.com/embed/dQw4w9WgXc-",
+			"dQw4w9WgXc-"
+		],
+		[
+			"https://youtu.be/dQw4w9WgXc%2D",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"https://youtu.be/dQw4w9WgXc%2D\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"//www.youtube.com/watch?v=dQw4w9WgXcQ",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"https:/www.youtube.com/watch?v=dQw4w9WgXcQ",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"https:/www.youtube.com/watch?v=dQw4w9WgXcQ\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"https:www.youtube.com/watch?v=dQw4w9WgXcQ",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"https:www.youtube.com/watch?v=dQw4w9WgXcQ\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"https://www.youtube.com\\watch?v=dQw4w9WgXcQ",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"https://youtu.be\\dQw4w9WgXcQ",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"\thttps://youtu.be/dQw4w9WgXcQ\t",
+			"dQw4w9WgXcQ"
+		],
+		[
+			"",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "No video URL or ID was provided."
+			}
+		],
+		[
+			"   ",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "No video URL or ID was provided."
+			}
+		],
+		[
+			"dQw4w9WgXc",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"dQw4w9WgXc\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"dQw4w9WgXcQQ",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"dQw4w9WgXcQQ\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"dQw4w9WgX!Q",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"dQw4w9WgX!Q\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"dQw4w9WgXcQ&t=10",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"dQw4w9WgXcQ&t=10\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"https://www.youtube.com/watch?v=short",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"https://www.youtube.com/watch?v=short\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"https://www.youtube.com/watch",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"https://www.youtube.com/watch\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"https://www.youtube.com/channel/UC4QobU6STFB0P71PMvOGN5A",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"https://www.youtube.com/channel/UC4QobU6STFB0P71PMvOGN5A\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"https://www.youtube.com/playlist?list=PL123",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"https://www.youtube.com/playlist?list=PL123\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"https://www.youtube.com/@channel",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"https://www.youtube.com/@channel\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"https://evil.com/watch?v=dQw4w9WgXcQ",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"https://evil.com/watch?v=dQw4w9WgXcQ\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"https://youtube.com.evil.com/watch?v=dQw4w9WgXcQ",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"https://youtube.com.evil.com/watch?v=dQw4w9WgXcQ\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"https://evilyoutube.com/watch?v=dQw4w9WgXcQ",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"https://evilyoutube.com/watch?v=dQw4w9WgXcQ\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"https://www.youtube.com@evil.com/watch?v=dQw4w9WgXcQ",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"https://www.youtube.com@evil.com/watch?v=dQw4w9WgXcQ\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"https://user:pass@www.youtube.com/watch?v=dQw4w9WgXcQ",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"https://user:pass@www.youtube.com/watch?v=dQw4w9WgXcQ\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"https://user@www.youtube.com/watch?v=dQw4w9WgXcQ",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"https://user@www.youtube.com/watch?v=dQw4w9WgXcQ\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"https://www.youtube.com:8080/watch?v=dQw4w9WgXcQ",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"https://www.youtube.com:8080/watch?v=dQw4w9WgXcQ\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"ftp://www.youtube.com/watch?v=dQw4w9WgXcQ",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"ftp://www.youtube.com/watch?v=dQw4w9WgXcQ\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"javascript:alert(1)//www.youtube.com/watch?v=dQw4w9WgXcQ",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"javascript:alert(1)//www.youtube.com/watch?v=dQw4w9WgXcQ\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"file:///etc/passwd",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"file:///etc/passwd\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"https://youtu.be/",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"https://youtu.be/\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"https://www.youtube.com/watch?v=dQw4w9WgXcQ extra",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"https://www.youtube.com/watch?v=dQw4w9WgXcQ extra\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"https://xn--youtube-ffa.com/watch?v=dQw4w9WgXcQ",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"https://xn--youtube-ffa.com/watch?v=dQw4w9WgXcQ\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"https://www.youtube.com/watch?v=žžžžžžžžžžž",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"https://www.youtube.com/watch?v=žžžžžžžžžžž\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"https://www.yoütube.com/watch?v=dQw4w9WgXcQ",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"https://www.yoütube.com/watch?v=dQw4w9WgXcQ\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"https://[::1]/watch?v=dQw4w9WgXcQ",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"https://[::1]/watch?v=dQw4w9WgXcQ\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"https://www.youtube.com%2F@evil.com/watch?v=dQw4w9WgXcQ",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"https://www.youtube.com%2F@evil.com/watch?v=dQw4w9WgXcQ\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"žžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžž",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"žžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžž…\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴…\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"mailto:dQw4w9WgXcQ",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"mailto:dQw4w9WgXcQ\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"dQw4w9WgXcQ\ndQw4w9WgXcQ",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"dQw4w9WgXcQ\ndQw4w9WgXcQ\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"ws://www.youtube.com/watch?v=dQw4w9WgXcQ",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"ws://www.youtube.com/watch?v=dQw4w9WgXcQ\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		],
+		[
+			"https:// www.youtube.com/watch?v=dQw4w9WgXcQ",
+			{
+				"error": "INVALID_VIDEO_ID",
+				"message": "\"https:// www.youtube.com/watch?v=dQw4w9WgXcQ\" is not a YouTube video ID or a supported YouTube URL."
+			}
+		]
+	],
+	"chapters": [
+		[
+			"What are the neurons, why are there layers, and what is the math underlying it?\nHelp fund future projects: https://www.patreon.com/3blue1brown\nWritten/interactive form of this series: https://www.3blue1brown.com/topics/neural-networks\n\nAdditional funding for this project was provided by Amplify Partners\n\nFor those who want to learn more, I highly recommend the book by Michael Nielsen that introduces neural networks and deep learning: https://goo.gl/Zmczdy\n\nThere are two neat things about this book.  First, it's available for free, so consider joining me in making a donation to Nielsen if you get something out of it.  And second, it's centered around walking through some code and data, which you can download yourself, and which covers the same example that I introduced in this video.  Yay for active learning!\nhttps://github.com/mnielsen/neural-networks-and-deep-learning\n\nI also highly recommend Chris Olah's blog: http://colah.github.io/\n\nFor more videos, Welch Labs also has some great series on machine learning: \nhttps://youtu.be/i8D90DkCLhI\nhttps://youtu.be/bxe2T-V8XRs\n\nFor those of you looking to go *even* deeper, check out the text \"Deep Learning\" by Goodfellow, Bengio, and Courville.  \n\nAlso, the publication Distill is just utterly beautiful: https://distill.pub/\n\nLion photo by Kevin Pluck\n\nЗвуковая дорожка на русском языке: Влад Бурмистров.\n\nThanks to these viewers for their contributions to translations\nGerman: @fpgro\nHebrew: Omer Tuchfeld\nHungarian: Máté Kaszap\nItalian: @teobucci, Teo Bucci\n\n-----------------\nTimeline: \n0:00 - Introduction example\n1:07 - Series preview\n2:42 - What are neurons?\n3:35 - Introducing layers\n5:31 - Why layers?\n8:38 - Edge detection example\n11:34 - Counting weights and biases\n12:30 - How learning relates\n13:26 - Notation and linear algebra\n15:17 - Recap\n16:27 - Some final words\n17:03 - ReLU vs Sigmoid\n\nCorrection 14:45 - The final index on the bias vector should be \"k\"\n\n------------------\nAnimations largely made using manim, a scrappy open source python library.  https://github.com/3b1b/manim\n\nIf you want to check it out, I feel compelled to warn you that it's not the most well-documented tool, and has many other quirks you might expect in a library someone wrote with only their own use in mind.\n\nMusic by Vincent Rubinetti.\nDownload the music on Bandcamp:\nhttps://vincerubinetti.bandcamp.com/album/the-music-of-3blue1brown\n\nStream the music on Spotify:\nhttps://open.spotify.com/album/1dVyjwS8FBqXhRunaG5W5u\n\nIf you want to contribute translated subtitles or to help review those that have already been made by others and need approval, you can click the gear icon in the video and go to subtitles/cc, then \"add subtitles/cc\".  I really appreciate those who do this, as it helps make the lessons accessible to more people.\n------------------\n\n3blue1brown is a channel about animating math, in all senses of the word animate.  And you know the drill with YouTube, if you want to stay posted on new videos, subscribe, and click the bell to receive notifications (if you're into that).\n\nIf you are new to this channel and want to see more, a good place to start is this playlist: http://3b1b.co/recommended\n\nVarious social media stuffs:\nWebsite: https://www.3blue1brown.com\nTwitter: https://twitter.com/3Blue1Brown\nPatreon: https://patreon.com/3blue1brown\nFacebook: https://www.facebook.com/3blue1brown\nReddit: https://www.reddit.com/r/3Blue1Brown",
+			1120,
+			[
+				{
+					"title": "Introduction example",
+					"start": 0
+				},
+				{
+					"title": "Series preview",
+					"start": 67
+				},
+				{
+					"title": "What are neurons?",
+					"start": 162
+				},
+				{
+					"title": "Introducing layers",
+					"start": 215
+				},
+				{
+					"title": "Why layers?",
+					"start": 331
+				},
+				{
+					"title": "Edge detection example",
+					"start": 518
+				},
+				{
+					"title": "Counting weights and biases",
+					"start": 694
+				},
+				{
+					"title": "How learning relates",
+					"start": 750
+				},
+				{
+					"title": "Notation and linear algebra",
+					"start": 806
+				},
+				{
+					"title": "Recap",
+					"start": 917
+				},
+				{
+					"title": "Some final words",
+					"start": 987
+				},
+				{
+					"title": "ReLU vs Sigmoid",
+					"start": 1023
+				}
+			]
+		],
+		[
+			"0:00 Intro\n00:15 - Setup\n0:30 – Demo\n0:45 — Live coding\n1:00 | Q&A\n[1:15] Bracketed\n(1:30) In parentheses\n• 1:45 Bullet\n- 2:00 Dash bullet\n2:15: Colon",
+			null,
+			[
+				{
+					"title": "Intro",
+					"start": 0
+				},
+				{
+					"title": "Setup",
+					"start": 15
+				},
+				{
+					"title": "Demo",
+					"start": 30
+				},
+				{
+					"title": "Live coding",
+					"start": 45
+				},
+				{
+					"title": "Q&A",
+					"start": 60
+				},
+				{
+					"title": "Bracketed",
+					"start": 75
+				},
+				{
+					"title": "In parentheses",
+					"start": 90
+				},
+				{
+					"title": "Bullet",
+					"start": 105
+				},
+				{
+					"title": "Dash bullet",
+					"start": 120
+				},
+				{
+					"title": "Colon",
+					"start": 135
+				}
+			]
+		],
+		[
+			"0:00 Start\n59:59 Almost an hour\n1:02:03 Later",
+			4000,
+			[
+				{
+					"title": "Start",
+					"start": 0
+				},
+				{
+					"title": "Almost an hour",
+					"start": 3599
+				},
+				{
+					"title": "Later",
+					"start": 3723
+				}
+			]
+		],
+		[
+			"Great talk!\n\nChapters:\n0:00 One\n\n1:00 Two\n2:00 Three\nThanks, see 3:00 for more\n4:00 Four",
+			null,
+			[
+				{
+					"title": "One",
+					"start": 0
+				},
+				{
+					"title": "Two",
+					"start": 60
+				},
+				{
+					"title": "Three",
+					"start": 120
+				}
+			]
+		],
+		[
+			"0:30 One\n1:00 Two\n2:00 Three",
+			null,
+			null
+		],
+		[
+			"0:00 One\n1:00 Two",
+			null,
+			null
+		],
+		[
+			"0:00 One\n0:09 Two\n1:00 Three",
+			null,
+			null
+		],
+		[
+			"0:00 One\n0:10 Two\n1:00 Three",
+			null,
+			[
+				{
+					"title": "One",
+					"start": 0
+				},
+				{
+					"title": "Two",
+					"start": 10
+				},
+				{
+					"title": "Three",
+					"start": 60
+				}
+			]
+		],
+		[
+			"0:00 One\n1:00 Two\n2:00 Three",
+			125,
+			null
+		],
+		[
+			"0:00 One\n1:00 Two\n2:00 Three",
+			130,
+			[
+				{
+					"title": "One",
+					"start": 0
+				},
+				{
+					"title": "Two",
+					"start": 60
+				},
+				{
+					"title": "Three",
+					"start": 120
+				}
+			]
+		],
+		[
+			"0:00 One\n2:00 Two\n1:00 Three\n3:00 Four",
+			null,
+			null
+		],
+		[
+			"At 0:00 we start, at 1:00 we code and at 2:00 we stop.",
+			null,
+			null
+		],
+		[
+			"0:00pm doors\n1:00pm talk\n2:00pm drinks",
+			null,
+			null
+		],
+		[
+			"0:00\n1:00 Two\n2:00 Three",
+			null,
+			null
+		],
+		[
+			"0:00 One\n1:75 Two\n2:00 Three\n3:00 Four",
+			null,
+			null
+		],
+		[
+			"0:00 One\n1:5:00 Two\n2:00:00 Three",
+			null,
+			null
+		],
+		[
+			"0:00 One\r\n1:00 Two\r\n2:00 Three\r\n",
+			null,
+			[
+				{
+					"title": "One",
+					"start": 0
+				},
+				{
+					"title": "Two",
+					"start": 60
+				},
+				{
+					"title": "Three",
+					"start": 120
+				}
+			]
+		],
+		[
+			"0:00 One\r1:00 Two\n2:00 Three\n3:00 Four",
+			null,
+			null
+		],
+		[
+			"0:00\rOne\n1:00 Two\n2:00 Three",
+			null,
+			[
+				{
+					"title": "One",
+					"start": 0
+				},
+				{
+					"title": "Two",
+					"start": 60
+				},
+				{
+					"title": "Three",
+					"start": 120
+				}
+			]
+		],
+		[
+			"0:00 One more\n1:00 Two\n2:00 Three",
+			null,
+			null
+		],
+		[
+			"0:00 One\n1:00 Two\n2:00 Three ",
+			null,
+			null
+		],
+		[
+			"0:00 One\n1:00 Two\n2:00 Three",
+			null,
+			[
+				{
+					"title": "One",
+					"start": 0
+				},
+				{
+					"title": "Two",
+					"start": 60
+				},
+				{
+					"title": "Three",
+					"start": 120
+				}
+			]
+		],
+		[
+			"00:00:00 One\n00:01:00 Two\n01:00:00 Three",
+			null,
+			[
+				{
+					"title": "One",
+					"start": 0
+				},
+				{
+					"title": "Two",
+					"start": 60
+				},
+				{
+					"title": "Three",
+					"start": 3600
+				}
+			]
+		],
+		[
+			"0:00:00 One\n0:1:00 Two\n0:02:00 Three",
+			null,
+			null
+		],
+		[
+			"123:45 Big\n0:00 Zero\n1:00 One\n2:00 Two",
+			null,
+			[
+				{
+					"title": "Zero",
+					"start": 0
+				},
+				{
+					"title": "One",
+					"start": 60
+				},
+				{
+					"title": "Two",
+					"start": 120
+				}
+			]
+		],
+		[
+			"0:00 Zero\n100:00 Hundred\n200:00 Two hundred",
+			null,
+			[
+				{
+					"title": "Zero",
+					"start": 0
+				},
+				{
+					"title": "Hundred",
+					"start": 6000
+				},
+				{
+					"title": "Two hundred",
+					"start": 12000
+				}
+			]
+		],
+		[
+			"0:00 Zero\n1000:00 Thousand\n2000:00 Two",
+			null,
+			null
+		],
+		[
+			"0:000 Zero\n1:00 One\n2:00 Two",
+			null,
+			null
+		],
+		[
+			"(0:00) Zero\n[1:00 One\n2:00] Two\n(3:00 Three",
+			null,
+			[
+				{
+					"title": "Zero",
+					"start": 0
+				},
+				{
+					"title": "One",
+					"start": 60
+				},
+				{
+					"title": "Two",
+					"start": 120
+				},
+				{
+					"title": "Three",
+					"start": 180
+				}
+			]
+		],
+		[
+			"0:00) Zero\n1:00] One\n2:00 Two",
+			null,
+			[
+				{
+					"title": "Zero",
+					"start": 0
+				},
+				{
+					"title": "One",
+					"start": 60
+				},
+				{
+					"title": "Two",
+					"start": 120
+				}
+			]
+		],
+		[
+			"▶ 0:00 Play\n► 1:00 Arrow\n* 2:00 Star\n· 3:00 Dot\n  4:00 Indented",
+			null,
+			[
+				{
+					"title": "Play",
+					"start": 0
+				},
+				{
+					"title": "Arrow",
+					"start": 60
+				},
+				{
+					"title": "Star",
+					"start": 120
+				},
+				{
+					"title": "Dot",
+					"start": 180
+				},
+				{
+					"title": "Indented",
+					"start": 240
+				}
+			]
+		],
+		[
+			"0:00 -- Double dash\n1:00 ... Dots\n2:00 :: Colons\n3:00 |-| Mixed",
+			null,
+			[
+				{
+					"title": "Double dash",
+					"start": 0
+				},
+				{
+					"title": "Dots",
+					"start": 60
+				},
+				{
+					"title": "Colons",
+					"start": 120
+				},
+				{
+					"title": "Mixed",
+					"start": 180
+				}
+			]
+		],
+		[
+			"0:00 One\n1:00 Two\n2:00 Three\n\n\n\n3:00 Four\nfoo\n4:00 Five",
+			null,
+			[
+				{
+					"title": "One",
+					"start": 0
+				},
+				{
+					"title": "Two",
+					"start": 60
+				},
+				{
+					"title": "Three",
+					"start": 120
+				},
+				{
+					"title": "Four",
+					"start": 180
+				}
+			]
+		],
+		[
+			"0:00\tTab\n1:00 Nbsp\n2:00　Ideographic",
+			null,
+			[
+				{
+					"title": "Tab",
+					"start": 0
+				},
+				{
+					"title": "Nbsp",
+					"start": 60
+				},
+				{
+					"title": "Ideographic",
+					"start": 120
+				}
+			]
+		],
+		[
+			"0:00 One\n1:00 Two\n2:00 Three",
+			129.5,
+			null
+		],
+		[
+			"0:00 One\n1:00 Two\n2:00 Three",
+			0,
+			null
+		],
+		[
+			"0:00 One\n0:59 Two\n1:59 Three",
+			null,
+			[
+				{
+					"title": "One",
+					"start": 0
+				},
+				{
+					"title": "Two",
+					"start": 59
+				},
+				{
+					"title": "Three",
+					"start": 119
+				}
+			]
+		],
+		[
+			"0:00 Žluťoučký kůň\n1:00 🐴 Emoji\n2:00 ‮RTL",
+			null,
+			[
+				{
+					"title": "Žluťoučký kůň",
+					"start": 0
+				},
+				{
+					"title": "🐴 Emoji",
+					"start": 60
+				},
+				{
+					"title": "‮RTL",
+					"start": 120
+				}
+			]
+		],
+		[
+			"0:00 One\n1:00 Two\n2:00 Three\n2:05 Too close",
+			null,
+			null
+		],
+		[
+			"0:00 One\n1:00 Two\n1:00 Same",
+			null,
+			null
+		],
+		[
+			"0:00 One\n1:00 Two\n2:00    ",
+			null,
+			null
+		],
+		[
+			"0:00 One\n1:00 Two\n2:00 Three\n3:00",
+			null,
+			[
+				{
+					"title": "One",
+					"start": 0
+				},
+				{
+					"title": "Two",
+					"start": 60
+				},
+				{
+					"title": "Three",
+					"start": 120
+				}
+			]
+		],
+		[
+			"0:00 x\n٠:١٠ Arabic digits\n1:00 y\n2:00 z",
+			null,
+			null
+		],
+		[
+			"0:00 x\n0:10 y\n0:20 z\n0:3O letter O",
+			null,
+			[
+				{
+					"title": "x",
+					"start": 0
+				},
+				{
+					"title": "y",
+					"start": 10
+				},
+				{
+					"title": "z",
+					"start": 20
+				}
+			]
+		],
+		[
+			"",
+			null,
+			null
+		],
+		[
+			"0:00",
+			null,
+			null
+		]
+	],
+	"fileName": [
+		[
+			"Me at the zoo",
+			"Me at the zoo"
+		],
+		[
+			"AC/DC: Live? <2024> | \"Best\"",
+			"AC DC Live 2024 Best"
+		],
+		[
+			"back\\slash*star",
+			"back slash star"
+		],
+		[
+			"../../etc/passwd",
+			"etc passwd"
+		],
+		[
+			"  .hidden file.  ",
+			"hidden file"
+		],
+		[
+			"Line\nbreak\ttab",
+			"Line break tab"
+		],
+		[
+			"‮gnp.exe",
+			"gnp.exe"
+		],
+		[
+			"Příliš žluťoučký kůň 🐴",
+			"Příliš žluťoučký kůň 🐴"
+		],
+		[
+			"Console",
+			"Console"
+		],
+		[
+			null,
+			"jNQXAC9IVRw"
+		],
+		[
+			"",
+			"jNQXAC9IVRw"
+		],
+		[
+			"???",
+			"jNQXAC9IVRw"
+		],
+		[
+			"...",
+			"jNQXAC9IVRw"
+		],
+		[
+			" / ",
+			"jNQXAC9IVRw"
+		],
+		[
+			"CON",
+			"jNQXAC9IVRw"
+		],
+		[
+			"nul.txt",
+			"jNQXAC9IVRw"
+		],
+		[
+			"COM1",
+			"jNQXAC9IVRw"
+		],
+		[
+			"lpt9",
+			"jNQXAC9IVRw"
+		],
+		[
+			"com¹",
+			"jNQXAC9IVRw"
+		],
+		[
+			"LPT²",
+			"jNQXAC9IVRw"
+		],
+		[
+			"con.",
+			"jNQXAC9IVRw"
+		],
+		[
+			"con .txt",
+			"con .txt"
+		],
+		[
+			"aux.tar.gz",
+			"jNQXAC9IVRw"
+		],
+		[
+			"CONSOLE.txt",
+			"CONSOLE.txt"
+		],
+		[
+			"prn ",
+			"jNQXAC9IVRw"
+		],
+		[
+			"Café",
+			"Café"
+		],
+		[
+			"\u0000nul\u001fctldelnelc1",
+			"nul ctl del nel c1"
+		],
+		[
+			"‎ltr‏rtl‪emb‬pop⁦iso⁩end",
+			"ltr rtl emb pop iso end"
+		],
+		[
+			"a b c",
+			"a b c"
+		],
+		[
+			"tab\t\tdouble",
+			"tab double"
+		],
+		[
+			"trailing dots...",
+			"trailing dots"
+		],
+		[
+			"trailing space   ",
+			"trailing space"
+		],
+		[
+			". . .",
+			"jNQXAC9IVRw"
+		],
+		[
+			"a/./b",
+			"a . b"
+		],
+		[
+			"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+			"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+		],
+		[
+			"žžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžž",
+			"žžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžžž"
+		],
+		[
+			"a🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴",
+			"a🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴🐴"
+		],
+		[
+			"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa and more",
+			"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+		],
+		[
+			"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa .x",
+			"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+		],
+		[
+			"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa🐴",
+			"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+		],
+		[
+			"emoji 👨‍👩‍👧 family",
+			"emoji 👨‍👩‍👧 family"
+		],
+		[
+			"é́́",
+			"é́́"
+		],
+		[
+			"日本語のタイトル",
+			"日本語のタイトル"
+		],
+		[
+			"العربية",
+			"العربية"
+		],
+		[
+			"zero​width",
+			"zero​width"
+		]
+	],
+	"normalizeText": [
+		[
+			"that&#39;s",
+			"that's"
+		],
+		[
+			"that&amp;#39;s",
+			"that&#39;s"
+		],
+		[
+			"Tom &amp; Jerry",
+			"Tom & Jerry"
+		],
+		[
+			"&lt;i&gt;italic&lt;/i&gt;",
+			"italic"
+		],
+		[
+			"<font color=\"#E5E5E5\">grey</font> words",
+			"grey words"
+		],
+		[
+			"<b>bold</b> and <i>italic</i>",
+			"bold and italic"
+		],
+		[
+			"line one\nline two",
+			"line one line two"
+		],
+		[
+			"  lots   of\tspace  ",
+			"lots of space"
+		],
+		[
+			"​​zero​ width﻿",
+			"zero width"
+		],
+		[
+			"a < b and c > d",
+			"a < b and c > d"
+		],
+		[
+			"&#x1F600; &unknown; &nbsp;",
+			"😀 &unknown;"
+		],
+		[
+			"[Music]",
+			"[Music]"
+		],
+		[
+			"&#0; &#1114112; &#65;",
+			"&#0; &#1114112; A"
+		],
+		[
+			"&#X41;&#x41;&#65;&#065;",
+			"AAAA"
+		],
+		[
+			"&AMP; &Lt; &QUOT;x&quot; &apos;",
+			"& < \"x\" '"
+		],
+		[
+			"&#xD800; &#55296; &#xFFFF;",
+			"\ufffd \ufffd ￿"
+		],
+		[
+			"&#; &#x; &#12a; &amp",
+			"&#; &#x; &#12a; &amp"
+		],
+		[
+			"&&amp;;",
+			"&&;"
+		],
+		[
+			"a&nbsp;&nbsp;b",
+			"a b"
+		],
+		[
+			"<a href='x'>link</a>",
+			"link"
+		],
+		[
+			"<1>not a tag</1>",
+			"<1>not a tag</1>"
+		],
+		[
+			"< b>space</ b>",
+			"< b>space</ b>"
+		],
+		[
+			"<br/>line<br />break",
+			"linebreak"
+		],
+		[
+			"<B>upper</B>",
+			"upper"
+		],
+		[
+			"<a<b>c</b>",
+			"<ac"
+		],
+		[
+			"x<i>y",
+			"xy"
+		],
+		[
+			"x</i>y",
+			"xy"
+		],
+		[
+			"<!-- comment -->",
+			"<!-- comment -->"
+		],
+		[
+			"<?php ?>",
+			"<?php ?>"
+		],
+		[
+			"ab",
+			"ab"
+		],
+		[
+			"a b c",
+			"a b c"
+		],
+		[
+			"a\u000bb\fc",
+			"a b c"
+		],
+		[
+			"a b᠎c",
+			"a b᠎c"
+		],
+		[
+			"a b c​d",
+			"a b cd"
+		],
+		[
+			"a b c　d",
+			"a b c d"
+		],
+		[
+			"﻿﻿",
+			""
+		],
+		[
+			"&shy;",
+			""
+		],
+		[
+			"a&shy;b",
+			"ab"
+		],
+		[
+			"x&#x200B;y",
+			"xy"
+		],
+		[
+			"  ",
+			""
+		],
+		[
+			"",
+			""
+		],
+		[
+			"Ž&#382;&#x17E;",
+			"Žžž"
+		],
+		[
+			"&lt;b&gt;&amp;lt;i&amp;gt;",
+			"&lt;i&gt;"
+		],
+		[
+			"<b>&lt;i&gt;</b>",
+			""
+		],
+		[
+			"&lt;/b",
+			"</b"
+		]
+	],
+	"captionUrl": [
+		[
+			"https://www.youtube.com/api/timedtext?v=x&lang=en",
+			"https://www.youtube.com/api/timedtext?v=x&lang=en&fmt=json3"
+		],
+		[
+			"/api/timedtext?v=x&lang=en&fmt=srv3",
+			"https://www.youtube.com/api/timedtext?v=x&lang=en&fmt=json3"
+		],
+		[
+			"https://www.youtube.com/api/timedtext?v=x&exp=xpe",
+			{
+				"error": "PO_TOKEN_REQUIRED",
+				"message": "YouTube only serves this caption track with a Proof of Origin (PO) token, which ReadTube does not generate. YouTube's API may have changed; check for a newer ReadTube version."
+			}
+		],
+		[
+			"https://www.youtube.com/api/timedtext?v=x&exp=xpe&exp=other",
+			{
+				"error": "PO_TOKEN_REQUIRED",
+				"message": "YouTube only serves this caption track with a Proof of Origin (PO) token, which ReadTube does not generate. YouTube's API may have changed; check for a newer ReadTube version."
+			}
+		],
+		[
+			"https://www.youtube.com/api/timedtext?v=x&exp=other&exp=xpe",
+			"https://www.youtube.com/api/timedtext?v=x&exp=other&exp=xpe&fmt=json3"
+		],
+		[
+			"https://evil.com/api/timedtext?v=x",
+			{
+				"error": "API_CHANGED",
+				"message": "A caption track points to an unexpected location (https://evil.com/api/timedtext)."
+			}
+		],
+		[
+			"http://www.youtube.com/api/timedtext?v=x",
+			{
+				"error": "API_CHANGED",
+				"message": "A caption track points to an unexpected location (http://www.youtube.com/api/timedtext)."
+			}
+		],
+		[
+			"https://www.youtube.com/api/timedtext/x",
+			{
+				"error": "API_CHANGED",
+				"message": "A caption track points to an unexpected location (https://www.youtube.com/api/timedtext/x)."
+			}
+		],
+		[
+			"https://www.youtube.com:443/api/timedtext?x=1",
+			"https://www.youtube.com/api/timedtext?x=1&fmt=json3"
+		],
+		[
+			"https://www.youtube.com:8443/api/timedtext?x=1",
+			{
+				"error": "API_CHANGED",
+				"message": "A caption track points to an unexpected location (https://www.youtube.com:8443/api/timedtext)."
+			}
+		],
+		[
+			"//www.youtube.com/api/timedtext?x=1",
+			"https://www.youtube.com/api/timedtext?x=1&fmt=json3"
+		],
+		[
+			"api/timedtext?x=1",
+			"https://www.youtube.com/api/timedtext?x=1&fmt=json3"
+		],
+		[
+			"https://user@www.youtube.com/api/timedtext?x=1",
+			"https://user@www.youtube.com/api/timedtext?x=1&fmt=json3"
+		],
+		[
+			"https://WWW.YOUTUBE.COM/api/timedtext?x=1",
+			"https://www.youtube.com/api/timedtext?x=1&fmt=json3"
+		],
+		[
+			"https://www.youtube.com/API/timedtext",
+			{
+				"error": "API_CHANGED",
+				"message": "A caption track points to an unexpected location (https://www.youtube.com/API/timedtext)."
+			}
+		],
+		[
+			"https://www.youtube.com/api/./timedtext?x=1",
+			"https://www.youtube.com/api/timedtext?x=1&fmt=json3"
+		],
+		[
+			"https://www.youtube.com/api/%74imedtext?x=1",
+			{
+				"error": "API_CHANGED",
+				"message": "A caption track points to an unexpected location (https://www.youtube.com/api/%74imedtext)."
+			}
+		],
+		[
+			"https://www.youtube.com/api/timedtext?",
+			"https://www.youtube.com/api/timedtext?fmt=json3"
+		],
+		[
+			"https://www.youtube.com/api/timedtext#frag",
+			"https://www.youtube.com/api/timedtext?fmt=json3#frag"
+		],
+		[
+			"https://www.youtube.com/api/timedtext?a=1&&b=2&a=3",
+			"https://www.youtube.com/api/timedtext?a=1&b=2&a=3&fmt=json3"
+		],
+		[
+			"https://www.youtube.com/api/timedtext?q=a+b%20c&r=%2B&s=ž&t=a%3Db",
+			"https://www.youtube.com/api/timedtext?q=a+b+c&r=%2B&s=%C5%BE&t=a%3Db&fmt=json3"
+		],
+		[
+			"https://www.youtube.com/api/timedtext?x=1&fmt=srv1&fmt=srv3",
+			"https://www.youtube.com/api/timedtext?x=1&fmt=json3"
+		],
+		[
+			"https://www.youtube.com/api/timedtext?fmt=srv3&x=1",
+			"https://www.youtube.com/api/timedtext?fmt=json3&x=1"
+		],
+		[
+			"https://www.youtube.com/api/timedtext?x=' \"<>`{}|\\^",
+			"https://www.youtube.com/api/timedtext?x=%27+%22%3C%3E%60%7B%7D%7C%5C%5E&fmt=json3"
+		],
+		[
+			"https://www.youtube.com/api/timedtext?x=%zz&y=%",
+			"https://www.youtube.com/api/timedtext?x=%25zz&y=%25&fmt=json3"
+		],
+		[
+			"http://[invalid",
+			{
+				"error": "API_CHANGED",
+				"message": "A caption track has an invalid URL."
+			}
+		],
+		[
+			"https://www.youtube.com\\api\\timedtext?x=1",
+			"https://www.youtube.com/api/timedtext?x=1&fmt=json3"
+		],
+		[
+			"  https://www.youtube.com/api/timedtext?x=1  ",
+			"https://www.youtube.com/api/timedtext?x=1&fmt=json3"
+		],
+		[
+			"https://www.youtube.com/api/timedtext?x=1\ty",
+			"https://www.youtube.com/api/timedtext?x=1y&fmt=json3"
+		],
+		[
+			"https://www.youtube.com/api/timedtext?kind=asr&caps=asr&key=yt8&tlang=fr",
+			"https://www.youtube.com/api/timedtext?kind=asr&caps=asr&key=yt8&tlang=fr&fmt=json3"
+		],
+		[
+			"https://www.youtube.com/api/timedtext?%E2%9C%93=%E2%9C%93&a%20b=c+d",
+			"https://www.youtube.com/api/timedtext?%E2%9C%93=%E2%9C%93&a+b=c+d&fmt=json3"
+		],
+		[
+			"https://www.youtube.com/api/timedtext?a=%41&b=~*-._!'()",
+			"https://www.youtube.com/api/timedtext?a=A&b=%7E*-._%21%27%28%29&fmt=json3"
+		]
+	],
+	"parseCaptions": [
+		[
+			"{\n  \"wireMagic\": \"pb3\",\n  \"pens\": [ {\n  \n  } ],\n  \"wsWinStyles\": [ {\n  \n  } ],\n  \"wpWinPositions\": [ {\n  \n  } ],\n  \"events\": [ {\n    \"tStartMs\": 1200,\n    \"dDurationMs\": 2160,\n    \"segs\": [ {\n      \"utf8\": \"All right, so here we are, in front of the\\nelephants\"\n    } ]\n  }, {\n    \"tStartMs\": 5318,\n    \"dDurationMs\": 2656,\n    \"segs\": [ {\n      \"utf8\": \"the cool thing about these guys is that they\\nhave really...\"\n    } ]\n  }, {\n    \"tStartMs\": 7974,\n    \"dDurationMs\": 4642,\n    \"segs\": [ {\n      \"utf8\": \"really really long trunks\"\n    } ]\n  }, {\n    \"tStartMs\": 12616,\n    \"dDurationMs\": 1751,\n    \"segs\": [ {\n      \"utf8\": \"and that's cool\"\n    } ]\n  }, {\n    \"tStartMs\": 14421,\n    \"dDurationMs\": 1312,\n    \"segs\": [ {\n      \"utf8\": \"(baaaaaaaaaaahhh!!)\"\n    } ]\n  }, {\n    \"tStartMs\": 16881,\n    \"dDurationMs\": 2000,\n    \"segs\": [ {\n      \"utf8\": \"and that's pretty much all there is to\\nsay\"\n    } ]\n  } ]\n}\n",
+			[
+				{
+					"text": "All right, so here we are, in front of the elephants",
+					"start": 1.2,
+					"duration": 2.16
+				},
+				{
+					"text": "the cool thing about these guys is that they have really...",
+					"start": 5.318,
+					"duration": 2.656
+				},
+				{
+					"text": "really really long trunks",
+					"start": 7.974,
+					"duration": 4.642
+				},
+				{
+					"text": "and that's cool",
+					"start": 12.616,
+					"duration": 1.751
+				},
+				{
+					"text": "(baaaaaaaaaaahhh!!)",
+					"start": 14.421,
+					"duration": 1.312
+				},
+				{
+					"text": "and that's pretty much all there is to say",
+					"start": 16.881,
+					"duration": 2
+				}
+			]
+		],
+		[
+			"<?xml version=\"1.0\" encoding=\"utf-8\" ?><transcript><text start=\"1.2\" dur=\"2.16\">All right, so here we are, in front of the\nelephants</text><text start=\"5.318\" dur=\"2.656\">the cool thing about these guys is that they\nhave really...</text><text start=\"7.974\" dur=\"4.642\">really really long trunks</text><text start=\"12.616\" dur=\"1.751\">and that&amp;#39;s cool</text><text start=\"14.421\" dur=\"1.312\">(baaaaaaaaaaahhh!!)</text><text start=\"16.881\" dur=\"2\">and that&amp;#39;s pretty much all there is to\nsay</text></transcript>",
+			[
+				{
+					"text": "All right, so here we are, in front of the elephants",
+					"start": 1.2,
+					"duration": 2.16
+				},
+				{
+					"text": "the cool thing about these guys is that they have really...",
+					"start": 5.318,
+					"duration": 2.656
+				},
+				{
+					"text": "really really long trunks",
+					"start": 7.974,
+					"duration": 4.642
+				},
+				{
+					"text": "and that's cool",
+					"start": 12.616,
+					"duration": 1.751
+				},
+				{
+					"text": "(baaaaaaaaaaahhh!!)",
+					"start": 14.421,
+					"duration": 1.312
+				},
+				{
+					"text": "and that's pretty much all there is to say",
+					"start": 16.881,
+					"duration": 2
+				}
+			]
+		],
+		[
+			"<?xml version=\"1.0\" encoding=\"utf-8\" ?><timedtext format=\"3\">\n<body>\n<p t=\"1200\" d=\"2160\">All right, so here we are, in front of the\nelephants</p>\n<p t=\"5318\" d=\"2656\">the cool thing about these guys is that they\nhave really...</p>\n<p t=\"7974\" d=\"4642\">really really long trunks</p>\n<p t=\"12616\" d=\"1751\">and that&#39;s cool</p>\n<p t=\"14421\" d=\"1312\">(baaaaaaaaaaahhh!!)</p>\n<p t=\"16881\" d=\"2000\">and that&#39;s pretty much all there is to\nsay</p>\n</body>\n</timedtext>\n",
+			[
+				{
+					"text": "All right, so here we are, in front of the elephants",
+					"start": 1.2,
+					"duration": 2.16
+				},
+				{
+					"text": "the cool thing about these guys is that they have really...",
+					"start": 5.318,
+					"duration": 2.656
+				},
+				{
+					"text": "really really long trunks",
+					"start": 7.974,
+					"duration": 4.642
+				},
+				{
+					"text": "and that's cool",
+					"start": 12.616,
+					"duration": 1.751
+				},
+				{
+					"text": "(baaaaaaaaaaahhh!!)",
+					"start": 14.421,
+					"duration": 1.312
+				},
+				{
+					"text": "and that's pretty much all there is to say",
+					"start": 16.881,
+					"duration": 2
+				}
+			]
+		],
+		[
+			"{\n \"wireMagic\": \"pb3\",\n \"pens\": [\n  {}\n ],\n \"wsWinStyles\": [\n  {},\n  {\n   \"mhModeHint\": 2,\n   \"juJustifCode\": 0,\n   \"sdScrollDir\": 3\n  }\n ],\n \"wpWinPositions\": [\n  {},\n  {\n   \"apPoint\": 6,\n   \"ahHorPos\": 20,\n   \"avVerPos\": 100,\n   \"rcRows\": 2,\n   \"ccCols\": 40\n  }\n ],\n \"events\": [\n  {\n   \"tStartMs\": 0,\n   \"dDurationMs\": 843279,\n   \"id\": 1,\n   \"wpWinPosId\": 1,\n   \"wsWinStyleId\": 1\n  },\n  {\n   \"tStartMs\": 12559,\n   \"dDurationMs\": 4480,\n   \"wWinId\": 1,\n   \"segs\": [\n    {\n     \"utf8\": \"so\",\n     \"acAsrConf\": 0\n    },\n    {\n     \"utf8\": \" in\",\n     \"tOffsetMs\": 200,\n     \"acAsrConf\": 0\n    }\n   ]\n  },\n  {\n   \"tStartMs\": 14350,\n   \"dDurationMs\": 2689,\n   \"wWinId\": 1,\n   \"aAppend\": 1,\n   \"segs\": [\n    {\n     \"utf8\": \"\\n\"\n    }\n   ]\n  },\n  {\n   \"tStartMs\": 14360,\n   \"dDurationMs\": 5280,\n   \"wWinId\": 1,\n   \"segs\": [\n    {\n     \"utf8\": \"college\",\n     \"acAsrConf\": 0\n    },\n    {\n     \"utf8\": \" I\",\n     \"tOffsetMs\": 1000,\n     \"acAsrConf\": 0\n    },\n    {\n     \"utf8\": \" was\",\n     \"tOffsetMs\": 1080,\n     \"acAsrConf\": 0\n    },\n    {\n     \"utf8\": \" a\",\n     \"tOffsetMs\": 1239,\n     \"acAsrConf\": 0\n    },\n    {\n     \"utf8\": \" government\",\n     \"tOffsetMs\": 1359,\n     \"acAsrConf\": 0\n    },\n    {\n     \"utf8\": \" major\",\n     \"tOffsetMs\": 1800,\n     \"acAsrConf\": 0\n    },\n    {\n     \"utf8\": \" which\",\n     \"tOffsetMs\": 2560,\n     \"acAsrConf\": 0\n    }\n   ]\n  },\n  {\n   \"tStartMs\": 17029,\n   \"dDurationMs\": 2611,\n   \"wWinId\": 1,\n   \"aAppend\": 1,\n   \"segs\": [\n    {\n     \"utf8\": \"\\n\"\n    }\n   ]\n  },\n  {\n   \"tStartMs\": 17039,\n   \"dDurationMs\": 3881,\n   \"wWinId\": 1,\n   \"segs\": [\n    {\n     \"utf8\": \"means\",\n     \"acAsrConf\": 0\n    },\n    {\n     \"utf8\": \" I\",\n     \"tOffsetMs\": 281,\n     \"acAsrConf\": 0\n    },\n    {\n     \"utf8\": \" had\",\n     \"tOffsetMs\": 400,\n     \"acAsrConf\": 0\n    },\n    {\n     \"utf8\": \" to\",\n     \"tOffsetMs\": 521,\n     \"acAsrConf\": 0\n    },\n    {\n     \"utf8\": \" write\",\n     \"tOffsetMs\": 681,\n     \"acAsrConf\": 0\n    },\n    {\n     \"utf8\": \" a\",\n     \"tOffsetMs\": 841,\n     \"acAsrConf\": 0\n    },\n    {\n     \"utf8\": \" lot\",\n     \"tOffsetMs\": 961,\n     \"acAsrConf\": 0\n    },\n    {\n     \"utf8\": \" of\",\n     \"tOffsetMs\": 1080,\n     \"acAsrConf\": 0\n    },\n    {\n     \"utf8\": \" papers\",\n     \"tOffsetMs\": 1400,\n     \"acAsrConf\": 0\n    },\n    {\n     \"utf8\": \" now\",\n     \"tOffsetMs\": 2400,\n     \"acAsrConf\": 0\n    }\n   ]\n  },\n  {\n   \"tStartMs\": 19630,\n   \"dDurationMs\": 1290,\n   \"wWinId\": 1,\n   \"aAppend\": 1,\n   \"segs\": [\n    {\n     \"utf8\": \"\\n\"\n    }\n   ]\n  },\n  {\n   \"tStartMs\": 19640,\n   \"dDurationMs\": 2479,\n   \"wWinId\": 1,\n   \"segs\": [\n    {\n     \"utf8\": \"when\",\n     \"acAsrConf\": 0\n    },\n    {\n     \"utf8\": \" a\",\n     \"tOffsetMs\": 120,\n     \"acAsrConf\": 0\n    },\n    {\n     \"utf8\": \" normal\",\n     \"tOffsetMs\": 200,\n     \"acAsrConf\": 0\n    },\n    {\n     \"utf8\": \" student\",\n     \"tOffsetMs\": 479,\n     \"acAsrConf\": 0\n    },\n    {\n     \"utf8\": \" writes\",\n     \"tOffsetMs\": 760,\n     \"acAsrConf\": 0\n    },\n    {\n     \"utf8\": \" a\",\n     \"tOffsetMs\": 960,\n     \"acAsrConf\": 0\n    },\n    {\n     \"utf8\": \" paper\",\n     \"tOffsetMs\": 1040,\n     \"acAsrConf\": 0\n    }\n   ]\n  },\n  {\n   \"tStartMs\": 20910,\n   \"dDurationMs\": 1209,\n   \"wWinId\": 1,\n   \"aAppend\": 1,\n   \"segs\": [\n    {\n     \"utf8\": \"\\n\"\n    }\n   ]\n  },\n  {\n   \"tStartMs\": 20920,\n   \"dDurationMs\": 5040,\n   \"wWinId\": 1,\n   \"segs\": [\n    {\n     \"utf8\": \"they\",\n     \"acAsrConf\": 0\n    },\n    {\n     \"utf8\": \" might\",\n     \"tOffsetMs\": 80,\n     \"acAsrConf\": 0\n    },\n    {\n     \"utf8\": \" spread\",\n     \"tOffsetMs\": 240,\n     \"acAsrConf\": 0\n    },\n    {\n     \"utf8\": \" the\",\n     \"tOffsetMs\": 480,\n     \"acAsrConf\": 0\n    },\n    {\n     \"utf8\": \" work\",\n     \"tOffsetMs\": 599,\n     \"acAsrConf\": 0\n    },\n    {\n     \"utf8\": \" out\",\n     \"tOffsetMs\": 760,\n     \"acAsrConf\": 0\n    },\n    {\n     \"utf8\": \" a\",\n     \"tOffsetMs\": 920,\n     \"acAsrConf\": 0\n    },\n    {\n     \"utf8\": \" little\",\n     \"tOffsetMs\": 1000,\n     \"acAsrConf\": 0\n    }\n   ]\n  },\n  {\n   \"tStartMs\": 22109,\n   \"dDurationMs\": 3851,\n   \"wWinId\": 1,\n   \"aAppend\": 1,\n   \"segs\": [\n    {\n     \"utf8\": \"\\n\"\n    }\n   ]\n  },\n  {\n   \"tStartMs\": 22119,\n   \"dDurationMs\": 5881,\n   \"wWinId\": 1,\n   \"segs\": [\n    {\n     \"utf8\": \"like\",\n     \"acAsrConf\": 0\n    },\n    {\n     \"utf8\": \" this\",\n     \"tOffsetMs\": 601,\n     \"acAsrConf\": 0\n    },\n    {\n     \"utf8\": \" so\",\n     \"tOffsetMs\": 1601,\n     \"acAsrConf\": 0\n    },\n    {\n     \"utf8\": \" you\",\n     \"tOffsetMs\": 1881,\n     \"acAsrConf\": 0\n    }\n   ]\n  },\n  {\n   \"tStartMs\": 25950,\n   \"dDurationMs\": 2050,\n   \"wWinId\": 1,\n   \"aAppend\": 1,\n   \"segs\": [\n    {\n     \"utf8\": \"\\n\"\n    }\n   ]\n  },\n  {\n   \"tStartMs\": 25960,\n   \"dDurationMs\": 3399,\n   \"wWinId\": 1,\n   \"segs\": [\n    {\n     \"utf8\": \"know\",\n     \"acAsrConf\": 0\n    },\n    {\n     \"utf8\": \" you\",\n     \"tOffsetMs\": 1000,\n     \"acAsrConf\": 0\n    },\n    {\n     \"utf8\": \" get\",\n     \"tOffsetMs\": 1159,\n     \"acAsrConf\": 0\n    },\n    {\n     \"utf8\": \" started\",\n     \"tOffsetMs\": 1319,\n     \"acAsrConf\": 0\n    },\n    {\n     \"utf8\": \" maybe\",\n     \"tOffsetMs\": 1639,\n     \"acAsrConf\": 0\n    },\n    {\n     \"utf8\": \" a\",\n     \"tOffsetMs\": 1800,\n     \"acAsrConf\": 0\n    },\n    {\n     \"utf8\": \" little\",\n     \"tOffsetMs\": 1880,\n     \"acAsrConf\": 0\n    }\n   ]\n  }\n ]\n}\n",
+			[
+				{
+					"text": "so in",
+					"start": 12.559,
+					"duration": 4.48
+				},
+				{
+					"text": "college I was a government major which",
+					"start": 14.36,
+					"duration": 5.28
+				},
+				{
+					"text": "means I had to write a lot of papers now",
+					"start": 17.039,
+					"duration": 3.881
+				},
+				{
+					"text": "when a normal student writes a paper",
+					"start": 19.64,
+					"duration": 2.479
+				},
+				{
+					"text": "they might spread the work out a little",
+					"start": 20.92,
+					"duration": 5.04
+				},
+				{
+					"text": "like this so you",
+					"start": 22.119,
+					"duration": 5.881
+				},
+				{
+					"text": "know you get started maybe a little",
+					"start": 25.96,
+					"duration": 3.399
+				}
+			]
+		],
+		[
+			"<?xml version=\"1.0\" encoding=\"utf-8\" ?><transcript><text start=\"0\" dur=\"1.5\">Hello &amp;amp; welcome</text><text start=\"1.5\" dur=\"2\">&lt;i&gt;tags&lt;/i&gt; &#39;quoted&#39;</text><text start=\"4\" dur=\"1\"/><text start=\"5\" dur=\"1\"></text><text dur=\"1\" start=\"6.25\">swapped attributes</text><text start=\"abc\" dur=\"1\">bad number</text></transcript>",
+			[
+				{
+					"text": "Hello & welcome",
+					"start": 0,
+					"duration": 1.5
+				},
+				{
+					"text": "tags 'quoted'",
+					"start": 1.5,
+					"duration": 2
+				},
+				{
+					"text": "swapped attributes",
+					"start": 6.25,
+					"duration": 1
+				},
+				{
+					"text": "bad number",
+					"start": 0,
+					"duration": 1
+				}
+			]
+		],
+		[
+			"<?xml version=\"1.0\" encoding=\"utf-8\" ?><timedtext format=\"3\"><body><p t=\"0\" d=\"1500\">Hello <s>world</s></p><p t=\"1500\" d=\"2000\"><s ac=\"0\">word</s><s t=\"300\"> by</s><s t=\"600\"> word</s></p><p t=\"4000\" d=\"1000\"/><p t=\"5000\" d=\"1000\">\n</p></body></timedtext>",
+			[
+				{
+					"text": "Hello world",
+					"start": 0,
+					"duration": 1.5
+				},
+				{
+					"text": "word by word",
+					"start": 1.5,
+					"duration": 2
+				}
+			]
+		],
+		[
+			"{\"wireMagic\":\"pb3\",\"events\":[{\"tStartMs\":0,\"dDurationMs\":1000,\"segs\":[{\"utf8\":\"Tom &amp; Jerry &lt;b&gt;bold&lt;/b&gt;\"}]},{\"tStartMs\":0,\"dDurationMs\":1500,\"segs\":[{\"utf8\":\"Tom &amp; Jerry <b>bold</b>​\"}]},{\"tStartMs\":1000,\"dDurationMs\":1000,\"segs\":[{\"utf8\":\"non breaking thin　ideographic\"}]},{\"tStartMs\":2000,\"dDurationMs\":1000,\"segs\":[{\"utf8\":\"bom﻿inside and nelhere\"}]},{\"tStartMs\":3000,\"dDurationMs\":1000,\"segs\":[{\"utf8\":\"line sep para\\u000bvt\\fff\"}]},{\"tStartMs\":4000,\"dDurationMs\":1000,\"segs\":[{\"utf8\":\"a --> b <c> & d\"}]},{\"tStartMs\":5000,\"dDurationMs\":1000,\"segs\":[{\"utf8\":\"\\n\"}]},{\"tStartMs\":6000},{\"tStartMs\":\"7000\",\"dDurationMs\":\"1000\",\"segs\":[{\"utf8\":\"string times\"},{\"utf8\":5},{}]},{\"tStartMs\":-500,\"dDurationMs\":700,\"segs\":[{\"utf8\":\"negative start\"}]},{\"tStartMs\":8123.4567,\"dDurationMs\":0.1,\"segs\":[{\"utf8\":\"fractional ms\"}]},{\"tStartMs\":9000,\"dDurationMs\":1000,\"segs\":[{\"utf8\":\"&#x1F600; &#128512; &#0; &#1114112; &unknown; &NBSP; &Amp;\"}]},{\"tStartMs\":10000,\"dDurationMs\":1000,\"segs\":[{\"utf8\":\"quote \\\"double\\\" and 'single' and \\\\ backslash\\ttab\\u0001ctl\"}]},{\"tStartMs\":11000,\"dDurationMs\":1000,\"segs\":[{\"utf8\":\"&hellip;&ndash;&mdash;&lsquo;&rsquo;&ldquo;&rdquo;&laquo;&raquo;&bull;&middot;&copy;&reg;&trade;&deg;sh&shy;y\"}]}]}",
+			[
+				{
+					"text": "Tom & Jerry bold",
+					"start": 0,
+					"duration": 1.5
+				},
+				{
+					"text": "non breaking thin ideographic",
+					"start": 1,
+					"duration": 1
+				},
+				{
+					"text": "bominside and nelhere",
+					"start": 2,
+					"duration": 1
+				},
+				{
+					"text": "line sep para vt ff",
+					"start": 3,
+					"duration": 1
+				},
+				{
+					"text": "a --> b & d",
+					"start": 4,
+					"duration": 1
+				},
+				{
+					"text": "string times",
+					"start": 7,
+					"duration": 1
+				},
+				{
+					"text": "negative start",
+					"start": 0,
+					"duration": 0.7
+				},
+				{
+					"text": "fractional ms",
+					"start": 8.123,
+					"duration": 0
+				},
+				{
+					"text": "😀 😀 &#0; &#1114112; &unknown; &",
+					"start": 9,
+					"duration": 1
+				},
+				{
+					"text": "quote \"double\" and 'single' and \\ backslash tab\u0001ctl",
+					"start": 10,
+					"duration": 1
+				},
+				{
+					"text": "…–—‘’“”«»•·©®™°shy",
+					"start": 11,
+					"duration": 1
+				}
+			]
+		],
+		[
+			"{\"wireMagic\":\"pb3\"}",
+			[]
+		],
+		[
+			"{\"events\":[]}",
+			[]
+		],
+		[
+			"{\"events\":{}}",
+			{
+				"error": "INVALID_RESPONSE",
+				"message": "The caption data has no events."
+			}
+		],
+		[
+			"{\"events\":[1,null,{\"segs\":\"x\"}]}",
+			[]
+		],
+		[
+			"{\"events\":[{\"tStartMs\":1e3,\"dDurationMs\":\"1e3\",\"segs\":[{\"utf8\":\"exp\"}]},{\"tStartMs\":\"\",\"dDurationMs\":\" 5 \",\"segs\":[{\"utf8\":\"blank\"}]},{\"tStartMs\":\"0x10\",\"dDurationMs\":\"Infinity\",\"segs\":[{\"utf8\":\"hex\"}]},{\"tStartMs\":true,\"dDurationMs\":null,\"segs\":[{\"utf8\":\"bool\"}]},{\"tStartMs\":[5],\"dDurationMs\":[\"6\"],\"segs\":[{\"utf8\":\"array\"}]}]}",
+			[
+				{
+					"text": "exp",
+					"start": 1,
+					"duration": 1
+				},
+				{
+					"text": "blank",
+					"start": 0,
+					"duration": 0.005
+				},
+				{
+					"text": "hex",
+					"start": 0.016,
+					"duration": 0
+				},
+				{
+					"text": "bool",
+					"start": 0.001,
+					"duration": 0
+				},
+				{
+					"text": "array",
+					"start": 0.005,
+					"duration": 0.006
+				}
+			]
+		],
+		[
+			"<text start=\" 1 \" dur=\"2.5e0\">spaces</text><text start=\"0x10\" dur=\"\">hex</text>",
+			[
+				{
+					"text": "spaces",
+					"start": 1,
+					"duration": 2.5
+				},
+				{
+					"text": "hex",
+					"start": 16,
+					"duration": 0
+				}
+			]
+		],
+		[
+			"<p t='1' d='2'>single quotes</p>",
+			[
+				{
+					"text": "single quotes",
+					"start": 0,
+					"duration": 0
+				}
+			]
+		],
+		[
+			"<text>no attributes</text>",
+			[
+				{
+					"text": "no attributes",
+					"start": 0,
+					"duration": 0
+				}
+			]
+		],
+		[
+			"<TEXT start=\"1\">upper</TEXT>",
+			[]
+		],
+		[
+			"<text start=\"1\" dur=\"1\">unclosed",
+			[]
+		],
+		[
+			"<texts start=\"1\">x</texts><text start=\"2\" dur=\"1\">y</text>",
+			[
+				{
+					"text": "y",
+					"start": 2,
+					"duration": 1
+				}
+			]
+		],
+		[
+			"<p t=\"1\" d=\"1\">a</p><text start=\"5\" dur=\"1\">srv1 wins</text>",
+			[
+				{
+					"text": "srv1 wins",
+					"start": 5,
+					"duration": 1
+				}
+			]
+		],
+		[
+			"<textfoo start=\"1\">x</textfoo>",
+			[]
+		],
+		[
+			"<text\nstart=\"1\"\ndur=\"2\">newlines</text>",
+			[
+				{
+					"text": "newlines",
+					"start": 1,
+					"duration": 2
+				}
+			]
+		],
+		[
+			"<text start = \"3\" dur= \"1\">spaced equals</text>",
+			[
+				{
+					"text": "spaced equals",
+					"start": 3,
+					"duration": 1
+				}
+			]
+		],
+		[
+			"<text data-x=\"1\" start=\"4\" dur=\"1\" start=\"9\">duplicate</text>",
+			[
+				{
+					"text": "duplicate",
+					"start": 9,
+					"duration": 1
+				}
+			]
+		],
+		[
+			"not captions",
+			{
+				"error": "INVALID_RESPONSE",
+				"message": "The caption data is neither JSON nor XML."
+			}
+		],
+		[
+			"{broken json",
+			{
+				"error": "INVALID_RESPONSE",
+				"message": "The caption data is not valid JSON."
+			}
+		],
+		[
+			"{\"something\":\"else\"}",
+			{
+				"error": "INVALID_RESPONSE",
+				"message": "The caption data has no events."
+			}
+		],
+		[
+			"[1,2,3]",
+			{
+				"error": "INVALID_RESPONSE",
+				"message": "The caption data is neither JSON nor XML."
+			}
+		],
+		[
+			"  ",
+			{
+				"error": "INVALID_RESPONSE",
+				"message": "The caption data is neither JSON nor XML."
+			}
+		],
+		[
+			"<",
+			[]
+		],
+		[
+			"{",
+			{
+				"error": "INVALID_RESPONSE",
+				"message": "The caption data is not valid JSON."
+			}
+		],
+		[
+			"null",
+			{
+				"error": "INVALID_RESPONSE",
+				"message": "The caption data is neither JSON nor XML."
+			}
+		]
+	]
+}

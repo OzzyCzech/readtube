@@ -1,0 +1,36 @@
+[package]
+name = "readtube"
+version = "0.6.0"
+edition = "2024"
+rust-version = "1.88"
+description = "YouTube transcript and subtitle downloader for humans and AI agents. Fetches existing captions as text, Markdown, JSON, SRT or WebVTT."
+license = "MIT"
+authors = ["Roman Ožana <roman@ozana.cz>"]
+repository = "https://github.com/OzzyCzech/readtube"
+homepage = "https://github.com/OzzyCzech/readtube#readme"
+readme = "README.md"
+keywords = ["youtube", "transcript", "subtitles", "captions", "cli"]
+categories = ["command-line-utilities", "multimedia"]
+include = ["src/**", "Cargo.toml", "Cargo.lock", "README.md", "LICENSE"]
+
+[[bin]]
+name = "readtube"
+path = "src/main.rs"
+
+[lib]
+name = "readtube"
+path = "src/lib.rs"
+
+[dependencies]
+ctrlc = "3.4"
+serde_json = "1.0"
+sha2 = { version = "0.10", default-features = false }
+unicode-normalization = { version = "0.1", default-features = false }
+ureq = { version = "3.1", default-features = false, features = ["rustls", "gzip"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "z"
+panic = "abort"
+strip = true

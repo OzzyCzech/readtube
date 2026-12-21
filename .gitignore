@@ -1,12 +1,5 @@
-/node_modules
-/dist
-*.tsbuildinfo
+/target
 .DS_Store
-
-# Ignore lock files of other package managers
-yarn.lock
-package-lock.json
-pnpm-lock.yaml
 
 # Results of claude plugin eval
 /evals/results/
