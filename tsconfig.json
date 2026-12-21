@@ -1,9 +1,0 @@
-{
-	"extends": "@ozzyczech/tsconfig",
-	"compilerOptions": {
-		"lib": ["ES2024", "DOM", "DOM.Iterable"],
-		"types": ["bun", "node"],
-		"noEmit": true
-	},
-	"include": ["src/**/*", "tests/**/*", "scripts/**/*"]
-}
