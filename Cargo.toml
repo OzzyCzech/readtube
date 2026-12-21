@@ -1,6 +1,6 @@
 [package]
 name = "readtube"
-version = "0.6.0"
+version = "0.7.0"
 edition = "2024"
 rust-version = "1.88"
 description = "YouTube transcript and subtitle downloader for humans and AI agents. Fetches existing captions as text, Markdown, JSON, SRT or WebVTT."
